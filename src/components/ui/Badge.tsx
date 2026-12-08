@@ -22,13 +22,13 @@ export function Badge({
     outline:
       "bg-transparent text-[var(--text-secondary)] border border-[var(--border-strong)]",
     accent:
-      "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[#C85A32]/20 dark:border-[#E8835E]/25",
+      "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[#E2E7EF]/20",
     success:
-      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#3B6E5C]/20 dark:border-[#74B39B]/25",
+      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#86C5B1]/25",
     sage:
-      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#3B6E5C]/20 dark:border-[#74B39B]/25",
+      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#86C5B1]/25",
     warm:
-      "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border border-[#B8751E]/20 dark:border-[#E5A952]/25",
+      "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border border-[#D4C5A9]/25",
     muted:
       "bg-[var(--bg-surface-subtle)]/70 text-[var(--text-muted)] border border-transparent",
   };

@@ -5,7 +5,7 @@ import React from "react";
 export default function NotFound() {
   return (
     <div className="py-24 text-center space-y-6 max-w-md mx-auto">
-      <div className="w-20 h-20 rounded-3xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] font-extrabold text-3xl flex items-center justify-center mx-auto border border-[#C85A32]/20">
+      <div className="w-20 h-20 rounded-3xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] font-extrabold text-3xl flex items-center justify-center mx-auto border border-[#E2E7EF]/20">
         404
       </div>
 

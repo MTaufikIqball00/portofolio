@@ -73,7 +73,7 @@ export function ProjectFilter({
               className={cn(
                 "px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]",
                 isSelected
-                  ? "bg-[var(--accent-primary)] text-white dark:text-[#171412] shadow-xs"
+                  ? "bg-[var(--accent-primary)] text-[#090A0D] shadow-xs"
                   : "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]"
               )}
             >

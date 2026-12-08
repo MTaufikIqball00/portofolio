@@ -203,7 +203,7 @@ export function ContactSection() {
             </p>
 
             {formSubmitted ? (
-              <div className="py-10 text-center space-y-4 rounded-3xl border border-[#3B6E5C]/25 bg-[var(--accent-secondary-soft)]/50 p-6">
+              <div className="py-10 text-center space-y-4 rounded-3xl border border-[#86C5B1]/25 bg-[var(--accent-secondary-soft)]/50 p-6">
                 <CheckCircle2 className="w-11 h-11 text-[var(--accent-secondary)] mx-auto" />
                 <h4 className="text-base font-bold text-[var(--text-primary)]">
                   Terima kasih, {formData.name || "rekan"}! Pesan Anda siap dikirim

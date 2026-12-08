@@ -14,7 +14,7 @@ export function Footer() {
           {/* Identity column */}
           <div className="sm:col-span-2 space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[var(--accent-primary)] text-white dark:text-[#171412] flex items-center justify-center font-bold text-[11px]">
+              <span className="w-7 h-7 rounded-full bg-[var(--accent-primary)] text-[#090A0D] flex items-center justify-center font-bold text-[11px]">
                 MT
               </span>
               <span className="font-bold text-[var(--text-primary)] text-base">

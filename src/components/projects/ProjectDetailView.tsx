@@ -53,7 +53,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
 
       {/* 1. Header: Judul, Tagline & Ringkasan */}
       <FadeIn immediate>
-        <header className="p-6 sm:p-8 rounded-3xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EE] to-[#F8EDE4] dark:from-[#241E1A] dark:via-[#211D1A] dark:to-[#1B211E] shadow-[var(--shadow-soft)] space-y-5">
+        <header className="p-6 sm:p-8 rounded-3xl border border-[#E2E7EF]/16 bg-gradient-to-br from-[#171A23] via-[#12151C] to-[#0E1015] shadow-[var(--shadow-soft)] space-y-5">
           <div className="flex items-center gap-2.5 flex-wrap">
             <Badge variant="accent">
               {CATEGORY_LABELS[project.category] || project.category}
@@ -133,7 +133,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
       {/* 2. Masalah & Peran Saya + Solusi */}
       <FadeIn delay={0.05}>
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="space-y-4 border-[#B8751E]/20 bg-gradient-to-br from-[#FFFDF9] to-[#F9F2E7] dark:from-[#262018] dark:to-[#211D1A]">
+          <Card className="space-y-4 border-[#D4C5A9]/20 bg-gradient-to-br from-[#191815] via-[#131418] to-[#0E1014]">
             <div className="flex items-center gap-2.5 text-[var(--accent-warm)] font-bold text-sm">
               <div className="w-8 h-8 rounded-xl bg-[var(--accent-warm-soft)] flex items-center justify-center">
                 <ShieldAlert className="w-4 h-4" />

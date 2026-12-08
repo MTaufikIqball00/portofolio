@@ -28,9 +28,9 @@ export function AboutContent() {
     <div className="max-w-4xl mx-auto space-y-16 pb-20">
       {/* Intro Header */}
       <FadeIn immediate>
-        <section className="p-6 sm:p-8 rounded-3xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#FFFDF9] via-[#FDF2EC] to-[#EFF5F2] dark:from-[#261E1A] dark:via-[#211D1A] dark:to-[#1B2420] shadow-[var(--shadow-soft)] space-y-6">
+        <section className="p-6 sm:p-8 rounded-3xl border border-[#E2E7EF]/16 bg-gradient-to-br from-[#171A23] via-[#12151C] to-[#0E1015] shadow-[var(--shadow-soft)] space-y-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="relative w-24 h-24 rounded-3xl overflow-hidden border-2 border-white dark:border-[#2A2420] shadow-md flex-shrink-0">
+            <div className="relative w-24 h-24 rounded-3xl overflow-hidden border-2 border-[#E2E7EF]/25 shadow-md flex-shrink-0">
               <Image
                 src={siteConfig.avatarUrl}
                 alt={siteConfig.fullName}
@@ -102,7 +102,7 @@ export function AboutContent() {
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--accent-secondary-soft)] border border-[#3B6E5C]/25 text-[var(--accent-secondary)] font-mono text-xs sm:text-sm font-bold">
+              <div className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--accent-secondary-soft)] border border-[#86C5B1]/25 text-[var(--accent-secondary)] font-mono text-xs sm:text-sm font-bold">
                 <Award className="w-4 h-4" />
                 <span>IPK: {siteConfig.education.gpa} / {siteConfig.education.maxGpa}</span>
               </div>
@@ -181,7 +181,7 @@ export function AboutContent() {
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--accent-primary-soft)] border border-[#C85A32]/25 text-[var(--accent-primary)] font-mono text-xs sm:text-sm font-bold">
+                  <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-4 py-1.5 rounded-full bg-[var(--accent-primary-soft)] border border-[#E2E7EF]/20 text-[var(--accent-primary)] font-mono text-xs sm:text-sm font-bold">
                     <Calendar className="w-4 h-4" />
                     <span>Durasi: {exp.period}</span>
                   </div>

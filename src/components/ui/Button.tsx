@@ -29,11 +29,11 @@ export function Button({
 
   const variantClasses = {
     primary:
-      "bg-[var(--accent-primary)] text-white dark:text-[#171412] hover:bg-[var(--accent-primary-hover)] shadow-sm hover:shadow-md",
+      "bg-[var(--accent-primary)] text-[#090A0D] hover:bg-[var(--accent-primary-hover)] shadow-sm hover:shadow-md",
     secondary:
-      "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:bg-[#EAE1D4] dark:hover:bg-[#342D28] border border-[var(--border-subtle)]",
+      "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:bg-[#232833] border border-[var(--border-subtle)]",
     outline:
-      "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)]/40 border border-[var(--border-subtle)] shadow-xs",
+      "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:text-white hover:border-[var(--border-strong)] border border-[var(--border-subtle)] shadow-xs",
     ghost:
       "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]",
   };

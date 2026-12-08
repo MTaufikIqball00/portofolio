@@ -36,31 +36,31 @@ const CATEGORY_VISUALS: Record<
 > = {
   "AI & LLMOps": {
     gradient:
-      "from-[#FDF2EC] via-[#FAF0E6] to-[#F6E4D5] dark:from-[#2C211C] dark:via-[#251E1B] dark:to-[#221A16]",
+      "from-[#171A24] via-[#12151D] to-[#0D0F14]",
     iconBg: "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]",
     Icon: Bot,
-    accentColor: "#C85A32",
+    accentColor: "#E2E7EF",
   },
   "High-Performance Systems": {
     gradient:
-      "from-[#F9F2E7] via-[#F4EBD9] to-[#EFE1C7] dark:from-[#2A2319] dark:via-[#241E17] dark:to-[#1F1A15]",
+      "from-[#1A1916] via-[#141416] to-[#0D0E12]",
     iconBg: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]",
     Icon: Cpu,
-    accentColor: "#B8751E",
+    accentColor: "#D4C5A9",
   },
   "Autonomous Systems & Robotics": {
     gradient:
-      "from-[#EDF4F0] via-[#E5F0EA] to-[#DAE9E1] dark:from-[#1A2621] dark:via-[#19221E] dark:to-[#171E1B]",
+      "from-[#111918] via-[#101516] to-[#0C0F12]",
     iconBg: "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)]",
     Icon: Navigation,
-    accentColor: "#3B6E5C",
+    accentColor: "#86C5B1",
   },
   "Enterprise Web & Healthcare": {
     gradient:
-      "from-[#F4EFE9] via-[#EFE7DE] to-[#E8DDD0] dark:from-[#24201C] dark:via-[#201C19] dark:to-[#1D1917]",
-    iconBg: "bg-[var(--bg-surface)] text-[var(--text-primary)]",
+      "from-[#161922] via-[#12141B] to-[#0E1015]",
+    iconBg: "bg-[var(--bg-surface)] text-[var(--accent-primary)]",
     Icon: Globe,
-    accentColor: "#8C6239",
+    accentColor: "#94A3B8",
   },
 };
 

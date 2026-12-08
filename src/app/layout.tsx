@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#171412",
+  themeColor: "#090A0D",
 };
 
 export default function RootLayout({
@@ -48,14 +48,14 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen flex flex-col font-sans antialiased bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-[#E8835E]/25 selection:text-[#F6F1EA] transition-colors duration-300"
+        className="min-h-screen flex flex-col font-sans antialiased bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-[#E2E7EF]/20 selection:text-white transition-colors duration-300"
         suppressHydrationWarning
       >
         <ThemeProvider>
           {/* Accessibility skip link */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-primary)] focus:text-[#171412] focus:font-semibold focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-primary)] focus:text-[#090A0D] focus:font-semibold focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
           >
             Lewati ke konten utama
           </a>

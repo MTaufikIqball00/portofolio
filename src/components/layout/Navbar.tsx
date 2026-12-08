@@ -43,7 +43,7 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] rounded-full pr-2 py-1"
         >
-          <div className="w-9 h-9 rounded-full bg-[var(--accent-primary)] text-white dark:text-[#171412] flex items-center justify-center font-bold text-xs tracking-wider shadow-xs group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-full bg-[var(--accent-primary)] text-[#090A0D] flex items-center justify-center font-bold text-xs tracking-wider shadow-xs group-hover:scale-105 transition-transform">
             MT
           </div>
           <div className="flex flex-col">

@@ -19,9 +19,9 @@ export function Card({
     subtle:
       "bg-[var(--bg-surface-subtle)] border-[var(--border-subtle)]",
     accent:
-      "bg-gradient-to-br from-[#FFFDF9] to-[#FDF2EC] dark:from-[#261E1A] dark:to-[#211B18] border-[#C85A32]/20 dark:border-[#E8835E]/25 shadow-[var(--shadow-soft)]",
+      "bg-gradient-to-br from-[#171A23] via-[#12151C] to-[#0E1015] border-[#E2E7EF]/16 shadow-[var(--shadow-soft)]",
     sage:
-      "bg-gradient-to-br from-[#FFFDF9] to-[#EFF5F2] dark:from-[#1B2420] dark:to-[#1F1D1A] border-[#3B6E5C]/20 dark:border-[#74B39B]/25 shadow-[var(--shadow-soft)]",
+      "bg-gradient-to-br from-[#121918] via-[#111518] to-[#0E1015] border-[#86C5B1]/20 shadow-[var(--shadow-soft)]",
   };
 
   return (

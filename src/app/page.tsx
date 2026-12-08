@@ -26,7 +26,7 @@ export default async function HomePage() {
 
       {/* Warm Closing CTA */}
       <FadeIn className="pt-8">
-        <section className="p-8 sm:p-10 rounded-3xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#FFFDF9] via-[#FDF2EC] to-[#EFF5F2] dark:from-[#261E1A] dark:via-[#211D1A] dark:to-[#1B2420] shadow-[var(--shadow-soft)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <section className="p-8 sm:p-10 rounded-3xl border border-[#E2E7EF]/16 bg-gradient-to-br from-[#171A23] via-[#12151C] to-[#0E1015] shadow-[var(--shadow-soft)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
               Mari Berkolaborasi
