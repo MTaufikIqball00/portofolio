@@ -3,15 +3,15 @@ import { constructMetadata } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Kontak & Diskusi Profesional",
+  title: "Hubungi Saya",
   description:
-    "Saluran komunikasi langsung dan profil GitHub untuk peluang rekayasa, pertanyaan teknis, dan kolaborasi open-source.",
+    "Saluran kontak langsung M Taufik Iqbal via email dan GitHub untuk peluang kerja, kolaborasi riset AI, dan pengembangan perangkat lunak.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
-    <div className="pt-8">
+    <div className="pt-10">
       <ContactSection />
     </div>
   );

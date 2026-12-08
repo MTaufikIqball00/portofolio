@@ -3,17 +3,19 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { constructMetadata, generatePersonJsonLd } from "@/lib/seo/metadata";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = constructMetadata();
@@ -22,7 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#07090e",
+  themeColor: "#171412",
 };
 
 export default function RootLayout({
@@ -36,7 +38,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-theme="dark"
-      className={`${geistSans.variable} ${geistMono.variable} dark`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
       <head>
@@ -46,16 +48,16 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen flex flex-col antialiased bg-[#07090e] text-slate-100 selection:bg-sky-500/20 selection:text-sky-300"
+        className="min-h-screen flex flex-col font-sans antialiased bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-[#E8835E]/25 selection:text-[#F6F1EA] transition-colors duration-300"
         suppressHydrationWarning
       >
         <ThemeProvider>
           {/* Accessibility skip link */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-sky-600 focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-primary)] focus:text-[#171412] focus:font-semibold focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
           >
-            Skip to main content
+            Lewati ke konten utama
           </a>
 
           <Navbar />

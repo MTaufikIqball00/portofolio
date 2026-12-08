@@ -18,7 +18,10 @@ export interface Project {
   name: string;
   displayName: string;
   tagline: string;
+  summary: string;
   description: string;
+  role: string;
+  impact: string;
   htmlUrl: string;
   homepageUrl: string | null;
   language: string;

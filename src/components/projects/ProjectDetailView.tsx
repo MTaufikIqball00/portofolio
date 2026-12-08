@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Github } from "@/components/ui/GithubIcon";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { formatDate } from "@/lib/utils/cn";
 import { Project } from "@/types/project";
 import {
@@ -14,20 +15,22 @@ import {
   GitFork,
   GraduationCap,
   Layers,
+  Lightbulb,
   ShieldAlert,
   Sparkles,
   Star,
-  Terminal,
+  TrendingUp,
+  UserCheck,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
 const CATEGORY_LABELS: Record<string, string> = {
-  All: "Semua Projek",
-  "AI & LLMOps": "AI & LLMOps",
-  "Autonomous Systems & Robotics": "Sistem Otonom & Robotika",
-  "High-Performance Systems": "Sistem Kinerja Tinggi",
-  "Enterprise Web & Healthcare": "Web Enterprise & Medis",
+  All: "Semua Proyek",
+  "AI & LLMOps": "AI & Analitik",
+  "Autonomous Systems & Robotics": "Robotika Otonom",
+  "High-Performance Systems": "Sistem Berkinerja Tinggi",
+  "Enterprise Web & Healthcare": "Web & Kesehatan",
 };
 
 interface ProjectDetailViewProps {
@@ -36,215 +39,253 @@ interface ProjectDetailViewProps {
 
 export function ProjectDetailView({ project }: ProjectDetailViewProps) {
   return (
-    <article className="max-w-4xl mx-auto space-y-10 pb-16">
-      {/* Back button */}
+    <article className="max-w-4xl mx-auto space-y-10 pb-20">
+      {/* Back navigation */}
       <div>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400 transition-colors"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors px-3 py-1.5 rounded-full bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Kembali ke Semua Projek</span>
+          <span>Kembali ke Daftar Proyek</span>
         </Link>
       </div>
 
-      {/* Header section */}
-      <header className="space-y-4 border-b border-slate-200/80 dark:border-white/[0.08] pb-8">
-        <div className="flex items-center gap-3 flex-wrap">
-          <Badge variant="accent">{CATEGORY_LABELS[project.category] || project.category}</Badge>
-          <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span
-              className="w-2.5 h-2.5 rounded-full inline-block"
-              style={{ backgroundColor: project.languageColor }}
-              aria-hidden="true"
-            />
-            <span>{project.language}</span>
-          </div>
-          {project.isPinned && (
-            <Badge variant="default" className="text-[11px]">
-              Repositori Pinned
+      {/* 1. Header: Judul, Tagline & Ringkasan */}
+      <FadeIn immediate>
+        <header className="p-6 sm:p-8 rounded-3xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EE] to-[#F8EDE4] dark:from-[#241E1A] dark:via-[#211D1A] dark:to-[#1B211E] shadow-[var(--shadow-soft)] space-y-5">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <Badge variant="accent">
+              {CATEGORY_LABELS[project.category] || project.category}
             </Badge>
-          )}
-          {project.homepageUrl?.includes("vercel.app") && (
-            <Badge variant="success" className="text-[11px] font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Live di Vercel</span>
+            <Badge dotColor={project.languageColor} variant="default" className="font-mono">
+              {project.language}
             </Badge>
-          )}
-          {project.slug === "harvest_drone" && (
-            <Badge variant="accent" className="text-[11px] font-mono bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30">
-              <GraduationCap className="w-3.5 h-3.5 mr-1 inline" />
-              <span>Tugas Akhir — Universitas Komputer Indonesia (IPK 3.39)</span>
-            </Badge>
-          )}
-          {project.slug === "lms" && (
-            <Badge variant="accent" className="text-[11px] font-mono bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30">
-              <Briefcase className="w-3.5 h-3.5 mr-1 inline" />
-              <span>Kemendikbud Bandung — Full Stack Developer (2 Bulan)</span>
-            </Badge>
-          )}
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-          {project.displayName}
-        </h1>
-
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-          {project.tagline}
-        </p>
-
-        {/* Live GitHub stats and buttons */}
-        <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span className="flex items-center gap-1.5" title="Bintang">
-              <Star className="w-4 h-4 text-amber-500" />
-              <strong className="text-slate-700 dark:text-slate-200">{project.stars}</strong> bintang
-            </span>
-            <span className="flex items-center gap-1.5" title="Forks">
-              <GitFork className="w-4 h-4" />
-              <strong className="text-slate-700 dark:text-slate-200">{project.forks}</strong> fork
-            </span>
-            <span>Terakhir diperbarui {formatDate(project.updatedAt)}</span>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
-            {project.homepageUrl && (
-              <Button href={project.homepageUrl} external variant="outline" size="sm" className="w-full sm:w-auto">
-                <ExternalLink className="w-4 h-4" />
-                <span>Demo Langsung</span>
-              </Button>
+            {project.homepageUrl?.includes("vercel.app") && (
+              <Badge variant="sage" className="font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-secondary)] animate-pulse" />
+                <span>Live Demo di Vercel</span>
+              </Badge>
             )}
-            <Button href={project.htmlUrl} external variant="primary" size="sm" className="w-full sm:w-auto">
-              <Github className="w-4 h-4" />
-              <span>Lihat Kode di GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-            </Button>
+            {project.slug === "harvest_drone" && (
+              <Badge variant="warm">
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Tugas Akhir — UNIKOM (IPK 3.39)</span>
+              </Badge>
+            )}
+            {project.slug === "lms" && (
+              <Badge variant="accent">
+                <Briefcase className="w-3.5 h-3.5" />
+                <span>Kemendikbud Bandung (2 Bulan)</span>
+              </Badge>
+            )}
           </div>
-        </div>
-      </header>
 
-      {/* Problem Statement & Solution */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="border-amber-500/20 bg-amber-500/[0.02] dark:bg-amber-500/[0.03]">
-          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-semibold text-sm mb-3">
-            <ShieldAlert className="w-4 h-4" />
-            <h3>Pernyataan Masalah</h3>
+          <div className="space-y-3">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
+              {project.displayName}
+            </h1>
+            <p className="text-base sm:text-lg font-medium text-[var(--accent-primary)] leading-relaxed">
+              {project.tagline}
+            </p>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+              {project.description}
+            </p>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            {project.problemStatement}
-          </p>
-        </Card>
 
-        <Card className="border-sky-500/20 bg-sky-500/[0.02] dark:bg-sky-500/[0.03]">
-          <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-semibold text-sm mb-3">
-            <Sparkles className="w-4 h-4" />
-            <h3>Solusi Rekayasa</h3>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            {project.solution}
-          </p>
-        </Card>
-      </section>
+          {/* Stats & Primary Actions */}
+          <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4 text-xs font-mono text-[var(--text-muted)] flex-wrap">
+              <span className="inline-flex items-center gap-1.5">
+                <Star className="w-4 h-4 text-[var(--accent-warm)]" />
+                <strong className="text-[var(--text-primary)]">{project.stars}</strong> bintang
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <GitFork className="w-4 h-4" />
+                <strong className="text-[var(--text-primary)]">{project.forks}</strong> fork
+              </span>
+              <span>Diperbarui {formatDate(project.updatedAt)}</span>
+            </div>
 
-      {/* System Architecture */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Layers className="w-5 h-5 text-sky-600 dark:text-sky-400" />
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-            Arsitektur Sistem
-          </h2>
-        </div>
-        <Card className="space-y-4">
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            {project.architecture.overview}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            {project.architecture.components.map((comp, idx) => (
-              <div
-                key={idx}
-                className="p-3.5 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.02] space-y-1.5"
+            <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
+              {project.homepageUrl && (
+                <Button href={project.homepageUrl} external variant="primary" size="sm" className="w-full sm:w-auto">
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Buka Live Demo</span>
+                </Button>
+              )}
+              <Button
+                href={project.htmlUrl}
+                external
+                variant={project.homepageUrl ? "outline" : "primary"}
+                size="sm"
+                className="w-full sm:w-auto"
               >
-                <h4 className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
-                  {comp.title}
-                </h4>
-                <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {comp.description}
-                </p>
-              </div>
-            ))}
+                <Github className="w-4 h-4" />
+                <span>Lihat Kode di GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </Button>
+            </div>
           </div>
-        </Card>
-      </section>
+        </header>
+      </FadeIn>
 
-      {/* Key Features */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Boxes className="w-5 h-5 text-sky-600 dark:text-sky-400" />
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-            Fitur Teknis Utama
-          </h2>
-        </div>
-        <Card>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            {project.keyFeatures.map((feature, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </section>
+      {/* 2. Masalah & Peran Saya + Solusi */}
+      <FadeIn delay={0.05}>
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card className="space-y-4 border-[#B8751E]/20 bg-gradient-to-br from-[#FFFDF9] to-[#F9F2E7] dark:from-[#262018] dark:to-[#211D1A]">
+            <div className="flex items-center gap-2.5 text-[var(--accent-warm)] font-bold text-sm">
+              <div className="w-8 h-8 rounded-xl bg-[var(--accent-warm-soft)] flex items-center justify-center">
+                <ShieldAlert className="w-4 h-4" />
+              </div>
+              <h2>Masalah yang Diselesaikan</h2>
+            </div>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {project.problemStatement}
+            </p>
+            <div className="pt-3 border-t border-[var(--border-subtle)] space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-primary)]">
+                <UserCheck className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                <span>Peran Saya</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                {project.role}
+              </p>
+            </div>
+          </Card>
 
-      {/* Verified Highlights */}
-      {project.highlights && project.highlights.length > 0 && (
+          <Card variant="accent" className="space-y-4">
+            <div className="flex items-center gap-2.5 text-[var(--accent-primary)] font-bold text-sm">
+              <div className="w-8 h-8 rounded-xl bg-[var(--accent-primary-soft)] flex items-center justify-center">
+                <Lightbulb className="w-4 h-4" />
+              </div>
+              <h2>Solusi yang Dibangun</h2>
+            </div>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {project.solution}
+            </p>
+          </Card>
+        </section>
+      </FadeIn>
+
+      {/* 3. Dampak & Hasil Nyata */}
+      <FadeIn delay={0.08}>
         <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Terminal className="w-5 h-5 text-sky-600 dark:text-sky-400" />
-            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              Sorotan & Metrik Terverifikasi
+          <Card variant="sage" className="space-y-4">
+            <div className="flex items-center gap-2.5 text-[var(--accent-secondary)] font-bold text-base">
+              <div className="w-9 h-9 rounded-xl bg-[var(--accent-secondary-soft)] flex items-center justify-center">
+                <TrendingUp className="w-4.5 h-4.5" />
+              </div>
+              <h2>Dampak &amp; Hasil Nyata</h2>
+            </div>
+            <p className="text-sm sm:text-base text-[var(--text-primary)] font-medium leading-relaxed">
+              {project.impact}
+            </p>
+            {project.highlights && project.highlights.length > 0 && (
+              <ul className="pt-2 space-y-2 text-xs sm:text-sm border-t border-[var(--border-subtle)]">
+                {project.highlights.map((highlight, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-[var(--text-secondary)]">
+                    <Sparkles className="w-4 h-4 text-[var(--accent-secondary)] flex-shrink-0 mt-0.5" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </section>
+      </FadeIn>
+
+      {/* 4. Arsitektur & Fitur Utama */}
+      <FadeIn delay={0.1}>
+        <section className="space-y-4">
+          <div className="flex items-center gap-2.5">
+            <Layers className="w-5 h-5 text-[var(--accent-primary)]" />
+            <h2 className="text-xl font-extrabold text-[var(--text-primary)]">
+              Arsitektur Sistem
             </h2>
           </div>
-          <Card className="border-emerald-500/20 bg-emerald-500/[0.02] dark:bg-emerald-500/[0.03]">
-            <ul className="space-y-2 text-xs sm:text-sm">
-              {project.highlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>{highlight}</span>
+          <Card className="space-y-5">
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {project.architecture.overview}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {project.architecture.components.map((comp, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/55 space-y-1.5"
+                >
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                    {comp.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {comp.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </section>
+      </FadeIn>
+
+      {/* Key Features */}
+      <FadeIn delay={0.12}>
+        <section className="space-y-4">
+          <div className="flex items-center gap-2.5">
+            <Boxes className="w-5 h-5 text-[var(--accent-secondary)]" />
+            <h2 className="text-xl font-extrabold text-[var(--text-primary)]">
+              Fitur Utama
+            </h2>
+          </div>
+          <Card>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+              {project.keyFeatures.map((feature, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-[var(--text-secondary)]">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-secondary)] flex-shrink-0 mt-0.5" />
+                  <span>{feature}</span>
                 </li>
               ))}
             </ul>
           </Card>
         </section>
-      )}
+      </FadeIn>
 
       {/* Technology Stack */}
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-          Teknologi yang Diimplementasikan
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {project.techStack.map((tech) => (
-            <Badge key={tech} variant="default" className="text-xs py-1 px-3">
-              {tech}
-            </Badge>
-          ))}
-        </div>
-      </section>
+      <FadeIn delay={0.14}>
+        <section className="space-y-4">
+          <h2 className="text-xl font-extrabold text-[var(--text-primary)]">
+            Teknologi Utama yang Digunakan
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {project.techStack.map((tech) => (
+              <Badge key={tech} variant="default" className="text-xs py-1.5 px-3.5">
+                {tech}
+              </Badge>
+            ))}
+          </div>
+        </section>
+      </FadeIn>
 
       {/* Bottom Action Footer */}
-      <div className="pt-8 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
+      <div className="pt-8 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/projects"
-          className="text-xs font-mono text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400 transition-colors flex items-center gap-1.5"
+          className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Semua Projek</span>
+          <ArrowLeft className="w-4 h-4" />
+          <span>Lihat Semua Proyek</span>
         </Link>
-        <Button href={project.htmlUrl} external variant="outline" size="sm">
-          <Github className="w-4 h-4" />
-          <span>Periksa Repositori</span>
-        </Button>
+        <div className="flex items-center gap-2.5">
+          {project.homepageUrl && (
+            <Button href={project.homepageUrl} external variant="primary" size="sm">
+              <ExternalLink className="w-4 h-4" />
+              <span>Buka Live Demo</span>
+            </Button>
+          )}
+          <Button href={project.htmlUrl} external variant="outline" size="sm">
+            <Github className="w-4 h-4" />
+            <span>Buka Repositori GitHub</span>
+          </Button>
+        </div>
       </div>
     </article>
   );

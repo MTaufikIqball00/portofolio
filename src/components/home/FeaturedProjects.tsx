@@ -1,5 +1,6 @@
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Button } from "@/components/ui/Button";
+import { StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Project } from "@/types/project";
 import { ArrowRight } from "lucide-react";
@@ -10,31 +11,42 @@ interface FeaturedProjectsProps {
 }
 
 export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
-  // Strictly prioritize the top 3 projects deployed to Vercel
-  const deployed = projects.filter((p) => p.homepageUrl && p.homepageUrl.includes("vercel.app"));
-  const nonDeployed = projects.filter((p) => !p.homepageUrl || !p.homepageUrl.includes("vercel.app"));
-  const featured = [...deployed, ...nonDeployed].slice(0, 3);
+  // Prioritize the projects deployed live to Vercel (4 live demos)
+  const deployed = projects.filter(
+    (p) => p.homepageUrl && p.homepageUrl.includes("vercel.app")
+  );
+  const nonDeployed = projects.filter(
+    (p) => !p.homepageUrl || !p.homepageUrl.includes("vercel.app")
+  );
+  const featured = [...deployed, ...nonDeployed].slice(0, 4);
 
   return (
-    <section className="py-16 border-t border-white/[0.08]">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+    <section className="py-16 border-t border-[var(--border-subtle)]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <SectionHeader
-          badge="Live di Vercel"
-          title="Projek Unggulan (Live Demo)"
-          description="Tiga projek rekayasa sistem utama yang telah berhasil di-deploy ke Vercel dan dapat diakses langsung, mencakup GraphRAG, diagnostik klinis AI, dan optimasi algorithmic trading."
+          badge="Bisa Dicoba Langsung"
+          title="Proyek Unggulan (Live di Vercel)"
+          description="Empat karya utama yang sudah online dan siap dijelajahi langsung—mulai dari asisten riset dokumen GraphRAG, Enterprise RAG berbasis Rust, hingga optimasi energi cerdas."
           className="mb-0"
         />
-        <Button href="/projects" variant="outline" size="sm" className="self-start sm:self-end flex-shrink-0">
+        <Button
+          href="/projects"
+          variant="outline"
+          size="md"
+          className="self-start sm:self-end flex-shrink-0"
+        >
           <span>Lihat Semua ({projects.length})</span>
           <ArrowRight className="w-4 h-4" />
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {featured.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <StaggerItem key={project.slug} className="h-full">
+            <ProjectCard project={project} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerContainer>
     </section>
   );
 }

@@ -3,15 +3,15 @@ import { constructMetadata } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Keahlian Rekayasa & Kapabilitas Teknis",
+  title: "Keahlian & Teknologi",
   description:
-    "Jelajahi kompetensi teknis yang terverifikasi terhadap repositori GitHub nyata: AI/LLMOps, sistem Rust, robotika ROS 2, dan arsitektur web multi-tenant.",
+    "Jelajahi keahlian M Taufik Iqbal yang terhubung langsung dengan 10 proyek nyata di GitHub: Enterprise RAG, Text-to-SQL, Rust Axum, PostgreSQL, ROS 2, dan Next.js.",
   path: "/skills",
 });
 
 export default function SkillsPage() {
   return (
-    <div className="pt-8">
+    <div className="pt-10">
       <SkillsGrid />
     </div>
   );

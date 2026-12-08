@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils/cn";
 import React from "react";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: "default" | "outline" | "accent" | "success" | "muted";
+  variant?: "default" | "outline" | "accent" | "success" | "sage" | "warm" | "muted";
   dotColor?: string;
 }
 
@@ -14,26 +14,30 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const baseClasses =
-    "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium tracking-wide transition-colors";
+    "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium tracking-tight transition-colors";
 
   const variants = {
     default:
-      "bg-white/[0.05] text-slate-300 border border-white/10",
+      "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]",
     outline:
-      "bg-transparent text-slate-400 border border-white/10",
+      "bg-transparent text-[var(--text-secondary)] border border-[var(--border-strong)]",
     accent:
-      "bg-sky-500/10 text-sky-400 border border-sky-500/30",
+      "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[#C85A32]/20 dark:border-[#E8835E]/25",
     success:
-      "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30",
+      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#3B6E5C]/20 dark:border-[#74B39B]/25",
+    sage:
+      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#3B6E5C]/20 dark:border-[#74B39B]/25",
+    warm:
+      "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border border-[#B8751E]/20 dark:border-[#E5A952]/25",
     muted:
-      "bg-white/[0.03] text-slate-400 border border-transparent",
+      "bg-[var(--bg-surface-subtle)]/70 text-[var(--text-muted)] border border-transparent",
   };
 
   return (
     <span className={cn(baseClasses, variants[variant], className)} {...props}>
       {dotColor && (
         <span
-          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+          className="w-2 h-2 rounded-full flex-shrink-0"
           style={{ backgroundColor: dotColor }}
           aria-hidden="true"
         />

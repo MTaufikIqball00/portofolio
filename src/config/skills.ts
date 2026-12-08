@@ -12,167 +12,158 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Kecerdasan Buatan & LLMOps",
+    title: "Kecerdasan Buatan, RAG & Analitik Data",
     description:
-      "Arsitektur enterprise RAG, pipeline evaluasi model, explainable AI, dan sistem deep learning vision.",
+      "Membangun asisten AI yang jujur pada sumber dokumen, Text-to-SQL yang aman, serta sistem evaluasi dan machine learning.",
     skills: [
       {
-        name: "GraphRAG & Graf Pengetahuan",
-        verifiedIn: ["AutomatedGraph"],
-        description: "Graf properti NetworkX, deteksi komunitas Louvain, dan penalaran multi-hop",
+        name: "Enterprise RAG & GraphRAG",
+        verifiedIn: ["AutomatedGraph", "Enterprise-RAG"],
+        description: "Pemetaan graf pengetahuan, pencarian hibrida BM25 + vektor, dan sitasi sumber terverifikasi",
       },
       {
-        name: "Evaluasi LLM (Ragas & TruLens)",
-        verifiedIn: ["LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Kesesuaian fakta (faithfulness), relevansi jawaban, presisi konteks, dan skor halusinasi",
+        name: "Text-to-SQL & Validasi AST",
+        verifiedIn: ["Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine"],
+        description: "Penerjemahan pertanyaan alami ke PostgreSQL dengan validator AST sqlparser yang read-only",
       },
       {
-        name: "Explainable AI (Grad-CAM & XAI)",
+        name: "Evaluasi AI (Ragas & TruLens)",
+        verifiedIn: ["LLMOps-Evaluasi-Model-End-To-End", "Enterprise-RAG"],
+        description: "Mengukur ketepatan fakta, relevansi jawaban, serta menahan rilis jika skor akurasi turun",
+      },
+      {
+        name: "Document Intelligence & OCR",
+        verifiedIn: [
+          "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+          "Enterprise-RAG",
+        ],
+        description: "Ekstraksi teks/tabel PDF, DOCX, XLSX, CSV serta OCR gambar scan via PyMuPDF & PaddleOCR",
+      },
+      {
+        name: "Explainable AI (Grad-CAM)",
         verifiedIn: ["OmniMed-Insight"],
-        description: "Gradient-weighted class activation mapping, entropi Shannon, dan oklusi patch",
+        description: "Visualisasi peta panas bagian citra medis beserta indikator kepercayaan model PyTorch",
       },
       {
-        name: "PyTorch & DenseNet",
-        verifiedIn: ["OmniMed-Insight"],
-        description: "Inferensi citra medis, ekstraksi feature hook, dan operasi tensor",
-      },
-      {
-        name: "Retrieval Leksikal & Vektor (BM25 + Vektor)",
-        verifiedIn: ["AutomatedGraph"],
-        description: "Embedding vektor dipadukan dengan indeks inverted BM25 dan pelacakan sitasi",
-      },
-      {
-        name: "Machine Learning (Scikit-Learn)",
-        verifiedIn: ["LMS", "Harvest_Drone"],
-        description: "Clustering K-Means untuk sistem deteksi dini dan segmentasi warna adaptif",
-      },
-      {
-        name: "Visi Komputer & Fotogrametri",
-        verifiedIn: ["Harvest_Drone"],
-        description: "OpenCV, Rasterio, adaptasi kontras CLAHE, dan orthofoto udara NodeODM",
+        name: "Machine Learning & Reinforcement Learning",
+        verifiedIn: [
+          "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
+          "LMS",
+          "Harvest_Drone",
+        ],
+        description: "Peramalan XGBoost/LightGBM, optimasi keputusan PPO, dan clustering K-Means",
       },
     ],
   },
   {
-    title: "Backend Kinerja Tinggi & Sistem",
+    title: "Backend Kinerja Tinggi & Basis Data",
     description:
-      "Layanan backend asinkron, aman memori, dan berkemampuan tinggi yang dibangun menggunakan Rust dan Python.",
+      "Merancang layanan server yang cepat, aman dari error memori, serta menjaga ketelitian perhitungan dan privasi data.",
     skills: [
       {
-        name: "Rust & Axum",
-        verifiedIn: ["OmniMed-Insight", "LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Keamanan memori saat kompilasi, runtime asinkron Tokio, dan REST API throughput tinggi",
+        name: "Rust (Axum, Tokio & SQLx)",
+        verifiedIn: [
+          "Enterprise-RAG",
+          "OmniMed-Insight",
+          "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+          "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
+          "LLMOps-Evaluasi-Model-End-To-End",
+        ],
+        description: "Backend API berlatensi sub-milidetik, konkurensi aman, dan aritmetika uang rust_decimal",
       },
       {
-        name: "Python (FastAPI & Flask)",
-        verifiedIn: ["AutomatedGraph", "Harvest_Drone", "OmniMed-Insight", "LMS"],
-        description: "Endpoint API asinkron, validasi data Pydantic, dan microservice inferensi AI",
+        name: "PostgreSQL & Row-Level Security",
+        verifiedIn: [
+          "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
+          "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+          "LMS",
+          "Medchain",
+        ],
+        description: "Pemodelan data relasional, isolasi hak akses baris (RLS), serta antrean job bebas race condition",
       },
       {
-        name: "SQLx & SQLite (ACID)",
-        verifiedIn: ["OmniMed-Insight", "LLMOps-Evaluasi-Model-End-To-End", "AutomatedGraph"],
-        description: "Penyimpanan tertanam tanpa dependensi eksternal, verifikasi SQL saat kompilasi, dan migrasi",
+        name: "Python (FastAPI & Data Pipeline)",
+        verifiedIn: [
+          "AutomatedGraph",
+          "Harvest_Drone",
+          "OmniMed-Insight",
+          "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
+        ],
+        description: "Microservice inferensi AI, ekstraksi dokumen, dan pemrosesan visi komputer OpenCV",
       },
       {
-        name: "PostgreSQL & Supabase",
-        verifiedIn: ["Medchain", "LMS", "Harvest_Drone"],
-        description: "Pemodelan relasional, isolasi multi-tenant, SSL connection pooling, dan skema JSONB",
-      },
-      {
-        name: "Node.js & Express",
-        verifiedIn: ["Medchain"],
-        description: "Gateway API off-chain, mesin penandatangan kriptografis, dan penanganan sesi JWT",
+        name: "SQLite (ACID Embedded)",
+        verifiedIn: ["Enterprise-RAG", "AutomatedGraph", "OmniMed-Insight"],
+        description: "Penyimpanan lokal tangguh tanpa dependensi berat dengan jaminan transaksi ACID",
       },
     ],
   },
   {
-    title: "Sistem Otonom & Robotika",
+    title: "Aplikasi Web Modern & Sistem Medis",
     description:
-      "Middleware robotik, stack penerbangan otonom, perencanaan jalur (path planning), dan simulasi fisika 3D.",
-    skills: [
-      {
-        name: "ROS 2 Jazzy",
-        verifiedIn: ["Harvest_Drone"],
-        description: "Node ROS 2, arsitektur publisher/subscriber, dan jembatan telemetri WebSocket",
-      },
-      {
-        name: "PX4 Autopilot & MAVLink",
-        verifiedIn: ["Harvest_Drone"],
-        description: "Perpesanan uORB micro-XRCE-DDS, simulasi SITL, dan kontrol mode penerbangan",
-      },
-      {
-        name: "Gazebo Harmonic",
-        verifiedIn: ["Harvest_Drone"],
-        description: "Dunia simulasi fisika 3D, medan pertanian, dan sensor LiDAR 2D",
-      },
-      {
-        name: "Perencanaan Jalur & Penghindaran Rintangan",
-        verifiedIn: ["Harvest_Drone"],
-        description: "Kalkulasi rute A* dan pola survei Boustrophedon untuk operasi lapangan otomatis",
-      },
-    ],
-  },
-  {
-    title: "Web Enterprise & Sistem Medis Full-Stack",
-    description:
-      "Aplikasi web modern dengan arsitektur multi-tenant, standar regulasi klinis, dan antarmuka reaktif.",
+      "Membuat antarmuka web yang bersih, responsif di semua layar, dan nyaman dipakai oleh pengguna non-teknis.",
     skills: [
       {
         name: "Next.js (App Router) & React",
-        verifiedIn: ["LMS", "Harvest_Drone", "OmniMed-Insight", "LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Komponen server (RSC), streaming SSR, tata letak dinamis, dan optimasi statis",
+        verifiedIn: [
+          "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
+          "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+          "LMS",
+          "Harvest_Drone",
+          "OmniMed-Insight",
+        ],
+        description: "Server Components, dashboard interaktif, peta luring, serta pengalaman pengguna yang mulus",
       },
       {
-        name: "TypeScript (Strict Mode)",
-        verifiedIn: ["LMS", "Medchain", "Harvest_Drone", "LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Kontrak antarmuka end-to-end, type guards, dan skema validasi API generik",
+        name: "TypeScript & Tailwind CSS",
+        verifiedIn: ["LMS", "Medchain", "Enterprise-RAG", "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer"],
+        description: "Keamanan tipe data end-to-end serta antarmuka responsif di desktop, tablet, dan ponsel",
       },
       {
-        name: "Tailwind CSS",
-        verifiedIn: ["AutomatedGraph", "LMS", "OmniMed-Insight", "LLMOps-Evaluasi-Model-End-To-End", "Harvest_Drone"],
-        description: "Tata letak responsif, token desain modern, dan dukungan dark mode bawaan",
+        name: "Arsitektur Multi-Tenant & RBAC",
+        verifiedIn: ["Enterprise-RAG", "LMS", "AutomatedGraph"],
+        description: "Pengaturan hak akses per peran dan dokumen agar data tiap pengguna tetap terisolasi",
       },
       {
-        name: "Interoperabilitas HL7 FHIR R4",
-        verifiedIn: ["OmniMed-Insight"],
-        description: "Standar pertukaran data medis, validasi bundle DiagnosticReport dan ImagingStudy",
-      },
-      {
-        name: "Arsitektur Multi-Tenansi",
-        verifiedIn: ["LMS", "AutomatedGraph"],
-        description: "Isolasi data antar tenant, kontrol akses berbasis peran (RBAC), dan ACL dokumen",
-      },
-      {
-        name: "Blockchain & Kriptografi",
-        verifiedIn: ["Medchain"],
-        description: "Chaincode Hyperledger Fabric v2.5, anchor kontrak pintar Ethereum Solidity, AES-256-GCM, HMAC-SHA256",
+        name: "Standar Kesehatan (HL7 FHIR R4 / SATUSEHAT)",
+        verifiedIn: ["OmniMed-Insight", "Medchain"],
+        description: "Pertukaran data diagnostik klinis terstandarisasi dan rekam medis terenkripsi AES-256-GCM",
       },
     ],
   },
   {
-    title: "DevOps, Keamanan & Observabilitas",
+    title: "Robotika Otonom, Keamanan & Observabilitas",
     description:
-      "Automasi infrastruktur, penguatan keamanan (security hardening), dan telemetri metrik sistem.",
+      "Dari sistem penerbangan drone otonom di Tugas Akhir UNIKOM hingga pengamanan sistem dan pemantauan produksi.",
     skills: [
       {
-        name: "Prometheus & Metrik",
-        verifiedIn: ["LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Endpoint OpenMetrics, persentil latensi (p50/p95/p99), dan penghitung throughput",
+        name: "ROS 2 Jazzy, PX4 & Gazebo Harmonic",
+        verifiedIn: ["Harvest_Drone"],
+        description: "Navigasi wahana drone otonom, jembatan micro-XRCE-DDS, dan simulasi fisika 3D",
       },
       {
-        name: "Distributed Tracing",
-        verifiedIn: ["LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Pelacakan span waterfall dan pembersihan rahasia otomatis pada payload sensitif",
+        name: "Perencanaan Jalur & LiDAR 2D",
+        verifiedIn: ["Harvest_Drone"],
+        description: "Penghindaran rintangan dinamis <50ms, rute A*, dan pola survei lahan Boustrophedon",
       },
       {
-        name: "Penguatan Keamanan OWASP",
-        verifiedIn: ["AutomatedGraph", "OmniMed-Insight", "Medchain", "LMS"],
-        description: "Derivasi kunci Argon2id / scrypt, kesetaraan timing-safe, cookie HttpOnly, dan proteksi IDOR",
+        name: "Keamanan Aplikasi & Audit Trail",
+        verifiedIn: [
+          "Enterprise-RAG",
+          "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+          "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
+          "Medchain",
+        ],
+        description: "Argon2id, cookie HttpOnly, proteksi CSV CWE-1236, guardrails, dan jejak audit teredaksi",
       },
       {
-        name: "Docker & Orkestrasi Kontainer",
-        verifiedIn: ["Harvest_Drone", "Medchain", "LLMOps-Evaluasi-Model-End-To-End"],
-        description: "Microservice terkontainerisasi, pemrosesan NodeODM, dan spesifikasi beban kerja Kubernetes",
+        name: "Prometheus, Tracing & Docker",
+        verifiedIn: [
+          "LLMOps-Evaluasi-Model-End-To-End",
+          "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+          "Harvest_Drone",
+        ],
+        description: "Pemantauan latensi OpenMetrics, kontainerisasi Docker Compose, dan skrip backup SHA-256",
       },
     ],
   },

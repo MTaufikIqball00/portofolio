@@ -5,25 +5,28 @@ import { getPinnedProjects, getProjectBySlug } from "../src/lib/github/client";
 import { VERIFIED_FALLBACK_PROJECTS } from "../src/lib/github/fallback-data";
 import { constructMetadata, generatePersonJsonLd } from "../src/lib/seo/metadata";
 
-test("VERIFIED_FALLBACK_PROJECTS contains verified repositories and top 3 are deployed to Vercel", () => {
-  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 7);
+test("VERIFIED_FALLBACK_PROJECTS contains 10 verified repositories and top 4 are deployed to Vercel", () => {
+  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 10);
 
-  // Assert top 3 projects have active Vercel deployments
-  for (let i = 0; i < 3; i++) {
+  // Assert top 4 projects have active Vercel deployments
+  for (let i = 0; i < 4; i++) {
     const p = VERIFIED_FALLBACK_PROJECTS[i];
     assert.ok(
       p.homepageUrl && p.homepageUrl.includes("vercel.app"),
-      `Top 3 project ${p.name} must have a live Vercel deployment URL`
+      `Top 4 project ${p.name} must have a live Vercel deployment URL`
     );
   }
 
   const expectedNames = [
     "AutomatedGraph",
+    "Enterprise-RAG",
     "OmniMed-Insight",
     "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
-    "Medchain",
-    "LMS",
+    "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+    "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
     "Harvest_Drone",
+    "LMS",
+    "Medchain",
     "LLMOps-Evaluasi-Model-End-To-End",
   ];
 
@@ -37,13 +40,16 @@ test("VERIFIED_FALLBACK_PROJECTS contains verified repositories and top 3 are de
 
 test("getPinnedProjects returns valid non-empty project list with real source", async () => {
   const { projects, source } = await getPinnedProjects();
-  assert.ok(projects.length >= 6);
+  assert.ok(projects.length >= 10);
   assert.ok(["graphql", "rest", "verified-fallback"].includes(source));
 
-  // Verify each project has required fields
+  // Verify each project has required fields including friendly storytelling fields
   for (const project of projects) {
     assert.ok(project.slug.length > 0);
     assert.ok(project.displayName.length > 0);
+    assert.ok(project.summary.length > 0);
+    assert.ok(project.role.length > 0);
+    assert.ok(project.impact.length > 0);
     assert.ok(project.htmlUrl.startsWith("https://github.com/"));
     assert.ok(typeof project.stars === "number");
     assert.ok(typeof project.forks === "number");
@@ -53,7 +59,7 @@ test("getPinnedProjects returns valid non-empty project list with real source", 
   }
 });
 
-test("getProjectBySlug correctly resolves project by exact slug or uppercase name", async () => {
+test("getProjectBySlug correctly resolves new and existing projects", async () => {
   const p1 = await getProjectBySlug("automatedgraph");
   assert.ok(p1);
   assert.strictEqual(p1.name, "AutomatedGraph");
@@ -62,8 +68,21 @@ test("getProjectBySlug correctly resolves project by exact slug or uppercase nam
   assert.ok(p2);
   assert.strictEqual(p2.name, "Medchain");
 
-  const p3 = await getProjectBySlug("non-existent-slug");
-  assert.strictEqual(p3, null);
+  const p3 = await getProjectBySlug("enterprise-rag");
+  assert.ok(p3);
+  assert.strictEqual(p3.name, "Enterprise-RAG");
+  assert.strictEqual(p3.homepageUrl, "https://enterprise-rag-theta.vercel.app");
+
+  const p4 = await getProjectBySlug("autonomous-billing-integrity-financial-reconciliation-engine");
+  assert.ok(p4);
+  assert.strictEqual(p4.language, "Rust");
+
+  const p5 = await getProjectBySlug("autonomous-decision-intelligence-enterprise-text-to-sql-action-engine");
+  assert.ok(p5);
+  assert.strictEqual(p5.category, "AI & LLMOps");
+
+  const pNull = await getProjectBySlug("non-existent-slug");
+  assert.strictEqual(pNull, null);
 });
 
 test("constructMetadata generates valid Next.js Metadata with canonical URL", () => {

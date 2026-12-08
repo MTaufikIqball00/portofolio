@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/Card";
+import { StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Bot, Cpu, GitBranch, Layers } from "lucide-react";
 import Link from "next/link";
@@ -7,38 +8,52 @@ import React from "react";
 const PILLARS = [
   {
     icon: Bot,
-    title: "Rekayasa AI & LLMOps",
+    spanClass: "md:col-span-7",
+    cardVariant: "accent" as const,
+    iconBgClass: "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]",
+    title: "AI yang Jujur, Terukur & Aman (RAG & Text-to-SQL)",
     description:
-      "Tersertifikasi resmi Ilmuwan Data Madya (BNSP) & NVIDIA OpenUSD: Mengembangkan platform GraphRAG sadar-struktur, graf pengetahuan properti, dan pipeline evaluasi model end-to-end memanfaatkan Ragas, TruLens, serta metrik halusinasi.",
+      "Tersertifikasi Ilmuwan Data Madya (BNSP) & Google Gemini: merancang asisten dokumen berbasis bukti (Enterprise RAG & GraphRAG), penerjemah bahasa alami ke SQL yang read-only (DATA-TO-ACTION), serta sistem evaluasi otomatis agar AI tidak mudah mengarang.",
     verifiedProjects: [
       { name: "AutomatedGraph", slug: "automatedgraph" },
-      { name: "LLMOps-Evaluasi-Model-End-To-End", slug: "llmops-evaluasi-model-end-to-end" },
+      { name: "Enterprise-RAG", slug: "enterprise-rag" },
+      { name: "DATA-TO-ACTION", slug: "autonomous-decision-intelligence-enterprise-text-to-sql-action-engine" },
+      { name: "LLMOps Control Center", slug: "llmops-evaluasi-model-end-to-end" },
     ],
   },
   {
     icon: Cpu,
-    title: "Sistem Kinerja Tinggi & Rust",
+    spanClass: "md:col-span-5",
+    cardVariant: "default" as const,
+    iconBgClass: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]",
+    title: "Backend Kinerja Tinggi & Audit Presisi (Rust)",
     description:
-      "Membangun layanan backend type-safe dan memory-safe dalam Rust (Axum, Tokio, SQLx) dan Python (FastAPI) dengan basis data tertanam SQLite berkinerja tinggi serta konkurensi tinggi.",
+      "Membangun server API yang cepat, aman memori, dan bebas kesalahan pembulatan dengan Rust (Axum, Tokio, SQLx, rust_decimal) untuk diagnostik medis serta rekonsiliasi tagihan keuangan.",
     verifiedProjects: [
       { name: "OmniMed-Insight", slug: "omnimed-insight" },
-      { name: "LLMOps-Evaluasi-Model-End-To-End", slug: "llmops-evaluasi-model-end-to-end" },
+      { name: "ABIFR Financial Engine", slug: "autonomous-billing-integrity-financial-reconciliation-engine" },
     ],
   },
   {
     icon: GitBranch,
-    title: "Robotika Otonom & Simulasi (Tugas Akhir)",
+    spanClass: "md:col-span-5",
+    cardVariant: "sage" as const,
+    iconBgClass: "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)]",
+    title: "Robotika Otonom & Simulasi (Tugas Akhir UNIKOM)",
     description:
-      "Riset & Tugas Akhir di Universitas Komputer Indonesia (IPK 3.39): Merekayasa sistem wahana udara otonom memadukan ROS 2 Jazzy, PX4 Autopilot, dunia simulasi fisika Gazebo Harmonic, penghindaran rintangan dinamis LiDAR, dan perencanaan jalur A*.",
+      "Lulus dengan IPK 3.39 lewat riset wahana drone pemantau lahan pertanian: memadukan ROS 2 Jazzy, PX4 Autopilot, simulasi Gazebo Harmonic, dan LiDAR 2D penghindar rintangan.",
     verifiedProjects: [{ name: "Harvest_Drone", slug: "harvest_drone" }],
   },
   {
     icon: Layers,
-    title: "Full-Stack Enterprise & LMS",
+    spanClass: "md:col-span-7",
+    cardVariant: "default" as const,
+    iconBgClass: "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]",
+    title: "Aplikasi Web Modern, LMS & Sistem Kesehatan",
     description:
-      "Pengalaman sebagai Full Stack Developer di Kemendikbud Bandung (projek LMS) serta rekayasa sistem enterprise berbasis Next.js, Supabase PostgreSQL, kepatuhan regulasi HL7 FHIR R4, dan clustering K-Means.",
+      "Berpengalaman sebagai Full Stack Developer di Kemendikbud Bandung (proyek LMS) serta membangun rekam medis terenkripsi sesuai standar SATUSEHAT menggunakan Next.js, TypeScript, dan PostgreSQL RLS.",
     verifiedProjects: [
-      { name: "LMS", slug: "lms" },
+      { name: "LMS (Kemendikbud)", slug: "lms" },
       { name: "Medchain", slug: "medchain" },
     ],
   },
@@ -46,51 +61,59 @@ const PILLARS = [
 
 export function CompetencyOverview() {
   return (
-    <section className="py-16 border-t border-white/[0.08]">
+    <section className="py-16 border-t border-[var(--border-subtle)]">
       <SectionHeader
-        badge="Kapabilitas Inti"
-        title="Fokus Rekayasa & Pilar Arsitektur"
-        description="Kapabilitas teknis inti yang terverifikasi melalui implementasi perangkat lunak open-source nyata dan arsitektur sistem tingkat produksi."
+        badge="Bidang Keahlian"
+        title="Bagaimana Saya Membantu Mewujudkan Solusi"
+        description="Empat pilar keahlian utama yang dibuktikan langsung oleh kode proyek nyata—mulai dari kecerdasan buatan hingga aplikasi web ramah pengguna."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {PILLARS.map((pillar, idx) => {
           const Icon = pillar.icon;
           return (
-            <Card
-              key={idx}
-              hoverEffect
-              className="space-y-4 border-slate-200/90 dark:border-white/[0.08]"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                  <Icon className="w-5 h-5" />
+            <StaggerItem key={idx} className={pillar.spanClass}>
+              <Card
+                variant={pillar.cardVariant}
+                hoverEffect
+                className="h-full flex flex-col justify-between space-y-5"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 ${pillar.iconBgClass}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg font-bold text-[var(--text-primary)] leading-snug">
+                      {pillar.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                  {pillar.title}
-                </h3>
-              </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {pillar.description}
-              </p>
-
-              <div className="pt-2 border-t border-slate-100 dark:border-white/[0.06] flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-mono text-slate-500">Terverifikasi di:</span>
-                {pillar.verifiedProjects.map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={`/projects/${p.slug}`}
-                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 border border-slate-200 dark:border-white/10 transition-colors"
-                  >
-                    {p.name}
-                  </Link>
-                ))}
-              </div>
-            </Card>
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 flex-wrap">
+                  <span className="text-xs font-medium text-[var(--text-muted)]">
+                    Terlihat di:
+                  </span>
+                  {pillar.verifiedProjects.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/40 transition-colors"
+                    >
+                      {p.name}
+                    </Link>
+                  ))}
+                </div>
+              </Card>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerContainer>
     </section>
   );
 }

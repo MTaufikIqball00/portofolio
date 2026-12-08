@@ -2,16 +2,18 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Github } from "@/components/ui/GithubIcon";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { siteConfig } from "@/config/site";
 import {
   ArrowRight,
   Award,
   Briefcase,
   GraduationCap,
-  Mail,
-  Terminal,
+  MapPin,
+  User,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 interface HeroSectionProps {
@@ -20,247 +22,212 @@ interface HeroSectionProps {
 
 export function HeroSection({ publicReposCount = 39 }: HeroSectionProps) {
   return (
-    <section className="relative pt-6 pb-14 md:pt-12 md:pb-20 overflow-hidden">
-      {/* Subtle ambient lighting */}
+    <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+      {/* Warm ambient soft glows */}
       <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-sky-500/[0.06] dark:bg-sky-500/[0.08] rounded-full blur-[120px] pointer-events-none -z-10"
+        className="absolute -top-20 -right-24 w-[420px] h-[420px] rounded-full bg-[#C85A32]/[0.08] dark:bg-[#E8835E]/[0.08] blur-[110px] pointer-events-none -z-10"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/2 -left-24 w-[360px] h-[360px] rounded-full bg-[#3B6E5C]/[0.08] dark:bg-[#74B39B]/[0.07] blur-[100px] pointer-events-none -z-10"
         aria-hidden="true"
       />
 
-      <div className="max-w-6xl mx-auto space-y-10">
-        {/* Top 2-Column Split: Formal Identity & Executive Profile */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column (7 cols): Formal Intro, Title, Executive Bio, Credentials & CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            {/* Status Pills */}
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column (7 cols): Status, highlights & clear CTAs */}
+          <FadeIn immediate className="lg:col-span-7 space-y-5 text-left">
+            {/* Friendly Status & Location Pills */}
             <div className="flex flex-wrap items-center gap-2.5">
               {siteConfig.hireable && (
-                <Badge variant="success" className="py-1 px-3">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Terbuka untuk Peluang Rekayasa & AI</span>
+                <Badge variant="sage" className="py-1.5 px-3.5 text-xs font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent-secondary)] animate-pulse" />
+                  <span>Terbuka untuk Kolaborasi &amp; Peluang Baru</span>
                 </Badge>
               )}
-              <a
-                href={siteConfig.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                <MapPin className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                <span>{siteConfig.location}</span>
+              </span>
+            </div>
+
+            {/* Friendly Highlight Pills */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <Link
+                href="/projects/lms"
+                className="flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)]/40 shadow-xs transition-all group"
               >
-                <Github className="w-3.5 h-3.5" />
-                <span>github.com/{siteConfig.githubUsername}</span>
-              </a>
-            </div>
-
-            {/* Formal Name & Heading */}
-            <div className="space-y-3">
-              <div className="space-y-1">
-                <p className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
-                  Portofolio Rekayasa Perangkat Lunak & AI
-                </p>
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.12]">
-                  {siteConfig.fullName}
-                </h1>
-              </div>
-
-              <p className="text-sm sm:text-base font-mono font-medium text-slate-700 dark:text-slate-300">
-                {siteConfig.positioning}
-              </p>
-
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-                Software engineer dengan fokus utama pada arsitektur sistem cerdas berbasis bukti nyata, rekayasa backend berkinerja tinggi, dan robotika otonom. Berpengalaman di industri sebagai Full Stack Developer di <strong>Kemendikbud Bandung</strong>, lulusan <strong>Universitas Komputer Indonesia (IPK 3.39)</strong> dengan tugas akhir drone otonom, serta tersertifikasi <strong>Ilmuwan Data Madya (BNSP)</strong>, <strong>Google AI</strong>, &amp; <strong>NVIDIA OpenUSD</strong>.
-              </p>
-            </div>
-
-            {/* Formal Credential Pills */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <div className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] text-xs font-mono text-slate-700 dark:text-slate-300">
-                <Briefcase className="w-4 h-4 text-sky-500 flex-shrink-0" />
-                <div className="flex flex-col">
-                  <span className="font-bold text-slate-900 dark:text-slate-100">Kemendikbud</span>
-                  <span className="text-[11px] text-slate-500">Full Stack Developer</span>
+                <div className="w-9 h-9 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <Briefcase className="w-4 h-4" />
                 </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] text-xs font-mono text-slate-700 dark:text-slate-300">
-                <GraduationCap className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <div className="flex flex-col">
-                  <span className="font-bold text-slate-900 dark:text-slate-100">UNIKOM • IPK 3.39</span>
-                  <span className="text-[11px] text-slate-500">Tugas Akhir: Drone Otonom</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                    Kemendikbud Bandung
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)] truncate">
+                    Full Stack Developer
+                  </p>
                 </div>
-              </div>
+              </Link>
 
-              <div className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] text-xs font-mono text-slate-700 dark:text-slate-300">
-                <Award className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                <div className="flex flex-col">
-                  <span className="font-bold text-slate-900 dark:text-slate-100">Sertifikasi Resmi</span>
-                  <span className="text-[11px] text-slate-500">BNSP, Google, NVIDIA, Cisco</span>
+              <Link
+                href="/projects/harvest_drone"
+                className="flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-secondary)]/40 shadow-xs transition-all group"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center flex-shrink-0">
+                  <GraduationCap className="w-4 h-4" />
                 </div>
-              </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-secondary)] transition-colors truncate">
+                    UNIKOM • IPK 3.39
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)] truncate">
+                    TA: Drone Otonom
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                href="/about"
+                className="flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-warm)]/40 shadow-xs transition-all group"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] flex items-center justify-center flex-shrink-0">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-warm)] transition-colors truncate">
+                    {siteConfig.certificates.length} Sertifikat Resmi
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)] truncate">
+                    BNSP, Google, NVIDIA, Cisco
+                  </p>
+                </div>
+              </Link>
             </div>
 
             {/* Action Buttons */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Button href="/projects" variant="primary" size="md">
-                <span>Jelajahi Projek</span>
+                <span>Lihat Proyek Pilihan</span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
 
-              <Button href={siteConfig.githubUrl} external variant="outline" size="md">
-                <Github className="w-4 h-4" />
-                <span>Profil GitHub</span>
+              <Button href="/about" variant="outline" size="md">
+                <User className="w-4 h-4" />
+                <span>Kenal Lebih Dekat</span>
               </Button>
 
-              <Button href="/contact" variant="ghost" size="md">
-                <Mail className="w-4 h-4" />
-                <span>Kontak</span>
+              <Button href={siteConfig.githubUrl} external variant="ghost" size="md">
+                <Github className="w-4 h-4" />
+                <span>GitHub</span>
               </Button>
             </div>
-          </div>
+          </FadeIn>
 
-          {/* Right Column (5 cols): Formal Executive Profile Card */}
-          <div className="lg:col-span-5 w-full">
-            <Card className="p-6 border-slate-200/90 dark:border-white/[0.1] bg-gradient-to-b from-white to-slate-50/80 dark:from-white/[0.03] dark:to-white/[0.01] shadow-lg space-y-5">
-              {/* Card Header Bar */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
-                    Kredensial Rekayasa
-                  </span>
-                </div>
-                <span className="text-[11px] font-mono text-slate-500">
-                  ID: MT-00
-                </span>
-              </div>
-
-              {/* Profile Identity Row */}
+          {/* Right Column (5 cols): Warm Personal Snapshot Card */}
+          <FadeIn immediate className="lg:col-span-5 w-full">
+            <Card variant="accent" className="p-6 sm:p-7 space-y-6">
+              {/* Friendly Profile Header */}
               <div className="flex items-center gap-4">
-                <div className="relative w-16 h-16 rounded-xl overflow-hidden border-2 border-slate-300 dark:border-white/20 shadow-sm flex-shrink-0">
+                <div className="relative w-18 h-18 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white dark:border-[#2A2420] shadow-md flex-shrink-0">
                   <Image
                     src={siteConfig.avatarUrl}
                     alt={siteConfig.fullName}
                     fill
-                    sizes="64px"
+                    sizes="80px"
                     className="object-cover"
                     priority
                   />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">
+                <div className="space-y-1 min-w-0">
+                  <h1 className="font-extrabold text-xl sm:text-2xl tracking-tight text-[var(--text-primary)] truncate">
                     {siteConfig.fullName}
-                  </h3>
-                  <p className="text-xs font-mono text-sky-600 dark:text-sky-400">
-                    AI Engineer & Software Developer
+                  </h1>
+                  <p className="text-xs sm:text-sm font-medium text-[var(--accent-primary)]">
+                    Lulusan UNIKOM • Eks Dev Kemendikbud
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Bandung, Indonesia
+                  <p className="text-xs text-[var(--text-muted)]">
+                    AI Terapan • Sistem Rust • Web Modern
                   </p>
                 </div>
               </div>
 
-              {/* Structured Key Metrics Rows */}
-              <div className="space-y-2 pt-1 text-xs">
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06]">
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <Briefcase className="w-3.5 h-3.5 text-sky-500 flex-shrink-0" />
-                    <span>Pengalaman Industri</span>
-                  </div>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                    Kemendikbud (2 Bulan)
+              {/* Warm Note */}
+              <div className="p-4 rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                &ldquo;Teknologi terbaik bukan yang paling rumit, melainkan yang paling bisa dipercaya, aman bagi data pengguna, dan terasa ringan saat dipakai.&rdquo;
+              </div>
+
+              {/* 2x2 Friendly Bento Stats */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-0.5">
+                  <span className="text-2xl font-extrabold text-[var(--accent-primary)]">
+                    4
                   </span>
+                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    Live Demo Vercel
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
+                    Siap dicoba langsung
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06]">
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <GraduationCap className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
-                    <span>Pendidikan Terakhir</span>
-                  </div>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                    UNIKOM (IPK 3.39)
+                <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-0.5">
+                  <span className="text-2xl font-extrabold text-[var(--accent-secondary)]">
+                    {siteConfig.verifiedPinnedRepos.length}
                   </span>
+                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    Proyek Pilihan
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
+                    Terverifikasi di GitHub
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06]">
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <Terminal className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
-                    <span>Tugas Akhir Sarjana</span>
-                  </div>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                    Drone Otonom Pertanian
+                <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-0.5">
+                  <span className="text-2xl font-extrabold text-[var(--accent-warm)]">
+                    {siteConfig.certificates.length}
                   </span>
+                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    Sertifikat Resmi
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
+                    Kompetensi tervalidasi
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06]">
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <Award className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
-                    <span>Sertifikasi Profesi</span>
-                  </div>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                    BNSP, Google &amp; NVIDIA ({siteConfig.certificates.length} Lisensi)
+                <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-0.5">
+                  <span className="text-2xl font-extrabold text-[var(--text-primary)]">
+                    {publicReposCount}+
                   </span>
+                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    Repositori Publik
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
+                    Karya open-source
+                  </p>
                 </div>
               </div>
 
-              {/* Core Tech Tags */}
-              <div className="pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-2 font-semibold">
-                  Teknologi & Stack Terapan:
-                </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                  <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">Python</span>
-                  <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Rust</span>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">Next.js 15</span>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">TypeScript</span>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">PostgreSQL</span>
-                  <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">ROS 2</span>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Vercel</span>
-                </div>
+              {/* Tech pill strip */}
+              <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                  Rust &amp; Axum
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                  Python AI
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                  Next.js &amp; TypeScript
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                  PostgreSQL
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                  ROS 2
+                </span>
               </div>
             </Card>
-          </div>
-        </div>
-
-        {/* Bottom 5-Column KPI / Metrics Strip */}
-        <div className="pt-8 border-t border-slate-200/80 dark:border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-left">
-          <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-mono font-bold text-slate-900 dark:text-slate-100">
-              3.39
-            </span>
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">IPK Sarjana di UNIKOM</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">Tugas Akhir: Drone Otonom</p>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-mono font-bold text-slate-900 dark:text-slate-100">
-              2 Bulan
-            </span>
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Kemendikbud Bandung</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">Full Stack Developer (LMS)</p>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-mono font-bold text-slate-900 dark:text-slate-100">
-              {siteConfig.certificates.length}
-            </span>
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Sertifikat Resmi</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">BNSP, Google, NVIDIA, Cisco</p>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-mono font-bold text-slate-900 dark:text-slate-100">
-              {siteConfig.verifiedPinnedRepos.length}
-            </span>
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Projek Terverifikasi</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">3 Live Demo di Vercel</p>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-mono font-bold text-slate-900 dark:text-slate-100">
-              {publicReposCount}
-            </span>
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Repositori Publik</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">Kode Nyata di GitHub</p>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

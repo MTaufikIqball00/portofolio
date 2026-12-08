@@ -19,23 +19,23 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:opacity-50 disabled:pointer-events-none select-none";
+    "inline-flex items-center justify-center font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] disabled:opacity-50 disabled:pointer-events-none select-none active:scale-[0.98]";
 
   const sizeClasses = {
-    sm: "text-xs px-3 py-1.5 gap-1.5",
-    md: "text-sm px-4 py-2 gap-2",
-    lg: "text-base px-5 py-2.5 gap-2.5",
+    sm: "text-xs px-4 py-2 gap-1.5",
+    md: "text-sm px-5 py-2.5 gap-2",
+    lg: "text-base px-6 py-3 gap-2.5",
   };
 
   const variantClasses = {
     primary:
-      "bg-white text-slate-950 hover:bg-slate-200 shadow-sm font-semibold",
+      "bg-[var(--accent-primary)] text-white dark:text-[#171412] hover:bg-[var(--accent-primary-hover)] shadow-sm hover:shadow-md",
     secondary:
-      "bg-white/[0.06] text-slate-200 hover:bg-white/[0.1] border border-white/10",
+      "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:bg-[#EAE1D4] dark:hover:bg-[#342D28] border border-[var(--border-subtle)]",
     outline:
-      "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.05] border border-white/15 hover:border-white/30",
+      "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)]/40 border border-[var(--border-subtle)] shadow-xs",
     ghost:
-      "bg-transparent text-slate-400 hover:text-white hover:bg-white/[0.05]",
+      "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]",
   };
 
   const combinedClass = cn(

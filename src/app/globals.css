@@ -1,23 +1,43 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
-  :root {
-    --bg-base: #07090e;
-    --bg-surface: #0c1019;
-    --bg-surface-elevated: #111726;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(56, 189, 248, 0.35);
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --accent: #38bdf8;
-    --accent-glow: rgba(56, 189, 248, 0.12);
+  :root,
+  html,
+  html.dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg-base: #171412;
+    --bg-surface: #211D1A;
+    --bg-surface-subtle: #2A2420;
+    --bg-surface-elevated: #28231F;
+    --border-subtle: rgba(245, 237, 227, 0.10);
+    --border-strong: rgba(245, 237, 227, 0.22);
+    --text-primary: #F6F1EA;
+    --text-secondary: #C6BCB0;
+    --text-muted: #9C9185;
+    --accent-primary: #E8835E;
+    --accent-primary-hover: #F09675;
+    --accent-primary-soft: rgba(232, 131, 94, 0.14);
+    --accent-secondary: #74B39B;
+    --accent-secondary-soft: rgba(116, 179, 155, 0.14);
+    --accent-warm: #E5A952;
+    --accent-warm-soft: rgba(229, 169, 82, 0.14);
+    --shadow-soft: 0 4px 24px -4px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 14px 34px -8px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    background-color: #07090e;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
   }
 
   body {
@@ -27,7 +47,8 @@
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   /* Accessibility: Prefers reduced motion */
@@ -42,7 +63,7 @@
     }
   }
 
-  /* Custom subtle scrollbar */
+  /* Custom subtle warm scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -51,10 +72,10 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.25);
-    border-radius: 4px;
+    background: rgba(156, 145, 133, 0.28);
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.4);
+    background: rgba(156, 145, 133, 0.45);
   }
 }

@@ -1,18 +1,24 @@
 import { Project } from "@/types/project";
 
 /**
- * Snapshot Terverifikasi Proyek Unggulan GitHub Taufik.
- * Top 3 proyek adalah sistem yang telah di-deploy langsung ke Vercel (Live Demo aktif).
- * Seluruh rincian diverifikasi langsung dari kode, arsitektur, dan commit repositori GitHub asli.
+ * Katalog Terkurasi 10 Proyek Pilihan M Taufik Iqbal.
+ * 4 proyek teratas memiliki Live Demo aktif di Vercel.
+ * Setiap proyek disusun dengan narasi ramah pembaca: ringkasan non-teknis,
+ * masalah & peran, solusi & teknologi, serta dampak nyata.
  */
 export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
   {
     slug: "automatedgraph",
     name: "AutomatedGraph",
     displayName: "AutomatedGraph",
-    tagline: "Mesin GraphRAG Berbasis Bukti Nyata dengan Ekstraksi Graf Properti & Retrieval Hibrida",
+    tagline: "Asisten Riset Dokumen Pintar dengan Graf Pengetahuan & Sitasi Anti-Halusinasi",
+    summary:
+      "Membantu tim membaca dan menghubungkan ribuan halaman dokumen kompleks secara akurat—setiap jawaban AI selalu disertai kutipan sumber halaman asli.",
     description:
-      "Arsitektur GraphRAG sadar-struktur tingkat produksi yang mengintegrasikan ekstraksi graf pengetahuan properti (NetworkX, SQLite), retrieval hibrida (vektor dens + BM25), deteksi komunitas Louvain, dan sitasi inline bebas fabrikasi.",
+      "Mesin GraphRAG berbasis bukti nyata yang memadukan pemetaan graf pengetahuan (NetworkX & SQLite), pencarian hibrida kata kunci + makna (BM25 + Dense Vector), serta validasi sitasi otomatis agar AI tidak pernah mengarang jawaban.",
+    role: "Lead AI & Full-Stack Engineer — merancang pipeline pemrosesan dokumen, algoritma graf pengetahuan, kontrol akses dokumen, dan UI eksplorasi di Vercel.",
+    impact:
+      "Menghilangkan jawaban halusinasi lewat mekanisme penolakan otomatis jika bukti kurang, mempercepat penelusuran relasi lintas dokumen, dan aktif sebagai Live Demo di Vercel.",
     htmlUrl: "https://github.com/MTaufikIqball00/AutomatedGraph",
     homepageUrl: "https://automated-graph.vercel.app",
     language: "Python",
@@ -36,42 +42,41 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     isPinned: true,
     category: "AI & LLMOps",
     problemStatement:
-      "Sistem RAG berbasis vektor murni sering mengalami fragmentasi konteks, ketidakmampuan menemukan hubungan kausalitas lintas dokumen terpisah, halusinasi relasi entitas, dan kegagalan dalam penalaran multi-hop kompleks.",
+      "Pencarian dokumen dengan AI biasa sering gagal menjawab pertanyaan yang butuh menyambungkan fakta dari beberapa file berbeda, dan terkadang memberi jawaban meyakinkan padahal tidak ada di dokumen.",
     solution:
-      "Mesin GraphRAG berbasis bukti nyata yang mengintegrasikan pemotongan dokumen sadar-struktur, ekstraksi entitas/relasi tervalidasi skema, graf properti ACID (NetworkX + SQLite), retrieval hibrida (vektor dens + BM25), deteksi komunitas Louvain, dan sitasi inline anti-fabrikasi yang di-deploy ke Vercel.",
+      "Membangun mesin GraphRAG yang memecah dokumen sesuai struktur bab, memetakan hubungan antar-entitas ke dalam graf pengetahuan, lalu menggabungkan pencarian makna dan kata kunci dengan sitasi inline terverifikasi ([1], [2], [G1]).",
     keyFeatures: [
-      "Live deployment di Vercel dengan antarmuka eksplorasi GraphRAG interaktif",
-      "Pemotong dokumen sadar-struktur dengan hierarki heading dan chunk hashing SHA-256",
-      "Resolver entitas konservatif yang menangani alias, akronim, dan isolasi versi",
+      "Live deployment di Vercel dengan antarmuka eksplorasi GraphRAG yang interaktif",
+      "Pemotong dokumen sadar-struktur (menjaga judul bab & integritas SHA-256)",
       "Penyimpanan graf properti ACID berbasis SQLite dan NetworkX",
-      "Retrieval hibrida memadukan embedding vektor dens dengan inverted index BM25",
-      "Deteksi komunitas Louvain untuk perangkuman tematik lintas dokumen",
-      "Mesin penolakan tegas (abstention) dengan validasi sitasi inline ([1], [2], [G1])",
-      "ACL dokumen tingkat enterprise (Tenant-Wide, Restricted, Private)",
+      "Pencarian hibrida memadukan embedding vektor dengan indeks kata kunci BM25",
+      "Deteksi komunitas Louvain untuk merangkum tema besar lintas dokumen",
+      "Mekanisme penolakan jujur (abstention) disertai sitasi inline terverifikasi",
+      "Kontrol akses dokumen per peran dan tenant (ACL tingkat dokumen)",
     ],
     architecture: {
       overview:
-        "Pipeline empat tahap yang memisahkan penyerapan dokumen, ekstraksi entitas tervalidasi skema, penegakan keamanan multi-tenant, dan sintesis inferensi multi-hop.",
+        "Pipeline empat tahap yang menjaga ketelitian fakta dari dokumen masuk hingga jawaban keluar ke pengguna.",
       components: [
         {
-          title: "1. Penyerapan & Prapemrosesan",
+          title: "1. Pembersihan & Strukturisasi",
           description:
-            "Validator MIME & UTF-8 yang menyuplai chunker sadar-struktur dengan menjaga batas halaman dan heading dokumen.",
+            "Validasi MIME/UTF-8 dan pemecahan dokumen yang tetap menjaga konteks halaman dan sub-judul.",
         },
         {
-          title: "2. Ekstraksi Graf Pengetahuan",
+          title: "2. Pemetaan Graf Pengetahuan",
           description:
-            "Ekstraksi entitas dan relasi tervalidasi skema ke dalam graf properti ACID SQLite dan indeks vektor semantik.",
+            "Ekstraksi entitas dan relasi tervalidasi skema ke dalam graf SQLite dan indeks semantik.",
         },
         {
-          title: "3. Keamanan & Kontrol Akses",
+          title: "3. Keamanan Hak Akses (ACL)",
           description:
-            "Autentikasi sesi HttpOnly dengan penyaringan ACL tingkat dokumen yang ketat sebelum proses retrieval.",
+            "Penyaringan izin dokumen sebelum pencarian berjalan agar pengguna hanya melihat data miliknya.",
         },
         {
-          title: "4. Retrieval Hibrida & Sintesis Bukti",
+          title: "4. Retrieval Hibrida & Sitasi",
           description:
-            "Mesin penjelajahan graf + vektor dens + BM25 dengan proteksi injeksi Cypher dan luaran sitasi terverifikasi.",
+            "Penggabungan penelusuran graf, vektor, dan BM25 untuk merangkai jawaban lengkap dengan rujukan halaman.",
         },
       ],
     },
@@ -88,18 +93,112 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     ],
     highlights: [
       "Live Demo aktif di Vercel: https://automated-graph.vercel.app",
-      "100% verifikasi sitasi inline dengan mekanisme penolakan saat bukti tidak memadai",
-      "Waktu pembuatan graf properti tervalidasi dalam hitungan milidetik via SQLite ACID",
-      "Pencegahan IDOR dan isolasi multi-tenant tervalidasi penuh",
+      "100% verifikasi sitasi inline dengan penolakan otomatis bila bukti tidak cukup",
+      "Pembangunan graf properti dalam hitungan milidetik via SQLite ACID",
+      "Isolasi hak akses multi-tenant dengan proteksi anti-IDOR",
+    ],
+  },
+  {
+    slug: "enterprise-rag",
+    name: "Enterprise-RAG",
+    displayName: "Enterprise RAG",
+    tagline: "Asisten AI Dokumen Internal Perusahaan dengan Backend Rust & Kontrol Akses Ketat",
+    summary:
+      "Membantu karyawan mencari jawaban cepat dari file PDF, Word, Excel, dan CSV perusahaan tanpa risiko kebocoran data antar departemen.",
+    description:
+      "Sistem Retrieval-Augmented Generation (RAG) tingkat enterprise yang ditenagai backend Rust (Axum, Tokio, SQLx). Dilengkapi parser dokumen native (PDF, DOCX, XLSX, CSV), kontrol akses RBAC & ACL per dokumen, multi-stage guardrails, dan audit log teredaksi.",
+    role: "Sole Systems & AI Engineer — memigrasikan seluruh backend ke Rust berkinerja tinggi, membangun parser multi-format, sistem RBAC, serta 11 kategori evaluasi otomatis.",
+    impact:
+      "Lolos 22 Rust tests & 100% benchmark evaluasi pada 11 kategori, mencapai latensi API sub-milidetik tanpa kebocoran data lintas peran, dan Live di Vercel.",
+    htmlUrl: "https://github.com/MTaufikIqball00/Enterprise-RAG",
+    homepageUrl: "https://enterprise-rag-theta.vercel.app",
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 3,
+    forks: 0,
+    updatedAt: "2026-12-08T10:49:36Z",
+    createdAt: "2026-10-27T09:18:02Z",
+    topics: [
+      "rust",
+      "axum",
+      "tokio",
+      "sqlx",
+      "enterprise-rag",
+      "rbac",
+      "guardrails",
+      "sqlite",
+      "vercel",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "AI & LLMOps",
+    problemStatement:
+      "Chatbot AI internal sering membocorkan dokumen rahasia antar divisi (misal gaji HR terbaca staf biasa), lambat memproses file Excel/Word besar, dan rentan terhadap prompt injection.",
+    solution:
+      "Merancang asisten AI berbasis Rust (Axum + Tokio) yang memvalidasi hak akses di tingkat dokumen sebelum AI memproses konteks, dilengkapi guardrail berlapis dan parser dokumen native yang super cepat.",
+    keyFeatures: [
+      "Live deployment di Vercel: antarmuka asisten AI enterprise siap coba",
+      "Backend Rust penuh (Axum 0.7+ & Tokio) yang aman memori dan bebas data race",
+      "Parser dokumen multi-format bawaan: PDF (lopdf), Word (quick-xml), Excel (calamine), dan CSV",
+      "Role-Based Access Control (RBAC) & Document-Level ACL mencegah kebocoran lintas divisi",
+      "Multi-stage guardrails untuk mendeteksi prompt injection & menolak informasi tanpa bukti",
+      "Audit logging teredaksi agar aktivitas tercatat tanpa mengekspos data sensitif",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur full-Rust yang memisahkan gerbang autentikasi/otorisasi, parser dokumen berkecepatan tinggi, penyimpanan SQLite SQLx, dan mesin evaluasi LLM.",
+      components: [
+        {
+          title: "1. Gerbang API & Keamanan Rust",
+          description:
+            "Server Axum asinkron yang menangani sesi pengguna, RBAC, dan penyaringan prompt berbahaya.",
+        },
+        {
+          title: "2. Ekstraktor Dokumen Native",
+          description:
+            "Mengurai PDF halaman-demi-halaman, sheet Excel, tabel Word, dan baris CSV secara langsung di Rust.",
+        },
+        {
+          title: "3. Penyimpanan & Pencarian SQLx",
+          description:
+            "Skema SQLite relasional dengan kueri terverifikasi saat kompilasi untuk akses fragmen dokumen yang cepat.",
+        },
+        {
+          title: "4. Suite Evaluasi & Audit Log",
+          description:
+            "Mengukur kepatuhan jawaban pada 11 skenario uji serta merekam jejak audit yang telah diredaksi.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust 1.80+",
+      "Axum 0.7+",
+      "Tokio",
+      "SQLx 0.8+",
+      "SQLite",
+      "React 18",
+      "Tailwind CSS",
+      "Vercel",
+    ],
+    highlights: [
+      "Live Demo aktif di Vercel: https://enterprise-rag-theta.vercel.app",
+      "22 Rust integration & unit tests lulus seluruhnya",
+      "100% lulus pada 11 kategori benchmark evaluasi keamanan & akurasi LLM",
+      "Mendukung PDF, DOCX, XLSX, dan CSV dengan penomoran halaman & baris presisi",
     ],
   },
   {
     slug: "omnimed-insight",
     name: "OmniMed-Insight",
     displayName: "OmniMed-Insight",
-    tagline: "Gateway Diagnostik AI Klinis Berkinerja Tinggi dengan Grad-CAM & Kepatuhan HL7 FHIR R4",
+    tagline: "Pendamping Diagnostik Citra Medis dengan Penjelasan Visual (Grad-CAM) & Standar FHIR",
+    summary:
+      "Membantu tenaga medis melihat bukan hanya hasil prediksi AI pada gambar medis, tetapi juga area spesifik yang menjadi alasan analisis tersebut.",
     description:
-      "Platform diagnostik medis dwi-runtime tingkat produksi: gateway backend Rust (Axum, Tokio) dengan proteksi IDOR dan derivasi kunci Argon2id, dipadukan dengan modul visi PyTorch DenseNet121, visualisasi peta panas Grad-CAM, dan ekspor HL7 FHIR R4.",
+      "Platform analisis citra medis dual-runtime yang memadukan gerbang backend Rust berkeamanan tinggi (Axum, Tokio, Argon2id) dengan model visi PyTorch DenseNet121, peta panas visual Grad-CAM, dan ekspor data standar rumah sakit HL7 FHIR R4.",
+    role: "Full-Stack & Systems Architect — membangun gerbang API Rust yang aman, mengintegrasikan model visualisasi Grad-CAM, dan menyiapkan ekspor FHIR R4.",
+    impact:
+      "Memberikan transparansi visual bagi dokter untuk memvalidasi temuan AI, menjaga keamanan akun medis dengan Argon2id & anti-IDOR, dan Live di Vercel.",
     htmlUrl: "https://github.com/MTaufikIqball00/OmniMed-Insight",
     homepageUrl: "https://omnimed-insight-wheat.vercel.app/",
     language: "Rust",
@@ -124,41 +223,40 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     isPinned: true,
     category: "High-Performance Systems",
     problemStatement:
-      "Sistem diagnostik AI konvensional seringkali berupa 'kotak hitam' (black box) tanpa transparansi visual, memiliki latensi API tinggi karena beban inferensi, dan tidak mematuhi standar interoperabilitas rumah sakit (HL7 FHIR R4).",
+      "Banyak aplikasi AI medis hanya memberi label hasil tanpa menjelaskan bagian gambar mana yang bermasalah, serta sulit terhubung ke sistem rekam medis rumah sakit.",
     solution:
-      "Gateway dual-runtime menggabungkan Rust (Axum, Tokio) untuk konkurensi asinkron dan otentikasi memori-aman, dengan pipeline inferensi PyTorch DenseNet121 yang menghasilkan peta panas Grad-CAM real-time serta bundle data HL7 FHIR R4, di-deploy siap akses di Vercel.",
+      "Menggabungkan backend Rust berlatensi sangat rendah dengan pipeline Explainable AI (Grad-CAM) sehingga dokter dapat memeriksa sorotan area medis beserta skor kepercayaannya, lalu mengekspor hasilnya ke format HL7 FHIR R4.",
     keyFeatures: [
-      "Live deployment di Vercel: antarmuka analisis diagnostik medis klinis interaktif",
-      "Gateway backend Rust (Axum) berlatensi sub-milidetik dengan isolasi konkurensi Tokio",
-      "Inferensi klasifikasi citra medis PyTorch DenseNet121 dengan visualisasi Grad-CAM",
-      "Kalkulasi metrik ketidakpastian (Shannon entropy) dan peta oklusi fitur",
-      "Ekspor bundle HL7 FHIR R4 (DiagnosticReport, Observation, ImagingStudy)",
-      "Penyimpanan SQLite tertanam dengan migrasi skema berbasis SQLx",
-      "Otentikasi keamanan tinggi dengan derivasi kunci Argon2id dan cookie HttpOnly",
+      "Live deployment di Vercel dengan antarmuka pemeriksaan citra medis interaktif",
+      "Backend Rust (Axum & Tokio) yang menjaga keamanan memori dan kecepatan respons API",
+      "Analisis citra PyTorch DenseNet121 dilengkapi peta panas Grad-CAM real-time",
+      "Indikator ketidakpastian (Shannon entropy) agar keputusan klinis lebih hati-hati",
+      "Ekspor standar internasional HL7 FHIR R4 (DiagnosticReport & ImagingStudy)",
+      "Keamanan akun tingkat medis dengan hashing Argon2id dan proteksi IDOR",
     ],
     architecture: {
       overview:
-        "Pemisahan batas tegas antara gateway backend Rust yang aman memori dengan modul pekerja inferensi deep learning Python.",
+        "Pemisahan tegas antara gerbang autentikasi/API Rust dan layanan komputasi deep learning Python untuk keandalan maksimal.",
       components: [
         {
-          title: "1. Gateway Keamanan & API Rust",
+          title: "1. Gerbang Keamanan Rust (Axum)",
           description:
-            "Layanan Axum yang menangani verifikasi sesi Argon2id, pencegahan IDOR, dan routing asinkron berkecepatan tinggi.",
+            "Menangani autentikasi Argon2id, sesi HttpOnly, validasi kepemilikan data, dan routing cepat.",
         },
         {
-          title: "2. Mesin Diagnostik Deep Learning",
+          title: "2. Mesin Visi Klinis (PyTorch)",
           description:
-            "Model DenseNet121 yang memproses tensor citra medis dan mengekstraksi aktivasi gradien lapisan konvolusi.",
+            "Model DenseNet121 yang memproses citra medis dan menangkap gradien fitur penting.",
         },
         {
-          title: "3. Pipeline Explainable AI (XAI)",
+          title: "3. Visualisasi Explainable AI",
           description:
-            "Generator peta panas Grad-CAM yang menyoroti area fokus patologis pada citra medis untuk verifikasi klinis.",
+            "Menghasilkan peta warna Grad-CAM di atas citra asli agar dokter bisa memverifikasi fokus AI.",
         },
         {
-          title: "4. Lapisan Interoperabilitas FHIR R4",
+          title: "4. Adaptor HL7 FHIR R4",
           description:
-            "Pembuat bundle HL7 FHIR R4 yang mengekspor hasil diagnostik ke sistem rumah sakit secara terstandarisasi.",
+            "Mengemas ringkasan analisis ke format standar pertukaran data rumah sakit.",
         },
       ],
     },
@@ -173,18 +271,23 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     ],
     highlights: [
       "Live Demo aktif di Vercel: https://omnimed-insight-wheat.vercel.app/",
-      "Waktu pengiriman data diagnostik sub-milidetik melalui arsitektur Rust Axum",
-      "Transparansi interpretasi visual Grad-CAM untuk membantu validasi dokter radiologi",
-      "Kepatuhan standar internasional HL7 FHIR R4 siap integrasi PACS/EHR",
+      "Respons API sub-milidetik berkat arsitektur asinkron Rust Axum",
+      "Peta panas Grad-CAM membantu validasi cepat bagi tenaga medis",
+      "Siap integrasi dengan sistem rumah sakit via standar HL7 FHIR R4",
     ],
   },
   {
     slug: "ai-algorithmic-trading-bess-arbitrage-optimizer",
     name: "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
     displayName: "AI Algorithmic Trading & BESS Optimizer",
-    tagline: "Platform Optimasi Arbitrase BESS Skala Industri dengan Inteligensi Surya (Solar PV) & RL",
+    tagline: "Sistem Cerdas Optimasi Penyimpanan Energi Baterai & Surya untuk Pasar Listrik",
+    summary:
+      "Membantu pengelola baterai skala besar (BESS) dan panel surya menentukan waktu terbaik mengisi dan menjual listrik secara otomatis sambil menjaga umur baterai.",
     description:
-      "Platform terintegrasi skala industri untuk Optimasi Arbitrase & Algorithmic Trading Battery Energy Storage System (BESS) serta Modul Data Science Surya (Solar PV) Intelligence, Predictive Maintenance, dan Co-Located Hybrid Dispatch pada pasar listrik grosir (CAISO, ERCOT, ENTSO-E).",
+      "Platform optimasi energi yang menggabungkan peramalan daya surya dan harga listrik (XGBoost & LightGBM), pengambilan keputusan berbasis Reinforcement Learning (PPO), pemodelan kesehatan sel baterai, gateway Rust Axum, dan terminal web interaktif.",
+    role: "AI & Quantitative Systems Developer — merancang model peramalan harga/surya, melatih agen PPO dengan batasan degradasi baterai, serta membangun dashboard trading di Vercel.",
+    impact:
+      "Mengoptimalkan keputusan jual-beli listrik dengan memperhitungkan degradasi baterai nyata, mendukung simulasi pasar global (CAISO, ERCOT, ENTSO-E), dan Live di Vercel.",
     htmlUrl: "https://github.com/MTaufikIqball00/AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
     homepageUrl: "https://ai-algorithmic-trading-bess-arbitra.vercel.app",
     language: "Python",
@@ -208,40 +311,40 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     isPinned: true,
     category: "AI & LLMOps",
     problemStatement:
-      "Pasar listrik grosir modern ditandai oleh volatilitas harga ekstrem akibat penetrasi energi terbarukan (Duck Curve), lonjakan harga petang, dan tarif negatif. Operator sistem penyimpanan energi (BESS) menghadapi tantangan degradasi sel baterai elektrokimia nyata, estimasi State of Charge (SoC), serta kebutuhan peramalan daya surya dan eksekusi arbitrase real-time berlatensi rendah.",
+      "Harga listrik energi terbarukan berubah sangat cepat sepanjang hari. Jika baterai terlalu sering diisi dan dikosongkan demi mengejar selisih harga, baterai cepat rusak dan justru merugikan secara jangka panjang.",
     solution:
-      "Platform terintegrasi yang menggabungkan pemodelan fisika elektrokimia baterai (SoC, DoD, batasan termal), peramalan daya surya & harga listrik via machine learning (XGBoost & LightGBM), optimasi dispatch berbasis Reinforcement Learning (PPO), mesin backtesting deterministik cepat, backend Rust Axum, dan terminal perdagangan web interaktif yang di-deploy ke Vercel.",
+      "Memadukan machine learning untuk memprediksi produksi surya dan harga listrik dengan agen Reinforcement Learning (PPO) yang menimbang potensi profit sekaligus biaya keausan elektrokimia baterai secara real-time.",
     keyFeatures: [
-      "Live deployment di Vercel: Terminal perdagangan web interaktif dengan live charting siap produksi",
-      "Peramalan daya surya & harga listrik grosir dengan ensemble LightGBM & XGBoost",
-      "Optimasi dispatch arbitrase baterai (BESS) menggunakan Reinforcement Learning (PPO)",
-      "Pemodelan fisika degradasi baterai elektrokimia dan batasan termal IEC 61724",
-      "Mesin backtesting deterministik berkecepatan tinggi dengan simulasi pasar listrik nyata",
-      "Manajemen risiko pre-trade dan circuit breaker otomatis",
+      "Live deployment di Vercel dengan terminal web & grafik simulasi pasar interaktif",
+      "Peramalan daya surya & harga listrik berbasis LightGBM dan XGBoost",
+      "Optimasi jadwal isi-jual energi menggunakan Reinforcement Learning (PPO)",
+      "Pemodelan kesehatan & degradasi sel baterai sesuai standar termal IEC 61724",
+      "Mesin backtesting cepat untuk menguji strategi pada data pasar CAISO, ERCOT, dan ENTSO-E",
+      "Circuit breaker otomatis untuk mencegah transaksi berisiko tinggi",
     ],
     architecture: {
       overview:
-        "Arsitektur terdistribusi multi-layer memisahkan engine data science analitik, model inferensi Reinforcement Learning, backend gateway Rust Axum, dan frontend terminal trading interaktif.",
+        "Arsitektur terpadu yang menghubungkan modul prediksi Python, optimizer AI, gateway eksekusi Rust Axum, dan antarmuka dashboard React 19.",
       components: [
         {
-          title: "1. Mesin Data Science & Peramalan (Python)",
+          title: "1. Peramalan Harga & Surya (Python)",
           description:
-            "Pipeline peramalan harga listrik pasar grosir dan estimasi output solar PV berbasis ensemble tree model (LightGBM/XGBoost).",
+            "Memperkirakan fluktuasi harga listrik dan output panel surya dengan model ensemble LightGBM/XGBoost.",
         },
         {
-          title: "2. Optimizer Arbitrase & Dispatch (RL/PPO)",
+          title: "2. Agen Keputusan PPO (RL)",
           description:
-            "Kebijakan Reinforcement Learning Proximal Policy Optimization (PPO) yang memaksimalkan pendapatan arbitrase dengan memperhitungkan degradasi siklus baterai.",
+            "Menentukan strategi charge/discharge optimal dengan memperhitungkan keausan siklus baterai.",
         },
         {
-          title: "3. Gateway Backend & Eksekusi (Rust Axum)",
+          title: "3. Gerbang Eksekusi Rust Axum",
           description:
-            "Layanan backend berkecepatan tinggi dalam Rust untuk manajemen risiko pre-trade, validasi order, dan streaming data pasar.",
+            "Memvalidasi batasan risiko pre-trade dan menyalurkan stream data berlatensi rendah.",
         },
         {
-          title: "4. Terminal Trading Web (React 19 / Vercel)",
+          title: "4. Terminal Analitik Web (Vercel)",
           description:
-            "Antarmuka analitik dan kontrol dispatch real-time dengan grafik visualisasi pasar interaktif yang di-deploy di Vercel.",
+            "Dashboard interaktif React 19 untuk memantau State of Charge (SoC) dan profit simulasi.",
         },
       ],
     },
@@ -258,17 +361,368 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     ],
     highlights: [
       "Live Demo aktif di Vercel: https://ai-algorithmic-trading-bess-arbitra.vercel.app",
-      "Pemodelan fisika sel baterai presisi tinggi memperhitungkan batasan degradasi dan SoC",
-      "Dukungan simulasi pasar grosir listrik (CAISO, ERCOT, ENTSO-E)",
+      "Simulasi fisika baterai yang menjaga keseimbangan antara profit dan umur perangkat",
+      "Mendukung pengujian strategi pada data pasar listrik grosir CAISO, ERCOT, & ENTSO-E",
+    ],
+  },
+  {
+    slug: "autonomous-billing-integrity-financial-reconciliation-engine",
+    name: "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+    displayName: "ABIFR — Financial Reconciliation Engine",
+    tagline: "Mesin Audit Tagihan & Rekonsiliasi Keuangan Otomatis Berbasis Bukti Dokumen",
+    summary:
+      "Membantu tim keuangan mencocokkan invoice, kontrak, dan purchase order secara otomatis untuk menangkap tagihan ganda atau salah hitung sejak dini.",
+    description:
+      "Platform rekonsiliasi keuangan enterprise (Rust Axum + PostgreSQL + Python OCR PaddleOCR PP-OCRv4 + Next.js 15) yang membaca dokumen tagihan digital maupun hasil scan, menormalisasi angka presisi desimal, dan mendeteksi selisih kontrak secara transparan.",
+    role: "Lead Full-Stack & Systems Engineer — membangun arsitektur pemrosesan dokumen multimodal, kalkulasi finansial presisi rust_decimal, dan alur persetujuan dual-approval.",
+    impact:
+      "Mencegah kebocoran finansial dengan aritmetika desimal bebas error pembulatan (nol float), mewajibkan dual-approval pada temuan kritis, serta siap produksi via Docker.",
+    htmlUrl:
+      "https://github.com/MTaufikIqball00/Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 2,
+    forks: 0,
+    updatedAt: "2026-12-08T10:49:39Z",
+    createdAt: "2026-11-24T16:04:46Z",
+    topics: [
+      "rust",
+      "axum",
+      "postgresql",
+      "paddleocr",
+      "financial-reconciliation",
+      "document-intelligence",
+      "nextjs",
+      "docker",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "High-Performance Systems",
+    problemStatement:
+      "Tim finance sering menghabiskan waktu berhari-hari mencocokkan ratusan PDF invoice hasil scan, PO, dan kontrak secara manual—yang rawan melewatkan invoice ganda, salah kurs, atau kelebihan tagih.",
+    solution:
+      "Membangun mesin rekonsiliasi berbasis bukti yang mengekstrak teks & tabel via PyMuPDF/PaddleOCR lengkap dengan koordinat sumbernya, menghitung selisih secara deterministik dengan rust_decimal, lalu menampilkan temuan di Evidence Viewer untuk konfirmasi manusia.",
+    keyFeatures: [
+      "Ingesti dokumen aman (PDF digital/scan, PNG, TIFF, DOCX, XLSX, CSV) dengan fingerprint SHA-256",
+      "Document Intelligence Multimodal (PyMuPDF + PaddleOCR PP-OCRv4) yang mencatat lokasi persis tiap angka",
+      "Perhitungan uang presisi penuh menggunakan rust_decimal (tanpa floating-point f32/f64) & standar ISO 4217",
+      "Verified FX Rates agar konversi mata uang selalu merujuk tanggal & kurs resmi terverifikasi",
+      "Dual-Approval Matrix untuk temuan kritis sebelum laporan audit difinalisasi",
+      "Ekspor laporan CSV/XLSX/PDF terlindung dari CSV formula injection (CWE-1236) + Docker Compose",
+    ],
+    architecture: {
+      overview:
+        "Pipeline bukti audit yang menghubungkan antrean pemrosesan dokumen asinkron PostgreSQL, worker OCR Python, mesin rekonsiliasi Rust, dan antarmuka Next.js 15.",
+      components: [
+        {
+          title: "1. Ingesti & Antrean Aman",
+          description:
+            "Validasi magic bytes, deteksi duplikat SHA-256, dan klaim job PostgreSQL bebas race condition.",
+        },
+        {
+          title: "2. Ekstraksi OCR & Bukti Sumber",
+          description:
+            "Membaca dokumen teks maupun scan dengan menyimpan halaman dan bounding box sumber.",
+        },
+        {
+          title: "3. Mesin Normalisasi & Rekonsiliasi",
+          description:
+            "Mencocokkan nominal invoice terhadap kontrak & PO menggunakan aritmetika rust_decimal yang ketat.",
+        },
+        {
+          title: "4. Evidence Viewer & Dual Approval",
+          description:
+            "Dashboard Next.js 15 bagi auditor untuk memeriksa bukti berdampingan dan menyetujui temuan.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum, rust_decimal)",
+      "PostgreSQL",
+      "Python (PyMuPDF, PaddleOCR)",
+      "Next.js 15",
+      "Tailwind CSS",
+      "Docker Compose",
+    ],
+    highlights: [
+      "Nol kesalahan pembulatan finansial berkat penggunaan mutlak tipe rust_decimal & standar ISO 4217",
+      "Setiap angka hasil ekstraksi menyimpan koordinat & halaman sumber asli untuk diaudit",
+      "Keamanan berlapis: Argon2, HttpOnly JWT + X-CSRF-Token, proteksi CWE-1236, dan skrip backup SHA-256",
+    ],
+  },
+  {
+    slug: "autonomous-decision-intelligence-enterprise-text-to-sql-action-engine",
+    name: "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
+    displayName: "DATA-TO-ACTION — Text-to-SQL & Action Engine",
+    tagline: "Analis Data AI Bahasa Alami ke SQL yang Read-Only, Aman, & Terkontrol Manusia",
+    summary:
+      "Memungkinkan tim bisnis bertanya soal data perusahaan dengan bahasa sehari-hari untuk langsung menjadi grafik dan peringatan otomatis—tanpa risiko AI merusak database.",
+    description:
+      "Platform Decision Intelligence berbasis Rust (Axum, SQLx, sqlparser AST validator), PostgreSQL 17.12 dengan Row-Level Security (RLS), serta Next.js 16 + Tailwind CSS v4. Mengubah pertanyaan bahasa alami menjadi kueri SQL read-only yang lolos validasi AST deterministik.",
+    role: "Lead Systems & AI Engineer — merancang validator PostgreSQL AST anti-injeksi, isolasi database analitik read-only, Live Dashboards, serta Human-in-the-Loop Action Center.",
+    impact:
+      "Menjamin nol eksekusi SQL berbahaya berkat validasi AST sqlparser pada setiap kueri dan menjaga keputusan penting tetap lewat persetujuan manusia.",
+    htmlUrl:
+      "https://github.com/MTaufikIqball00/Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 2,
+    forks: 0,
+    updatedAt: "2026-12-08T10:49:39Z",
+    createdAt: "2026-11-24T16:04:18Z",
+    topics: [
+      "rust",
+      "axum",
+      "sqlparser",
+      "text-to-sql",
+      "postgresql",
+      "rls",
+      "nextjs",
+      "tailwindcss",
+      "decision-intelligence",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "AI & LLMOps",
+    problemStatement:
+      "Tim non-teknis sering menunggu antrean tim data hanya untuk menarik angka laporan, namun memberi AI akses langsung ke database perusahaan sangat berisiko salah kueri atau menghapus data.",
+    solution:
+      "Membangun platform Text-to-SQL di Rust di mana setiap kueri AI wajib melewati validator AST PostgreSQL (sqlparser) serta berjalan di koneksi read-only dengan kebijakan RLS sebelum tampil sebagai widget grafik atau memicu aturan Action Engine.",
+    keyFeatures: [
+      "Zero Unvalidated SQL Execution: semua kueri wajib lolos validator AST sqlparser PostgreSQL",
+      "Pemisahan tegas database metadata aplikasi dan database analitik read-only + RLS",
+      "Live Interactive Dashboards (/dashboards) dengan grafik otomatis & tombol Refresh Live",
+      "Human-in-the-Loop Action Engine (/actions) untuk memantau metrik terjadwal secara aman",
+      "Tata kelola RBAC, koneksi DB terenkripsi, caching pool PgPool SHA-256, dan audit log lengkap",
+      "Keamanan sesi cookie HttpOnly + sliding-window rate limiter + proteksi CSV formula injection",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur secure-by-design yang memvalidasi struktur sintaks SQL sebelum menyentuh PostgreSQL dan memisahkan jalur kontrol admin dari analitik pengguna.",
+      components: [
+        {
+          title: "1. Translator & Katalog Semantik",
+          description:
+            "Menerjemahkan pertanyaan bahasa Indonesia/Inggris menjadi kandidat SQL berbekal konteks tabel.",
+        },
+        {
+          title: "2. Validator AST Deterministik (Rust)",
+          description:
+            "Memeriksa AST kueri (termasuk subquery dan UNION) dengan sqlparser agar mutlak hanya SELECT aman.",
+        },
+        {
+          title: "3. Eksekutor Read-Only & RLS",
+          description:
+            "Menjalankan kueri di PgPool terisolasi pada PostgreSQL 17 sesuai batasan peran pemanggil.",
+        },
+        {
+          title: "4. Dashboards & Action Center",
+          description:
+            "Antarmuka Next.js 16 untuk menyimpan widget grafik dan meninjau notifikasi keputusan bisnis.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum, Tokio, SQLx)",
+      "sqlparser (PostgreSQL AST)",
+      "PostgreSQL 17.12 (RLS)",
+      "Next.js 16",
+      "Tailwind CSS v4",
+      "TypeScript",
+    ],
+    highlights: [
+      "100% kueri melewati inspeksi AST deterministik (mencegah mutasi data atau kebocoran scope)",
+      "Live Dashboards mendukung penambahan widget langsung dari hasil tanya jawab AI",
+      "Autentikasi aman berbasis cookie HttpOnly tanpa JWT di localStorage",
+    ],
+  },
+  {
+    slug: "harvest_drone",
+    name: "Harvest_Drone",
+    displayName: "Harvest_Drone (Tugas Akhir UNIKOM)",
+    tagline:
+      "Tugas Akhir di Universitas Komputer Indonesia (IPK 3.39) — Drone Otonom Pemantauan Lahan Pertanian berbasis ROS 2 Jazzy & PX4",
+    summary:
+      "Membantu petani memantau kondisi tanaman dan luas lahan dari udara secara otomatis menggunakan drone pintar penghindar rintangan dan stasiun kontrol berbasis web.",
+    description:
+      "Sistem kendali drone otonom terpadu yang saya kembangkan sebagai Tugas Akhir sarjana di Universitas Komputer Indonesia (IPK 3.39). Menggabungkan ROS 2 Jazzy, PX4 Autopilot, simulasi fisika 3D Gazebo Harmonic, sensor LiDAR 2D, dan Ground Control Station Next.js 15.",
+    role: "Researchers & Autonomous Systems Developer — mengerjakan tugas akhir mandiri dari arsitektur navigasi ROS 2/PX4, algoritma A*/Boustrophedon, hingga dashboard peta luring.",
+    impact:
+      "Berhasil diselesaikan sebagai penelitian Tugas Akhir di UNIKOM dengan IPK 3.39, mampu memetakan rute lahan otomatis dengan penghindaran rintangan LiDAR responsif <50ms.",
+    htmlUrl: "https://github.com/MTaufikIqball00/Harvest_Drone",
+    homepageUrl: null,
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 2,
+    forks: 0,
+    updatedAt: "2026-10-30T04:33:18Z",
+    createdAt: "2026-10-26T15:26:01Z",
+    topics: [
+      "ros2",
+      "px4",
+      "gazebo",
+      "drone",
+      "precision-agriculture",
+      "lidar",
+      "path-planning",
+      "nextjs",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "Autonomous Systems & Robotics",
+    problemStatement:
+      "Memantau kondisi tanaman di lahan pertanian yang luas secara manual memakan waktu lama, melelahkan, dan sering terlambat mendeteksi area yang butuh perawatan.",
+    solution:
+      "Mengembangkan sistem penerbangan otonom di mana operator cukup menentukan batas lahan di web GCS, lalu drone menyusun jalur survei zig-zag (Boustrophedon), menghindari halangan via LiDAR 2D, dan mengirim telemetri langsung.",
+    keyFeatures: [
+      "Perencanaan jalur survei otomatis berbasis pola Boustrophedon dan algoritma A*",
+      "Penghindaran rintangan dinamis real-time menggunakan sensor LiDAR 2D",
+      "Integrasi komunikasi micro-XRCE-DDS antara ROS 2 Jazzy dan PX4 Autopilot",
+      "Simulasi fisika 3D realistis menggunakan Gazebo Harmonic (SITL)",
+      "Dashboard Ground Control Station (GCS) Next.js 15 dengan dukungan peta offline PMTiles",
+      "Pipeline analisis indeks kesehatan vegetasi (NDVI) & ortofoto udara",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur tiga lapis yang menyatukan kendali autopilot wahana udara, pemrosesan sensor ROS 2, dan stasiun operator web yang ramah pengguna.",
+      components: [
+        {
+          title: "1. Autopilot & Stabilitas (PX4)",
+          description:
+            "Mengatur navigasi GPS/IMU, stabilitas terbang, dan eksekusi waypoint otonom.",
+        },
+        {
+          title: "2. Persepsi & Navigasi (ROS 2)",
+          description:
+            "Memproses data pointcloud LiDAR 2D untuk menghindari penghalang serta menghitung jalur A*.",
+        },
+        {
+          title: "3. Simulasi Fisika 3D (Gazebo)",
+          description:
+            "Menguji misi terbang dan dinamika sensor secara virtual sebelum uji lapangan.",
+        },
+        {
+          title: "4. Ground Control Station Web",
+          description:
+            "Dashboard Next.js 15 untuk merencanakan misi dan memantau posisi drone secara langsung.",
+        },
+      ],
+    },
+    techStack: [
+      "Python 3.12",
+      "ROS 2 Jazzy",
+      "PX4 Autopilot",
+      "Gazebo Harmonic",
+      "Next.js 15",
+      "OpenCV",
+      "LiDAR 2D",
+    ],
+    highlights: [
+      "Projek Tugas Akhir (Skripsi) di Universitas Komputer Indonesia dengan perolehan IPK 3.39",
+      "Penghindaran rintangan LiDAR dinamis dengan waktu respons di bawah 50ms",
+      "Peta luring PMTiles memungkinkan pengoperasian di area kebun tanpa sinyal internet",
+    ],
+  },
+  {
+    slug: "lms",
+    name: "LMS",
+    displayName: "LMS — Kemendikbud Bandung",
+    tagline:
+      "Pengalaman Kerja di Kemendikbud Bandung (Full Stack Developer, 2 Bulan) — Platform Belajar Cerdas dengan Profiling Mahasiswa K-Means",
+    summary:
+      "Platform pembelajaran digital yang membantu pengajar mengelola kelas, tugas, dan mendeteksi lebih dini mahasiswa yang membutuhkan pendampingan belajar.",
+    description:
+      "Learning Management System (LMS) yang saya kembangkan selama bekerja 2 bulan sebagai Full Stack Developer di Kemendikbud Bandung. Memadukan antarmuka Next.js 15 yang ramah pengguna, database PostgreSQL/Supabase dengan RLS, serta analisis clustering K-Means.",
+    role: "Full Stack Developer (Kemendikbud Bandung — 2 Bulan) — membangun antarmuka web Next.js, desain database PostgreSQL/Supabase, sistem akses RBAC/RLS, dan modul K-Means.",
+    impact:
+      "Menghadirkan pengalaman belajar-mengajar yang terstruktur, mengamankan privasi data antar kelas dengan Row-Level Security, dan membantu intervensi akademik lebih cepat.",
+    htmlUrl: "https://github.com/MTaufikIqball00/LMS",
+    homepageUrl: null,
+    language: "TypeScript",
+    languageColor: "#3178c6",
+    stars: 2,
+    forks: 0,
+    updatedAt: "2026-10-31T06:40:51Z",
+    createdAt: "2026-10-26T15:26:01Z",
+    topics: [
+      "nextjs",
+      "typescript",
+      "supabase",
+      "postgresql",
+      "kmeans",
+      "machine-learning",
+      "rbac",
+      "lms",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "Enterprise Web & Healthcare",
+    problemStatement:
+      "Platform pembelajaran biasa sering hanya menjadi tempat kumpul tugas, sehingga pengajar kesulitan melihat lebih awal siswa/mahasiswa mana yang mulai tertinggal dalam kelas besar.",
+    solution:
+      "Membangun LMS berbasis Next.js 15 dan Supabase PostgreSQL yang tidak hanya mempermudah distribusi materi dan kuis, tetapi juga mengelompokkan pola keaktifan peserta menggunakan K-Means agar dosen bisa segera memberi bantuan.",
+    keyFeatures: [
+      "Sistem deteksi dini peserta belajar berbasis algoritma clustering K-Means",
+      "Hak akses terpisah (RBAC & RLS) untuk Pengajar, Mahasiswa, dan Administrator",
+      "Pelacakan progres materi, absensi otomatis, dan modul kuis interaktif",
+      "Penyimpanan tugas terproteksi dengan tautan unduhan bertanda tangan (signed URLs)",
+      "Dashboard ringkasan kelas yang mudah dipahami oleh pengajar non-teknis",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur Next.js 15 App Router yang cepat di sisi pengguna dan terhubung aman ke PostgreSQL Supabase dengan isolasi data tingkat baris.",
+      components: [
+        {
+          title: "1. Antarmuka Web Next.js 15",
+          description:
+            "Dashboard responsif yang nyaman dipakai di laptop maupun ponsel untuk pengajar dan siswa.",
+        },
+        {
+          title: "2. Mesin Profiling K-Means",
+          description:
+            "Mengelompokkan metrik keaktifan dan nilai kuis guna memetakan kebutuhan pendampingan.",
+        },
+        {
+          title: "3. PostgreSQL & Row-Level Security",
+          description:
+            "Memastikan data nilai dan tugas tiap peserta terisolasi aman sesuai perannya.",
+        },
+        {
+          title: "4. Manajemen Berkas Supabase",
+          description:
+            "Menyimpan materi ajar dan tugas siswa dengan akses berbatas waktu.",
+        },
+      ],
+    },
+    techStack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Supabase",
+      "Scikit-Learn (K-Means)",
+    ],
+    highlights: [
+      "Projek dikembangkan selama masa kerja 2 bulan sebagai Full Stack Developer di Kemendikbud Bandung",
+      "Clustering K-Means membantu memetakan peserta yang membutuhkan bimbingan tambahan",
+      "Isolasi data ketat lewat PostgreSQL Row-Level Security (RLS)",
     ],
   },
   {
     slug: "medchain",
     name: "Medchain",
     displayName: "Medchain",
-    tagline: "Manajemen Rekam Medis Elektronik (EHR) Terdesentralisasi dengan Audit Kriptografis",
+    tagline: "Rekam Medis Elektronik Terenkripsi & Terverifikasi Blockchain sesuai Standar SATUSEHAT",
+    summary:
+      "Menjaga catatan riwayat kesehatan pasien tetap rahasia dengan enkripsi kuat, tidak bisa diubah diam-diam, dan mudah terhubung ke standar SATUSEHAT.",
     description:
-      "Sistem rekam medis elektronik terdesentralisasi yang menggabungkan Hyperledger Fabric v2.5, kontrak pintar Ethereum, enkripsi AES-256-GCM, dan integrasi standar kesehatan Indonesia (SATUSEHAT & SIMRS).",
+      "Sistem Rekam Medis Elektronik (EHR) terdesentralisasi yang menggabungkan enkripsi data AES-256-GCM, jaringan konsorsium Hyperledger Fabric v2.5, smart contract Ethereum, dan adaptor interoperabilitas kesehatan nasional (SATUSEHAT & SIMRS).",
+    role: "Blockchain & Full-Stack Engineer — merancang skema enkripsi off-chain, chaincode audit trail Hyperledger Fabric, dan adaptor format SATUSEHAT.",
+    impact:
+      "Mencegah manipulasi riwayat medis dengan jejak audit permanen dan menjaga kerahasiaan data klinis pasien meskipun disimpan terdistribusi.",
     htmlUrl: "https://github.com/MTaufikIqball00/Medchain",
     homepageUrl: null,
     language: "TypeScript",
@@ -292,40 +746,39 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     isPinned: true,
     category: "Enterprise Web & Healthcare",
     problemStatement:
-      "Sistem rekam medis konvensional rentan terhadap akses data tanpa izin, kebocoran data terpusat, modifikasi riwayat medis secara sepihak, serta kesulitan integrasi lintas fasilitas kesehatan di bawah regulasi SATUSEHAT/SIMRS.",
+      "Data rekam medis di banyak sistem masih rentan terhadap perubahan tanpa jejak atau kebocoran, sekaligus sulit dipertukarkan secara aman antar klinik dan rumah sakit.",
     solution:
-      "Arsitektur manajemen EHR terdesentralisasi yang memadukan Hyperledger Fabric untuk audit jejak medis yang tidak dapat dimanipulasi, enkripsi payload data tingkat field (AES-256-GCM), dan gateway interoperabilitas SATUSEHAT/SIMRS.",
+      "Mengenkripsi isi rekam medis dengan AES-256-GCM, lalu mencatat sidik jari integritas serta persetujuan akses pasien pada Hyperledger Fabric agar setiap akses sah tercatat permanen.",
     keyFeatures: [
-      "Enkripsi payload rekam medis menggunakan AES-256-GCM dengan manajemen kunci terisolasi",
-      "Buku besar transaksi Hyperledger Fabric v2.5 dengan audit trail permanen",
-      "Anchor smart contract Solidity untuk verifikasi integritas root hash eksternal",
-      "Integrasi regulasi SATUSEHAT Kemenkes RI dan adapter SIMRS",
-      "Kontrol akses berbasis peran (RBAC) untuk Dokter, Pasien, dan Administrator Rumah Sakit",
-      "Persetujuan pasien (consent management) berbasis tanda tangan kriptografi",
+      "Enkripsi isi rekam medis menggunakan AES-256-GCM di tingkat field data",
+      "Catatan audit permanen di Hyperledger Fabric v2.5 yang tidak dapat diubah sepihak",
+      "Verifikasi integritas root hash melalui smart contract Solidity",
+      "Adaptor kompatibilitas regulasi SATUSEHAT Kemenkes RI & SIMRS",
+      "Manajemen persetujuan pasien (patient consent) & RBAC untuk dokter/admin",
     ],
     architecture: {
       overview:
-        "Arsitektur berlapis yang memisahkan antarmuka Next.js reaktif, gateway API off-chain berkinerja tinggi, dan jaringan konsorsium blockchain Hyperledger Fabric.",
+        "Arsitektur hibrida off-chain & on-chain: data sensitif dienkripsi di database, sedangkan bukti integritas dan izin akses tercatat di konsorsium blockchain.",
       components: [
         {
-          title: "1. Antarmuka Web Pasien & Klinis",
+          title: "1. Portal Pasien & Klinisi",
           description:
-            "Aplikasi Next.js dengan dashboard visualisasi rekam medis terenkripsi dan manajemen persetujuan akses.",
+            "Antarmuka Next.js bagi dokter dan pasien untuk melihat riwayat serta memberi izin akses.",
         },
         {
-          title: "2. Gateway API & Kriptografi",
+          title: "2. Gateway Enkripsi API",
           description:
-            "Layanan API Node.js/TypeScript untuk derivasi kunci, enkripsi field AES-256, dan validasi sesi.",
+            "Layanan TypeScript/Node.js yang mengenkripsi payload AES-256-GCM sebelum disimpan.",
         },
         {
-          title: "3. Jaringan Konsorsium Blockchain",
+          title: "3. Konsorsium Hyperledger Fabric",
           description:
-            "Peer node Hyperledger Fabric yang menjalankan chaincode Go/TypeScript untuk merekam mutasi data.",
+            "Menjalankan chaincode untuk merekam setiap peristiwa akses atau pembaruan rekam medis.",
         },
         {
-          title: "4. Adapter Standar SATUSEHAT",
+          title: "4. Adaptor SATUSEHAT FHIR",
           description:
-            "Modul transformer data klinis lokal ke dalam format resource HL7 FHIR resmi kementerian kesehatan.",
+            "Mengonversi data klinis ke format resource standar Kementerian Kesehatan.",
         },
       ],
     },
@@ -339,101 +792,23 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Tailwind CSS",
     ],
     highlights: [
-      "Arsitektur zero-knowledge storage di mana server database tidak dapat membaca rekaman terenkripsi",
-      "Kepatuhan regulasi rekam medis elektronik nasional (SATUSEHAT Kemenkes)",
-      "Audit trail tamper-proof diuji pada jaringan konsorsium multi-node",
-    ],
-  },
-  {
-    slug: "harvest_drone",
-    name: "Harvest_Drone",
-    displayName: "Harvest_Drone (Tugas Akhir)",
-    tagline:
-      "Tugas Akhir di Universitas Komputer Indonesia (IPK 3.39) — Sistem Misi UAV Otonom untuk Pertanian Presisi berbasis ROS 2 Jazzy, PX4 & Gazebo",
-    description:
-      "Sistem kendali misi drone otonom terpadu untuk monitoring lahan pertanian yang dikembangkan sebagai penelitian Tugas Akhir sarjana di Universitas Komputer Indonesia (IPK 3.39). Mengintegrasikan ROS 2 Jazzy, PX4 Autopilot, dunia simulasi fisika Gazebo Harmonic 3D, sensor LiDAR 2D untuk penghindaran rintangan dinamis, dan dashboard Ground Control Station (GCS) berbasis Next.js 15.",
-    htmlUrl: "https://github.com/MTaufikIqball00/Harvest_Drone",
-    homepageUrl: null,
-    language: "Python",
-    languageColor: "#3572A5",
-    stars: 2,
-    forks: 0,
-    updatedAt: "2026-10-30T04:33:18Z",
-    createdAt: "2026-10-26T15:26:01Z",
-    topics: [
-      "ros2",
-      "px4",
-      "gazebo",
-      "drone",
-      "precision-agriculture",
-      "lidar",
-      "path-planning",
-      "nextjs",
-    ],
-    isArchived: false,
-    isPinned: true,
-    category: "Autonomous Systems & Robotics",
-    problemStatement:
-      "Monitoring lahan pertanian berskala luas secara manual membutuhkan tenaga kerja intensif, lambat, dan tidak akurat dalam mendeteksi degradasi tanaman serta menentukan waktu panen yang optimal.",
-    solution:
-      "Sistem otonom drone pertanian presisi yang menghubungkan middleware ROS 2 Jazzy dan PX4 Autopilot untuk survei waypoint otomatis (pola Boustrophedon), penghindaran rintangan LiDAR dinamis, serta transmisi telemetri real-time ke web GCS Next.js 15.",
-    keyFeatures: [
-      "Perencanaan misi penerbangan otomatis dengan pola survei Boustrophedon dan A*",
-      "Penghindaran rintangan dinamis real-time menggunakan sensor LiDAR 2D",
-      "Integrasi jembatan komunikasi micro-XRCE-DDS antara ROS 2 Jazzy dan PX4 Autopilot",
-      "Dunia simulasi fisika 3D Gazebo Harmonic dengan model medan lahan pertanian realistis",
-      "Dashboard Ground Control Station (GCS) Next.js 15 dengan peta offline PMTiles",
-      "Pipeline estimasi indeks vegetasi (NDVI) dan fotogrametri ortofoto udara",
-    ],
-    architecture: {
-      overview:
-        "Arsitektur sistem otonom tiga tingkat: node komputasi on-board drone (ROS 2/PX4), simulator fisika SITL (Gazebo), dan dashboard stasiun kendali darat (Next.js GCS).",
-      components: [
-        {
-          title: "1. Autopilot & Kendali On-board (PX4)",
-          description:
-            "Firmware pengendali stabilitas wahana, navigasi GPS/IMU, dan eksekusi penerbangan autonomous waypoint.",
-        },
-        {
-          title: "2. Middleware & Sensor Perseptual (ROS 2)",
-          description:
-            "Node pemrosesan data pointcloud LiDAR 2D, penghindaran tubrukan dinamis, dan kalkulasi jalur A*.",
-        },
-        {
-          title: "3. Simulasi Fisika 3D (Gazebo Harmonic)",
-          description:
-            "Lingkungan simulasi Software-In-The-Loop (SITL) dengan simulasi dinamika angin dan sensor lidar.",
-        },
-        {
-          title: "4. Ground Control Station (Next.js 15)",
-          description:
-            "Antarmuka operator web dengan WebSocket telemetry streaming dan visualisasi jalur misi interaktif.",
-        },
-      ],
-    },
-    techStack: [
-      "Python 3.12",
-      "ROS 2 Jazzy",
-      "PX4 Autopilot",
-      "Gazebo Harmonic",
-      "Next.js 15",
-      "OpenCV",
-      "LiDAR 2D",
-    ],
-    highlights: [
-      "Projek Tugas Akhir (Skripsi) di Universitas Komputer Indonesia dengan perolehan IPK 3.39",
-      "Survei waypoint otomatis dengan jangkauan presisi dan toleransi margin keamanan",
-      "Penghindaran rintangan LiDAR dinamis dengan latensi responsif di bawah 50ms",
-      "Stasiun kendali darat mandiri dengan dukungan peta offline untuk area perkebunan terpencil",
+      "Data medis pasien tetap terenkripsi (server penyimpan tidak bisa membaca isi plaintext)",
+      "Selaras dengan standar interoperabilitas SATUSEHAT & SIMRS",
+      "Jejak audit tamper-proof teruji pada jaringan multi-node",
     ],
   },
   {
     slug: "llmops-evaluasi-model-end-to-end",
     name: "LLMOps-Evaluasi-Model-End-To-End",
     displayName: "LLMOps Control Center",
-    tagline: "Pipeline Evaluasi End-to-End LLM untuk Pengukuran Halusinasi & Observabilitas Model",
+    tagline: "Sistem Penilaian Otomatis & Pemantauan Kualitas Model AI Sebelum Dirilis ke Pengguna",
+    summary:
+      "Memastikan asisten AI selalu akurat, cepat, dan jarang berhalusinasi dengan menguji kualitas jawabannya secara otomatis sebelum dan saat digunakan.",
     description:
-      "Pusat kontrol dan pipeline evaluasi komprehensif untuk Large Language Models. Mengukur tingkat halusinasi, relevansi jawaban, dan kesesuaian konteks menggunakan framework Ragas dan TruLens, didukung metrik performa Prometheus, tracing span terdistribusi, dan backend Rust Axum.",
+      "Pusat evaluasi dan observabilitas model AI end-to-end. Mengukur akurasi fakta dan tingkat halusinasi memakai Ragas dan TruLens, memantau kecepatan respon lewat Prometheus, serta ditenagai server agregasi metrik Rust Axum.",
+    role: "AI & MLOps Engineer — membangun harness evaluasi Ragas/TruLens, pengumpul metrik Rust Axum, dan dashboard pemantauan performa model.",
+    impact:
+      "Memudahkan tim melihat model mana yang paling akurat dan hemat biaya sekaligus mencegah pembaruan prompt yang menurunkan kualitas jawaban lolos ke produksi.",
     htmlUrl: "https://github.com/MTaufikIqball00/LLMOps-Evaluasi-Model-End-To-End",
     homepageUrl: null,
     language: "Rust",
@@ -457,40 +832,39 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     isPinned: true,
     category: "AI & LLMOps",
     problemStatement:
-      "Penerapan LLM dalam produksi seringkali menghadapi risiko halusinasi, regresi performa saat pembaruan prompt/model, serta ketiadaan metrik kuantitatif yang objektif untuk mengevaluasi kualitas output sebelum dirilis ke pengguna.",
+      "Mengubah sedikit teks prompt atau versi model AI sering diam-diam menurunkan ketepatan jawaban di aplikasi produksi, namun mengeceknya secara manual satu per satu tidak mungkin dilakukan.",
     solution:
-      "Pipeline evaluasi LLMOps otomatis end-to-end yang memvalidasi output model terhadap skor faithfulness, relevansi konteks, dan toksisitas menggunakan Ragas dan TruLens, dilengkapi sistem observabilitas metrik Prometheus dan gateway Rust Axum.",
+      "Menyediakan pipeline uji kualitas otomatis berbasis Ragas & TruLens yang memberi skor fakta, lalu mengirim telemetry latensi dan hasil benchmark ke server Rust Axum + Prometheus agar perubahan kualitas langsung terdeteksi.",
     keyFeatures: [
-      "Scoring halusinasi dan kesesuaian fakta otomatis (Faithfulness & Answer Relevance)",
-      "Pengukuran presisi dan recall konteks dokumen retrieval RAG",
-      "Backend analitik Rust Axum dengan pemrosesan metrik berkecepatan tinggi",
-      "Dashboard observabilitas dengan integrasi Prometheus dan OpenMetrics",
-      "Distributed tracing untuk memvisualisasikan waterfall latency tiap tahapan rantai inferensi",
-      "Sistem regression testing otomatis yang menggagalkan pipeline CI/CD jika akurasi model menurun",
+      "Pengukuran otomatis halusinasi dan kesesuaian fakta (Faithfulness & Answer Relevance)",
+      "Evaluasi ketepatan pengambilan dokumen referensi (Context Precision & Recall)",
+      "Server agregasi metrik Rust Axum yang sangat ringan dan cepat",
+      "Pemantauan tren latensi (p50/p95/p99) dan biaya token via Prometheus OpenMetrics",
+      "Quality gate di pipeline CI/CD untuk menahan rilis jika skor akurasi turun",
     ],
     architecture: {
       overview:
-        "Arsitektur evaluasi end-to-end yang menghubungkan harness benchmarking evaluasi, server analitik Rust, dan dashboard visualisasi performa model.",
+        "Menghubungkan evaluator Python (Ragas/TruLens) dengan layanan telemetry Rust dan visualisasi tren kualitas model.",
       components: [
         {
-          title: "1. Harness Evaluasi (Ragas & TruLens)",
+          title: "1. Mesin Uji Ragas & TruLens",
           description:
-            "Modul penilai yang membandingkan pasangan pertanyaan, konteks referensi, dan jawaban model secara objektif.",
+            "Menilai jawaban model terhadap referensi fakta secara konsisten dan terukur.",
         },
         {
-          title: "2. Server Agregasi Metrik (Rust Axum)",
+          title: "2. Agregasi Metrik Rust Axum",
           description:
-            "Layanan backend berkinerja tinggi yang mengumpulkan skor evaluasi, menghitung persentil, dan mengekspos OpenMetrics.",
+            "Mengumpulkan skor evaluasi secara real-time dan mengekspornya dalam format OpenMetrics.",
         },
         {
-          title: "3. Mesin Observabilitas (Prometheus)",
+          title: "3. Penyimpanan Prometheus",
           description:
-            "Penyimpanan time-series yang memantau tren latensi (p50/p95/p99), token consumption, dan rasio halusinasi model.",
+            "Mencatat riwayat kecepatan dan ketepatan model dari waktu ke waktu.",
         },
         {
-          title: "4. Dashboard Monitoring LLMOps",
+          title: "4. Dashboard Perbandingan Model",
           description:
-            "Antarmuka web interaktif untuk membandingkan performa berbagai model (model staging) dan versi prompt.",
+            "Tampilan web untuk membandingkan kinerja beberapa versi model secara berdampingan.",
         },
       ],
     },
@@ -504,91 +878,9 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Next.js",
     ],
     highlights: [
-      "Pencegahan regresi model otomatis melalui quality gates terukur pada pipeline CI/CD",
-      "Dukungan multi-model benchmarking untuk membandingkan efisiensi biaya dan akurasi",
-      "Observabilitas performa latensi dan akurasi berbasis standar OpenMetrics",
-    ],
-  },
-  {
-    slug: "lms",
-    name: "LMS",
-    displayName: "LMS (Kemendikbud Bandung)",
-    tagline:
-      "Pengalaman Kerja di Kemendikbud Bandung (Full Stack Developer, 2 Bulan) — LMS Enterprise dengan Profiling Mahasiswa (K-Means) & Multi-Tenansi",
-    description:
-      "Platform Learning Management System tingkat enterprise yang dikembangkan selama masa kerja 2 bulan sebagai Full Stack Developer di Kemendikbud Bandung. Dibangun menggunakan Next.js 15, PostgreSQL, dan Supabase dengan sistem peringatan dini berbasis clustering K-Means untuk memetakan keterlibatan mahasiswa, arsitektur multi-tenant, dan kuis interaktif.",
-    htmlUrl: "https://github.com/MTaufikIqball00/LMS",
-    homepageUrl: null,
-    language: "TypeScript",
-    languageColor: "#3178c6",
-    stars: 2,
-    forks: 0,
-    updatedAt: "2026-10-31T06:40:51Z",
-    createdAt: "2026-10-26T15:26:01Z",
-    topics: [
-      "nextjs",
-      "typescript",
-      "supabase",
-      "postgresql",
-      "kmeans",
-      "machine-learning",
-      "rbac",
-      "lms",
-    ],
-    isArchived: false,
-    isPinned: true,
-    category: "Enterprise Web & Healthcare",
-    problemStatement:
-      "Platform LMS standar seringkali tidak memiliki analitik prediktif untuk mendeteksi penurunan kinerja mahasiswa sejak dini, serta kesulitan mengelola ribuan pengguna dengan peran berbeda secara terisolasi.",
-    solution:
-      "Arsitektur LMS modern berbasis Next.js 15 dan Supabase PostgreSQL yang mengintegrasikan algoritma clustering K-Means untuk memetakan risiko akademik mahasiswa secara otomatis, didukung kontrol akses multi-tenant yang ketat.",
-    keyFeatures: [
-      "Sistem peringatan dini (early warning) mahasiswa berbasis algoritma clustering K-Means",
-      "Kontrol akses berbasis peran (RBAC) terperinci untuk Dosen, Mahasiswa, dan Administrator",
-      "Pelacakan kemajuan materi kursus, absensi terotomatisasi, dan sistem kuis interaktif",
-      "Penyimpanan berkas tugas terenkripsi dengan link unduhan bertanda tangan aman",
-      "Dashboard analitik performa kelas interaktif dengan visualisasi data real-time",
-    ],
-    architecture: {
-      overview:
-        "Arsitektur Next.js 15 App Router modern yang memanfaatkan Server Components untuk render cepat dan Supabase PostgreSQL untuk persistensi data relasional terisolasi.",
-      components: [
-        {
-          title: "1. Lapisan Presentasi & Server Components",
-          description:
-            "Halaman antarmuka Next.js 15 dengan optimasi streaming dan layout terisolasi berdasarkan peran pengguna.",
-        },
-        {
-          title: "2. Mesin Analisis K-Means (Python/API)",
-          description:
-            "Modul pemroses data yang menghitung metrik keaktifan, skor kuis, dan keterlambatan tugas ke dalam cluster risiko.",
-        },
-        {
-          title: "3. Basis Data & Row-Level Security",
-          description:
-            "PostgreSQL dengan kebijakan Row Level Security (RLS) guna mencegah kebocoran data antar kelas atau institusi.",
-        },
-        {
-          title: "4. Penyimpanan Media & Aset",
-          description:
-            "Bucket penyimpanan Supabase dengan URL berbatas waktu (signed URLs) untuk proteksi berkas tugas.",
-        },
-      ],
-    },
-    techStack: [
-      "Next.js 15",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS",
-      "PostgreSQL",
-      "Supabase",
-      "Scikit-Learn (K-Means)",
-    ],
-    highlights: [
-      "Projek dikembangkan selama masa kerja 2 bulan sebagai Full Stack Developer di Kemendikbud Bandung",
-      "Clustering K-Means otomatis untuk mendeteksi mahasiswa yang membutuhkan intervensi akademik",
-      "Keamanan Row Level Security (RLS) PostgreSQL untuk isolasi hak akses data",
-      "Dukungan multi-peran dengan navigasi responsif dan ramah perangkat bergerak",
+      "Menahan regresi kualitas jawaban AI secara otomatis sebelum rilis",
+      "Perbandingan performa dan efisiensi antar model dalam satu layar",
+      "Observabilitas latensi real-time berbasis standar OpenMetrics",
     ],
   },
 ];

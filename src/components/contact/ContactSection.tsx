@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Github } from "@/components/ui/GithubIcon";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { siteConfig } from "@/config/site";
 import {
@@ -44,126 +45,84 @@ export function ContactSection() {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate sending / preparing message
     setTimeout(() => {
       setLoading(false);
       setFormSubmitted(true);
-    }, 800);
+    }, 500);
   };
 
-  return (
-    <div className="max-w-4xl mx-auto space-y-12 pb-16">
-      <SectionHeader
-        badge="Komunikasi Langsung"
-        title="Hubungi Saya"
-        description="Terbuka untuk posisi rekayasa perangkat lunak, kolaborasi riset AI, dan diskusi projek open-source. GitHub adalah platform kontak utama yang terverifikasi."
-      />
+  const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    formData.subject || "Halo Taufik — Diskusi Portofolio"
+  )}&body=${encodeURIComponent(
+    `Halo Taufik,\n\nNama: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+  )}`;
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Left Column: Verified Channels */}
-        <div className="space-y-6 md:col-span-1">
-          <Card className="space-y-4 border-slate-200/90 dark:border-white/[0.08]">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
-                Status Ketersediaan
+  return (
+    <div className="max-w-5xl mx-auto space-y-12 pb-20">
+      <FadeIn immediate>
+        <SectionHeader
+          badge="Mari Terhubung"
+          title="Sapa Saya atau Diskusikan Proyek Anda"
+          description="Terbuka untuk kesempatan kerja penuh waktu, kolaborasi pengembangan AI/web, maupun obrolan santai seputar teknologi. Jangan ragu untuk menghubungi saya!"
+        />
+      </FadeIn>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {/* Left Column: Friendly Contact Channels */}
+        <FadeIn delay={0.05} className="space-y-5 md:col-span-1">
+          <Card variant="sage" className="space-y-3 p-5">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-secondary)] animate-pulse" />
+              <h3 className="font-bold text-[var(--text-primary)] text-sm">
+                Status Saat Ini
               </h3>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Tersedia untuk posisi rekayasa penuh waktu (full-time), kontrak teknis profesional, dan pengembangan sistem cerdas terapan.
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              Siap bergabung untuk peran AI Engineer, Full-Stack Developer, maupun kolaborasi membangun produk digital berdampak.
             </p>
-          </Card>
-
-          {/* Primary GitHub Card */}
-          <Card className="space-y-4 border-slate-200/90 dark:border-white/[0.08]">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-950 flex items-center justify-center">
-                <Github className="w-4 h-4" />
-              </div>
-              <div>
-                <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
-                  Saluran Kontak Utama
-                </h4>
-                <p className="text-[11px] text-slate-500">Profil GitHub</p>
-              </div>
-            </div>
-
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Terhubung langsung melalui repositori, issue, atau diskusi GitHub:
-            </p>
-
-            <div className="space-y-2">
-              <Button
-                href={siteConfig.githubUrl}
-                external
-                variant="primary"
-                size="sm"
-                className="w-full text-xs"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>Kunjungi @{siteConfig.githubUsername}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-              </Button>
-
-              <button
-                type="button"
-                onClick={handleCopyGitHub}
-                className="w-full py-1.5 px-3 rounded-lg border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 transition-colors"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Tautan Profil Tersalin!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Salin Tautan Profil</span>
-                  </>
-                )}
-              </button>
-            </div>
           </Card>
 
           {/* Direct Email Card */}
-          <Card className="space-y-4 border-slate-200/90 dark:border-white/[0.08]">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+          <Card variant="accent" className="space-y-4 p-5">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
-              <div>
-                <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">
                   Email Langsung
                 </h4>
-                <p className="text-[11px] text-slate-500 font-mono">{siteConfig.email}</p>
+                <p className="text-xs text-[var(--text-muted)] font-mono truncate">
+                  {siteConfig.email}
+                </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Kirim korespondensi, undangan wawancara teknis, atau proposal kolaborasi via email:
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Cara tercepat untuk mengirim undangan wawancara atau proposal kerja sama:
             </p>
 
             <div className="space-y-2">
               <Button
                 href={`mailto:${siteConfig.email}`}
                 external
-                variant="outline"
+                variant="primary"
                 size="sm"
                 className="w-full text-xs"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>Kirim Email</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                <span>Kirim Email Sekarang</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
               </Button>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="w-full py-1.5 px-3 rounded-lg border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2 px-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <Check className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
                     <span>Email Tersalin!</span>
                   </>
                 ) : (
@@ -175,46 +134,100 @@ export function ContactSection() {
               </button>
             </div>
           </Card>
-        </div>
 
-        {/* Right Column: Professional Inquiries Form */}
-        <div className="md:col-span-2">
-          <Card className="p-6 border-slate-200/90 dark:border-white/[0.08]">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-              <span>Kirim Pesan Profesional</span>
+          {/* Primary GitHub Card */}
+          <Card className="space-y-4 p-5">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] flex items-center justify-center flex-shrink-0">
+                <Github className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                  Profil GitHub
+                </h4>
+                <p className="text-xs text-[var(--text-muted)] font-mono truncate">
+                  @{siteConfig.githubUsername}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Lihat repositori publik, dokumentasi kode, dan proyek terbaru saya:
+            </p>
+
+            <div className="space-y-2">
+              <Button
+                href={siteConfig.githubUrl}
+                external
+                variant="outline"
+                size="sm"
+                className="w-full text-xs"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>Buka GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </Button>
+
+              <button
+                type="button"
+                onClick={handleCopyGitHub}
+                className="w-full py-2 px-3 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
+                    <span>Tautan Tersalin!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Salin Tautan GitHub</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </Card>
+        </FadeIn>
+
+        {/* Right Column: Friendly Inquiry Form */}
+        <FadeIn delay={0.1} className="md:col-span-2">
+          <Card className="p-6 sm:p-8 h-full">
+            <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2 flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <MessageSquare className="w-4 h-4" />
+              </div>
+              <span>Kirim Pesan Langsung</span>
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-              Memiliki projek teknis, peluang rekayasa, atau pertanyaan arsitektur? Kirimkan pesan langsung melalui formulir ini.
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mb-6 leading-relaxed">
+              Ceritakan singkat kebutuhan tim, proyek yang ingin dibuat, atau jadwal obrolan Anda di bawah ini.
             </p>
 
             {formSubmitted ? (
-              <div className="py-8 text-center space-y-3 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.04] p-6 animate-in fade-in">
-                <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-                <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                  Pesan Berhasil Disiapkan
+              <div className="py-10 text-center space-y-4 rounded-3xl border border-[#3B6E5C]/25 bg-[var(--accent-secondary-soft)]/50 p-6">
+                <CheckCircle2 className="w-11 h-11 text-[var(--accent-secondary)] mx-auto" />
+                <h4 className="text-base font-bold text-[var(--text-primary)]">
+                  Terima kasih, {formData.name || "rekan"}! Pesan Anda siap dikirim
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
-                  Terima kasih telah menghubungi, {formData.name || "rekan"}! Anda juga dapat terhubung langsung melalui profil GitHub di{" "}
-                  <a
-                    href={siteConfig.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sky-600 dark:text-sky-400 underline font-mono"
-                  >
-                    @{siteConfig.githubUsername}
-                  </a>.
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
+                  Klik tombol di bawah untuk langsung meneruskan draf pesan ini melalui aplikasi email Anda ke{" "}
+                  <strong className="text-[var(--text-primary)]">{siteConfig.email}</strong>.
                 </p>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setFormSubmitted(false);
-                    setFormData({ name: "", email: "", subject: "", message: "" });
-                  }}
-                >
-                  Kirim Pesan Lainnya
-                </Button>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <Button href={mailtoHref} external variant="primary" size="sm">
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Buka di Aplikasi Email</span>
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setFormSubmitted(false);
+                      setFormData({ name: "", email: "", subject: "", message: "" });
+                    }}
+                  >
+                    Tulis Pesan Lain
+                  </Button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -222,7 +235,7 @@ export function ContactSection() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Nama Lengkap *
                     </label>
@@ -232,15 +245,15 @@ export function ContactSection() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="mis. Budi Santoso"
-                      className="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      placeholder="mis. Andi Pratama"
+                      className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Alamat Email *
                     </label>
@@ -251,7 +264,7 @@ export function ContactSection() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="nama@perusahaan.com"
-                      className="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-colors"
                     />
                   </div>
                 </div>
@@ -259,9 +272,9 @@ export function ContactSection() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-semibold text-[var(--text-primary)]"
                   >
-                    Subjek *
+                    Topik Diskusi *
                   </label>
                   <input
                     id="contact-subject"
@@ -269,26 +282,26 @@ export function ContactSection() {
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="mis. Peluang AI Engineering / Konsultasi Arsitektur"
-                    className="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    placeholder="mis. Kolaborasi AI Engineer / Pembuatan Sistem Web"
+                    className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-colors"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-semibold text-[var(--text-primary)]"
                   >
                     Pesan *
                   </label>
                   <textarea
                     id="contact-message"
-                    rows={4}
+                    rows={5}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Detail mengenai posisi, projek, atau topik diskusi..."
-                    className="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 resize-y"
+                    placeholder="Ceritakan singkat kebutuhan atau hal yang ingin kita diskusikan..."
+                    className="w-full px-4 py-3 text-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] resize-y transition-colors"
                   />
                 </div>
 
@@ -297,15 +310,15 @@ export function ContactSection() {
                   disabled={loading}
                   variant="primary"
                   size="md"
-                  className="w-full sm:w-auto text-xs"
+                  className="w-full sm:w-auto"
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>{loading ? "Mengirim..." : "Kirim Pesan"}</span>
+                  <Send className="w-4 h-4" />
+                  <span>{loading ? "Menyiapkan..." : "Siapkan Pesan"}</span>
                 </Button>
               </form>
             )}
           </Card>
-        </div>
+        </FadeIn>
       </div>
     </div>
   );

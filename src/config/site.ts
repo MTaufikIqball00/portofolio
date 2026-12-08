@@ -1,11 +1,13 @@
 export const siteConfig = {
   name: "Taufik",
   fullName: "M Taufik Iqbal",
-  title: "Taufik | Portofolio Rekayasa Perangkat Lunak & AI",
-  positioning: "AI Engineer | Software Developer | Antusias Teknologi",
-  tagline: "Membangun Sistem Cerdas. Merekayasa Solusi Nyata.",
+  greeting: "Halo, saya M Taufik Iqbal",
+  title: "M Taufik Iqbal — AI Engineer & Software Developer",
+  positioning: "AI Engineer & Full-Stack Systems Developer",
+  tagline: "Membangun teknologi yang cerdas, aman, dan benar-benar membantu manusia.",
   heroSubtext:
-    "Saya merancang dan membangun perangkat lunak serta sistem cerdas di persimpangan kecerdasan buatan, rekayasa sistem, dan implementasi dunia nyata.",
+    "Saya senang merancang sistem AI berbasis bukti nyata, backend Rust berkinerja tinggi, hingga aplikasi web yang ramah digunakan—memadukan ketelitian rekayasa dengan empati pada pengguna.",
+  location: "Bandung, Indonesia",
   githubUsername: "MTaufikIqball00",
   githubUrl: "https://github.com/MTaufikIqball00",
   avatarUrl: "https://avatars.githubusercontent.com/u/110665394?v=4",
@@ -20,7 +22,7 @@ export const siteConfig = {
     maxGpa: "4.00",
     relatedProjectSlug: "harvest_drone",
     description:
-      "Pendidikan terakhir diselesaikan di Universitas Komputer Indonesia (UNIKOM) dengan Indeks Prestasi Kumulatif (IPK) 3.39. Mengembangkan sistem Tugas Akhir berupa wahana UAV otonom terpadu (Harvest_Drone) yang mengintegrasikan ROS 2 Jazzy, PX4 Autopilot, sensor LiDAR 2D, dan visualisasi stasiun kendali darat untuk pemantauan lahan pertanian.",
+      "Menyelesaikan pendidikan sarjana di Universitas Komputer Indonesia (UNIKOM) dengan IPK 3.39. Dalam tugas akhir saya (Harvest_Drone), saya merancang wahana drone otonom yang memadukan ROS 2 Jazzy, PX4 Autopilot, sensor LiDAR 2D, dan stasiun kendali darat web untuk membantu petani memantau kondisi lahan secara presisi.",
   },
   experience: [
     {
@@ -31,7 +33,7 @@ export const siteConfig = {
       project: "Learning Management System (LMS)",
       projectSlug: "lms",
       description:
-        "Bekerja sebagai Full Stack Developer selama 2 bulan di Kemendikbud Bandung, merancang dan mengembangkan platform Learning Management System (LMS) berskala enterprise. Bertanggung jawab atas pengembangan antarmuka web reaktif (Next.js/React), arsitektur basis data relasional (PostgreSQL/Supabase), implementasi sistem kontrol akses multi-tenant (RBAC & RLS), serta modul analitik clustering profil mahasiswa.",
+        "Selama 2 bulan di Kemendikbud Bandung, saya berperan sebagai Full Stack Developer yang ikut merancang dan membangun platform Learning Management System (LMS). Saya mengerjakan antarmuka web Next.js yang nyaman dipakai pengajar dan siswa, arsitektur database PostgreSQL/Supabase dengan Row-Level Security, serta modul analitik clustering K-Means untuk memetakan kebutuhan belajar mahasiswa secara lebih personal.",
       skills: ["Next.js 15", "TypeScript", "PostgreSQL", "Supabase", "Tailwind CSS", "K-Means", "RBAC"],
     },
   ],
@@ -50,8 +52,21 @@ export const siteConfig = {
       signee: "Dr. Muhaemin, S.Kom, SH., M.Kom (Ketua LSP Informatika)",
       verificationUrl: "http://www.lspinformatika.id",
       description:
-        "Surat Keterangan Hasil Asesmen Uji Kompetensi Nasional skema Ilmuwan Data Madya (Associate Data Scientist) yang diselenggarakan oleh Lembaga Sertifikasi Profesi (LSP) INFORMATIKA dan terlisensi oleh Badan Nasional Sertifikasi Profesi (BNSP) dengan hasil keputusan KOMPETEN.",
+        "Pengakuan kompetensi nasional skema Ilmuwan Data Madya oleh LSP Informatika berlisensi BNSP dengan hasil asesmen KOMPETEN.",
       skills: ["Data Science", "Machine Learning", "Model Evaluation", "Statistical Modeling", "Python"],
+    },
+    {
+      id: "google-gemini-certified",
+      title: "Gemini Certified Student",
+      issuer: "Google for Education",
+      issuerCategory: "Google",
+      issuerLogo: "google",
+      issueDate: "27 Agustus 2026",
+      validThrough: "27 Agustus 2029",
+      status: "Certified",
+      description:
+        "Sertifikasi resmi Google for Education yang memvalidasi pemahaman konsep, etika, dan penerapan AI generatif Google (Gemini) secara produktif.",
+      skills: ["Google AI", "Gemini", "Prompt Engineering", "Generative AI", "Applied AI"],
     },
     {
       id: "nvidia-openusd-attributes",
@@ -65,7 +80,7 @@ export const siteConfig = {
       signee: "Howard Wright (Vice President, NVIDIA)",
       verificationUrl: "https://learn.nvidia.com/certificates?id=7IeNYNXqSUy6OmBYX3ufUw",
       description:
-        "Sertifikasi kompetensi resmi dari NVIDIA dalam manipulasi atribut Universal Scene Description (OpenUSD) untuk arsitektur scene grafika 3D dan ekosistem simulasi canggih.",
+        "Sertifikasi kompetensi NVIDIA dalam pengelolaan atribut Universal Scene Description (OpenUSD) untuk simulasi dan ekosistem grafika 3D.",
       skills: ["OpenUSD", "3D Scene Architecture", "NVIDIA Omniverse", "Attributes"],
     },
     {
@@ -80,7 +95,7 @@ export const siteConfig = {
       signee: "Howard Wright (Vice President, NVIDIA)",
       verificationUrl: "https://learn.nvidia.com/certificates?id=u2aABXuDSl2mu5f1FMuYaQ",
       description:
-        "Sertifikasi kompetensi NVIDIA mengenai hierarki penyusunan kekuatan (strength ordering), penentuan prioritas resolusi layer opini, dan komposisi scene 3D presisi tinggi.",
+        "Sertifikasi kompetensi NVIDIA tentang hierarki layer opini (strength ordering) dan komposisi scene 3D presisi tinggi.",
       skills: ["OpenUSD", "Strength Ordering", "Layer Resolution", "NVIDIA Omniverse"],
     },
     {
@@ -95,7 +110,7 @@ export const siteConfig = {
       signee: "Howard Wright (Vice President, NVIDIA)",
       verificationUrl: "https://learn.nvidia.com/certificates?id=DsNzcMuLT12TrBxPDJEWPw",
       description:
-        "Sertifikasi kompetensi NVIDIA dalam perancangan pipeline pertukaran data (data exchange pipelines) OpenUSD antar-perangkat lunak 3D untuk integrasi digital twin dan simulasi robotika.",
+        "Sertifikasi kompetensi NVIDIA dalam merancang jalur pertukaran data OpenUSD untuk digital twin dan simulasi robotika.",
       skills: ["OpenUSD", "Data Exchange Pipelines", "Interoperability", "Digital Twin"],
     },
     {
@@ -110,21 +125,8 @@ export const siteConfig = {
       signee: "Howard Wright (Vice President, NVIDIA)",
       verificationUrl: "https://learn.nvidia.com/certificates?id=iLry57cfRBmxnPttDu8aJQ#",
       description:
-        "Sertifikasi kompetensi NVIDIA dalam taksonomi arsitektur model kinds (component, group, assembly, subcomponent) untuk menjaga efisiensi penataan hierarki grafika 3D berskala industri.",
+        "Sertifikasi kompetensi NVIDIA mengenai taksonomi model kinds (component, group, assembly) untuk struktur aset 3D skala industri.",
       skills: ["OpenUSD", "Model Kinds", "3D Hierarchy", "Scene Composition"],
-    },
-    {
-      id: "google-gemini-certified",
-      title: "Gemini Certified Student",
-      issuer: "Google for Education",
-      issuerCategory: "Google",
-      issuerLogo: "google",
-      issueDate: "27 Agustus 2026",
-      validThrough: "27 Agustus 2029",
-      status: "Certified",
-      description:
-        "Sertifikasi resmi Google for Education yang memvalidasi pengetahuan, kapabilitas terapan, dan kompetensi pemanfaatan generative AI Google (Gemini) untuk pemecahan masalah dan rekayasa cerdas.",
-      skills: ["Google AI", "Gemini", "Prompt Engineering", "Generative AI", "Applied AI"],
     },
     {
       id: "cisco-cybersecurity",
@@ -137,7 +139,7 @@ export const siteConfig = {
       signee: "Eko Budi Setiawan (Instructor, Universitas Komputer Indonesia)",
       institutionPartner: "Universitas Komputer Indonesia",
       description:
-        "Sertifikat kelulusan resmi Cisco Networking Academy yang diselenggarakan melalui Universitas Komputer Indonesia (UNIKOM), memvalidasi fondasi keamanan jaringan, proteksi data, integritas informasi, dan pencegahan ancaman siber.",
+        "Program Cisco Networking Academy melalui UNIKOM yang membahas keamanan jaringan, perlindungan privasi data, dan mitigasi ancaman siber.",
       skills: ["Cybersecurity", "Network Security", "Data Privacy", "Threat Defense"],
     },
     {
@@ -151,24 +153,27 @@ export const siteConfig = {
       status: "Course Completion",
       signee: "Lynn Bloomer (Director, Cisco Networking Academy)",
       description:
-        "Sertifikasi kelulusan resmi Cisco Networking Academy dalam arsitektur protokol jaringan, model referensi OSI & TCP/IP, konfigurasi perangkat jaringan (switch & router), serta pengalamatan IPv4/IPv6.",
+        "Sertifikasi Cisco dalam arsitektur protokol jaringan, model OSI & TCP/IP, routing & switching dasar, serta pengalamatan IPv4/IPv6.",
       skills: ["CCNA", "Computer Networks", "TCP/IP", "Routing & Switching", "IPv4/IPv6"],
     },
   ],
   nav: [
     { label: "Beranda", href: "/" },
-    { label: "Tentang", href: "/about" },
     { label: "Projek", href: "/projects" },
+    { label: "Tentang", href: "/about" },
     { label: "Keahlian", href: "/skills" },
     { label: "Kontak", href: "/contact" },
   ],
   verifiedPinnedRepos: [
     "AutomatedGraph",
+    "Enterprise-RAG",
     "OmniMed-Insight",
     "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
-    "Medchain",
+    "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
+    "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
     "Harvest_Drone",
-    "LLMOps-Evaluasi-Model-End-To-End",
     "LMS",
+    "Medchain",
+    "LLMOps-Evaluasi-Model-End-To-End",
   ],
 };

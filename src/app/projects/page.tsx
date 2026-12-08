@@ -5,9 +5,9 @@ import { constructMetadata } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Projek Rekayasa",
+  title: "Katalog Proyek Pilihan",
   description:
-    "Jelajahi projek open-source pinned nyata yang diambil dari GitHub, mencakup GraphRAG, robotika ROS 2, layanan backend Rust, dan arsitektur multi-tenant.",
+    "Jelajahi 10 proyek rekayasa perangkat lunak & AI nyata karya M Taufik Iqbal: Enterprise RAG, Text-to-SQL, Financial Reconciliation, OmniMed, Drone Otonom, hingga LMS Kemendikbud.",
   path: "/projects",
 });
 
@@ -15,11 +15,11 @@ export default async function ProjectsPage() {
   const { projects, source } = await getPinnedProjects();
 
   return (
-    <div className="pt-8 pb-16 space-y-8">
+    <div className="pt-10 pb-20 space-y-8">
       <SectionHeader
-        badge="Repositori Pinned GitHub"
-        title="Projek Rekayasa Perangkat Lunak"
-        description="Showcase sistem tingkat produksi yang dibangun dan dikembangkan oleh Taufik. Setiap repositori mencerminkan metadata GitHub nyata, topik, bahasa pemrograman, dan arsitektur teknis aslinya."
+        badge="Karya Terverifikasi"
+        title="Proyek & Solusi yang Pernah Saya Bangun"
+        description="Setiap kartu merangkum masalah yang ingin diselesaikan, peran saya, teknologi yang dipakai, serta tautan langsung ke demo atau kode sumbernya di GitHub."
       />
 
       <ProjectList initialProjects={projects} source={source} />
