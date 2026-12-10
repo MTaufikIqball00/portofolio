@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils/cn";
 import { ProjectCategory } from "@/types/project";
-import { Filter, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import React from "react";
 
 interface ProjectFilterProps {
@@ -17,11 +17,11 @@ interface ProjectFilterProps {
 }
 
 const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  All: "Semua Proyek",
-  "AI & LLMOps": "AI & Analitik",
-  "Autonomous Systems & Robotics": "Robotika Otonom",
-  "High-Performance Systems": "Sistem Berkinerja Tinggi",
-  "Enterprise Web & Healthcare": "Web & Kesehatan",
+  All: "ALL WORK",
+  "AI & LLMOps": "AI & ML",
+  "High-Performance Systems": "RUST & SYSTEMS",
+  "Autonomous Systems & Robotics": "ROBOTICS",
+  "Enterprise Web & Healthcare": "ENTERPRISE WEB",
 };
 
 export function ProjectFilter({
@@ -35,71 +35,73 @@ export function ProjectFilter({
   onSelectLanguage,
 }: ProjectFilterProps) {
   return (
-    <div className="space-y-4 mb-8 p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[var(--shadow-soft)]">
-      {/* Search Bar */}
-      <div className="relative w-full max-w-md">
-        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--text-muted)]">
-          <Search className="w-4 h-4" />
-        </div>
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Cari nama proyek, manfaat, atau teknologi..."
-          className="w-full pl-11 pr-10 py-2.5 text-sm rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-colors"
-          aria-label="Cari proyek"
-        />
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={() => onSearchChange("")}
-            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            aria-label="Hapus kata kunci pencarian"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
-
-      {/* Category Pills */}
-      <div className="flex flex-wrap items-center gap-2">
-        {categories.map((cat) => {
-          const isSelected = activeCategory === cat;
-          return (
+    <div className="space-y-5 pb-6 border-b border-white/[0.08]">
+      {/* Top Row: Search + Category Filter */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="relative w-full lg:max-w-sm">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#787878]">
+            <Search className="w-4 h-4" />
+          </div>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Cari proyek atau teknologi..."
+            className="w-full pl-10 pr-9 py-2.5 text-sm rounded-sm border border-white/[0.10] bg-[#121212] text-[#F5F5F5] placeholder-[#787878] focus:outline-none focus:border-[#C5C5C5] transition-colors"
+            aria-label="Cari proyek"
+          />
+          {searchQuery && (
             <button
-              key={cat}
               type="button"
-              onClick={() => onSelectCategory(cat)}
-              className={cn(
-                "px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]",
-                isSelected
-                  ? "bg-[var(--accent-primary)] text-[#090A0D] shadow-xs"
-                  : "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]"
-              )}
+              onClick={() => onSearchChange("")}
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#919191] hover:text-[#F5F5F5]"
+              aria-label="Hapus kata kunci pencarian"
             >
-              {CATEGORY_LABELS[cat] || cat}
+              <X className="w-4 h-4" />
             </button>
-          );
-        })}
+          )}
+        </div>
+
+        {/* Category Tabs */}
+        <div className="flex flex-wrap items-center gap-2">
+          {categories.map((cat) => {
+            const isSelected = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => onSelectCategory(cat)}
+                className={cn(
+                  "px-3.5 py-2 rounded-sm text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5]",
+                  isSelected
+                    ? "bg-[#C5C5C5] text-[#080808]"
+                    : "bg-[#121212] text-[#919191] hover:text-[#F5F5F5] border border-white/[0.08] hover:border-white/[0.2]"
+                )}
+              >
+                {CATEGORY_LABELS[cat] || cat}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Language Quick Filters */}
+      {/* Language Micro-filter */}
       {languages.length > 0 && (
-        <div className="flex items-center gap-2 flex-wrap text-xs text-[var(--text-muted)] pt-1">
-          <span className="flex items-center gap-1.5 font-medium">
-            <Filter className="w-3.5 h-3.5" /> Bahasa utama:
+        <div className="flex items-center gap-2 flex-wrap text-[11px]">
+          <span className="uppercase tracking-[0.18em] text-[#787878] mr-1">
+            LANGUAGE:
           </span>
           <button
             type="button"
             onClick={() => onSelectLanguage(null)}
             className={cn(
-              "px-3 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer",
+              "px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer border",
               activeLanguage === null
-                ? "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] font-semibold"
-                : "hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
+                ? "border-[#C5C5C5] text-[#F5F5F5] bg-[#181818]"
+                : "border-white/[0.08] text-[#919191] hover:text-[#F5F5F5]"
             )}
           >
-            Semua
+            All
           </button>
           {languages.map((lang) => (
             <button
@@ -107,10 +109,10 @@ export function ProjectFilter({
               type="button"
               onClick={() => onSelectLanguage(activeLanguage === lang ? null : lang)}
               className={cn(
-                "px-3 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer",
+                "px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer border",
                 activeLanguage === lang
-                  ? "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] font-semibold"
-                  : "hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
+                  ? "border-[#C5C5C5] text-[#F5F5F5] bg-[#181818]"
+                  : "border-white/[0.08] text-[#919191] hover:text-[#F5F5F5]"
               )}
             >
               {lang}

@@ -3,19 +3,19 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { constructMetadata, generatePersonJsonLd } from "@/lib/seo/metadata";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = constructMetadata();
@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#090A0D",
+  themeColor: "#080808",
 };
 
 export default function RootLayout({
@@ -38,7 +38,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-theme="dark"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${manrope.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
       <head>
@@ -48,20 +48,20 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen flex flex-col font-sans antialiased bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-[#E2E7EF]/20 selection:text-white transition-colors duration-300"
+        className="min-h-screen flex flex-col font-sans antialiased bg-[#080808] text-[#F5F5F5] selection:bg-[#C5C5C5]/25 selection:text-[#F5F5F5]"
         suppressHydrationWarning
       >
         <ThemeProvider>
           {/* Accessibility skip link */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-primary)] focus:text-[#090A0D] focus:font-semibold focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#C5C5C5] focus:text-[#080808] focus:font-semibold focus:rounded-sm focus:outline-none focus:ring-2 focus:ring-[#F5F5F5]"
           >
             Lewati ke konten utama
           </a>
 
           <Navbar />
-          <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8">
             {children}
           </main>
           <Footer />

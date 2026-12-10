@@ -4,7 +4,6 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 import { Button } from "@/components/ui/Button";
 import { Project, ProjectCategory } from "@/types/project";
-import { SearchX } from "lucide-react";
 import React, { useMemo, useState } from "react";
 
 interface ProjectListProps {
@@ -25,7 +24,6 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeLanguage, setActiveLanguage] = useState<string | null>(null);
 
-  // Extract unique languages
   const languages = useMemo(() => {
     const set = new Set<string>();
     initialProjects.forEach((p) => {
@@ -34,7 +32,6 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
     return Array.from(set);
   }, [initialProjects]);
 
-  // Filtered projects
   const filteredProjects = useMemo(() => {
     return initialProjects.filter((project) => {
       if (activeCategory !== "All" && project.category !== activeCategory) {
@@ -64,19 +61,16 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
   }, [initialProjects, activeCategory, activeLanguage, searchQuery]);
 
   return (
-    <div className="space-y-6">
-      {/* Verification status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] pb-2 border-b border-[var(--border-subtle)]">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-secondary)] animate-pulse" />
-          <span>
-            {source === "graphql" && "Tersinkron langsung dari GitHub (GraphQL)"}
-            {source === "rest" && "Tersinkron langsung dari GitHub (REST)"}
-            {source === "verified-fallback" && "Katalog Terkurasi Terverifikasi dari GitHub"}
-          </span>
-        </div>
-        <span className="font-medium text-[var(--text-secondary)]">
-          Menampilkan {filteredProjects.length} dari {initialProjects.length} proyek
+    <div className="space-y-8">
+      {/* Status Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#919191]">
+        <span>
+          {source === "graphql" && "SOURCE · GITHUB GRAPHQL"}
+          {source === "rest" && "SOURCE · GITHUB REST"}
+          {source === "verified-fallback" && "SOURCE · VERIFIED GITHUB ARCHIVE"}
+        </span>
+        <span>
+          SHOWING {filteredProjects.length} OF {initialProjects.length} PROJECTS
         </span>
       </div>
 
@@ -92,23 +86,23 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
         onSelectLanguage={setActiveLanguage}
       />
 
-      {/* Project Cards Grid or Friendly Empty State */}
+      {/* Project Cards Grid or Empty State */}
       {filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <ProjectCard key={project.slug} project={project} index={idx} />
           ))}
         </div>
       ) : (
-        <div className="py-16 text-center rounded-3xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center mx-auto">
-            <SearchX className="w-6 h-6" />
-          </div>
-          <h3 className="text-base font-bold text-[var(--text-primary)]">
-            Belum ada proyek yang cocok dengan pencarian Anda
+        <div className="py-16 text-center rounded-sm border border-white/[0.08] bg-[#121212] p-8 space-y-4">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#919191]">
+            NO RESULTS
+          </p>
+          <h3 className="text-base font-semibold text-[#F5F5F5]">
+            Tidak ada proyek yang sesuai dengan filter Anda.
           </h3>
-          <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto">
-            Coba gunakan kata kunci yang lebih umum atau kembalikan filter ke semua kategori.
+          <p className="text-sm text-[#919191] max-w-md mx-auto">
+            Coba kata kunci lain atau kembalikan ke semua kategori.
           </p>
           <Button
             size="sm"
@@ -119,7 +113,7 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
               setSearchQuery("");
             }}
           >
-            Tampilkan Semua Proyek
+            RESET FILTER
           </Button>
         </div>
       )}

@@ -104,6 +104,7 @@ test("generatePersonJsonLd contains valid schema.org Person definition with educ
   assert.strictEqual(jsonLd.url, siteConfig.url);
   assert.strictEqual(jsonLd.email, "taufikschll@gmail.com");
   assert.strictEqual(siteConfig.email, "taufikschll@gmail.com");
+  assert.ok(jsonLd.sameAs.includes("https://www.linkedin.com/in/taufik-iqballl-55805336b"));
   assert.strictEqual(jsonLd.alumniOf?.name, "Universitas Komputer Indonesia");
   assert.strictEqual(jsonLd.worksFor?.name, "Kemendikbud Bandung");
 });

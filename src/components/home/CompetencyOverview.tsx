@@ -1,119 +1,105 @@
-import { Card } from "@/components/ui/Card";
-import { StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Bot, Cpu, GitBranch, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
-const PILLARS = [
+const EXPERTISE_CARDS = [
   {
-    icon: Bot,
-    spanClass: "md:col-span-7",
-    cardVariant: "accent" as const,
-    iconBgClass: "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]",
-    title: "AI yang Jujur, Terukur & Aman (RAG & Text-to-SQL)",
+    code: "01 AI & MACHINE LEARNING",
+    title: "Evidence-Grounded AI",
     description:
-      "Tersertifikasi Ilmuwan Data Madya (BNSP) & Google Gemini: merancang asisten dokumen berbasis bukti (Enterprise RAG & GraphRAG), penerjemah bahasa alami ke SQL yang read-only (DATA-TO-ACTION), serta sistem evaluasi otomatis agar AI tidak mudah mengarang.",
-    verifiedProjects: [
-      { name: "AutomatedGraph", slug: "automatedgraph" },
-      { name: "Enterprise-RAG", slug: "enterprise-rag" },
-      { name: "DATA-TO-ACTION", slug: "autonomous-decision-intelligence-enterprise-text-to-sql-action-engine" },
-      { name: "LLMOps Control Center", slug: "llmops-evaluasi-model-end-to-end" },
-    ],
+      "Merancang sistem Enterprise RAG, GraphRAG dengan sitasi terverifikasi, Text-to-SQL read-only bervalidator AST, evaluasi Ragas/TruLens, serta computer vision & RL.",
   },
   {
-    icon: Cpu,
-    spanClass: "md:col-span-5",
-    cardVariant: "default" as const,
-    iconBgClass: "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]",
-    title: "Backend Kinerja Tinggi & Audit Presisi (Rust)",
+    code: "02 SOFTWARE ENGINEERING",
+    title: "Resilient Systems & Web",
     description:
-      "Membangun server API yang cepat, aman memori, dan bebas kesalahan pembulatan dengan Rust (Axum, Tokio, SQLx, rust_decimal) untuk diagnostik medis serta rekonsiliasi tagihan keuangan.",
-    verifiedProjects: [
-      { name: "OmniMed-Insight", slug: "omnimed-insight" },
-      { name: "ABIFR Financial Engine", slug: "autonomous-billing-integrity-financial-reconciliation-engine" },
-    ],
+      "Membangun layanan backend Rust (Axum, Tokio, SQLx) yang aman memori, aplikasi web Next.js & TypeScript, arsitektur multi-tenant RBAC/RLS, hingga integrasi HL7 FHIR R4.",
   },
   {
-    icon: GitBranch,
-    spanClass: "md:col-span-5",
-    cardVariant: "sage" as const,
-    iconBgClass: "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)]",
-    title: "Robotika Otonom & Simulasi (Tugas Akhir UNIKOM)",
+    code: "03 DATA & INTELLIGENCE",
+    title: "Precision Data Pipelines",
     description:
-      "Lulus dengan IPK 3.39 lewat riset wahana drone pemantau lahan pertanian: memadukan ROS 2 Jazzy, PX4 Autopilot, simulasi Gazebo Harmonic, dan LiDAR 2D penghindar rintangan.",
-    verifiedProjects: [{ name: "Harvest_Drone", slug: "harvest_drone" }],
+      "Mengolah dokumen multimodal (OCR & ekstraksi tabel), rekonsiliasi finansial presisi rust_decimal, analitik PostgreSQL, clustering K-Means, dan navigasi robotika ROS 2.",
   },
-  {
-    icon: Layers,
-    spanClass: "md:col-span-7",
-    cardVariant: "default" as const,
-    iconBgClass: "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]",
-    title: "Aplikasi Web Modern, LMS & Sistem Kesehatan",
-    description:
-      "Berpengalaman sebagai Full Stack Developer di Kemendikbud Bandung (proyek LMS) serta membangun rekam medis terenkripsi sesuai standar SATUSEHAT menggunakan Next.js, TypeScript, dan PostgreSQL RLS.",
-    verifiedProjects: [
-      { name: "LMS (Kemendikbud)", slug: "lms" },
-      { name: "Medchain", slug: "medchain" },
-    ],
-  },
+];
+
+const SELECTED_TOOLS = [
+  "Rust (Axum / Tokio / SQLx)",
+  "Python",
+  "TypeScript",
+  "Next.js",
+  "React",
+  "PostgreSQL & RLS",
+  "SQLite",
+  "FastAPI",
+  "PyTorch",
+  "GraphRAG",
+  "Ragas & TruLens",
+  "PaddleOCR",
+  "ROS 2 & PX4",
+  "Docker",
+  "Tailwind CSS",
+  "Vercel",
 ];
 
 export function CompetencyOverview() {
   return (
-    <section className="py-16 border-t border-[var(--border-subtle)]">
+    <section className="py-20 sm:py-24 border-t border-white/[0.08]">
       <SectionHeader
-        badge="Bidang Keahlian"
-        title="Bagaimana Saya Membantu Mewujudkan Solusi"
-        description="Empat pilar keahlian utama yang dibuktikan langsung oleh kode proyek nyata—mulai dari kecerdasan buatan hingga aplikasi web ramah pengguna."
+        badge="03 · EXPERTISE"
+        title="Where I create value."
+        description="Tiga ranah utama yang ditopang oleh 10 proyek terverifikasi dan 8 sertifikasi kompetensi resmi."
       />
 
-      <StaggerContainer className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {PILLARS.map((pillar, idx) => {
-          const Icon = pillar.icon;
-          return (
-            <StaggerItem key={idx} className={pillar.spanClass}>
-              <Card
-                variant={pillar.cardVariant}
-                hoverEffect
-                className="h-full flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3.5">
-                    <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 ${pillar.iconBgClass}`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-lg font-bold text-[var(--text-primary)] leading-snug">
-                      {pillar.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-medium text-[var(--text-muted)]">
-                    Terlihat di:
-                  </span>
-                  {pillar.verifiedProjects.map((p) => (
-                    <Link
-                      key={p.slug}
-                      href={`/projects/${p.slug}`}
-                      className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/40 transition-colors"
-                    >
-                      {p.name}
-                    </Link>
-                  ))}
-                </div>
-              </Card>
-            </StaggerItem>
-          );
-        })}
+      {/* 3-Column Expertise Grid */}
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {EXPERTISE_CARDS.map((card) => (
+          <StaggerItem key={card.code} className="h-full">
+            <div className="h-full rounded-sm border border-white/[0.08] bg-[#121212] p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-white/[0.2] transition-colors">
+              <div className="space-y-3">
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#919191]">
+                  {card.code}
+                </p>
+                <h3 className="text-lg font-semibold text-[#F5F5F5] tracking-tight">
+                  {card.title}
+                </h3>
+                <p className="text-sm text-[#919191] leading-relaxed">
+                  {card.description}
+                </p>
+              </div>
+            </div>
+          </StaggerItem>
+        ))}
       </StaggerContainer>
+
+      {/* Selected Tools & Technologies */}
+      <FadeIn delay={0.08} className="mt-12 pt-10 border-t border-white/[0.08] space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#919191]">
+            SELECTED TOOLS &amp; TECHNOLOGIES
+          </p>
+          <Link
+            href="/skills"
+            className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C5C5C5] hover:text-[#F5F5F5] transition-colors group"
+          >
+            <span>VIEW FULL CAPABILITY MATRIX</span>
+            <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {SELECTED_TOOLS.map((tool) => (
+            <span
+              key={tool}
+              className="px-3.5 py-1.5 rounded-full border border-white/[0.10] bg-[#121212] text-xs font-medium text-[#C5C5C5] hover:border-white/[0.24] hover:text-[#F5F5F5] transition-colors"
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
+      </FadeIn>
     </section>
   );
 }

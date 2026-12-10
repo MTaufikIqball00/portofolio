@@ -71,7 +71,7 @@ export function generatePersonJsonLd() {
     alternateName: siteConfig.name,
     url: siteConfig.url,
     image: siteConfig.avatarUrl,
-    sameAs: [siteConfig.githubUrl],
+    sameAs: [siteConfig.githubUrl, siteConfig.linkedinUrl],
     jobTitle: siteConfig.positioning,
     description: siteConfig.heroSubtext,
     email: siteConfig.email,

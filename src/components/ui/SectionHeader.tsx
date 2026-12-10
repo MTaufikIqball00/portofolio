@@ -25,16 +25,15 @@ export function SectionHeader({
       )}
     >
       {badge && (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#919191] mb-3">
           {badge}
-        </span>
+        </p>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
+      <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F5F5F5] leading-tight">
         {title}
       </h2>
       {description && (
-        <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base text-[#919191] leading-relaxed">
           {description}
         </p>
       )}

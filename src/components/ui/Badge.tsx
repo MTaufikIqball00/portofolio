@@ -14,30 +14,23 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const baseClasses =
-    "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium tracking-tight transition-colors";
+    "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[11px] font-medium tracking-wide transition-colors";
 
   const variants = {
-    default:
-      "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]",
-    outline:
-      "bg-transparent text-[var(--text-secondary)] border border-[var(--border-strong)]",
-    accent:
-      "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border border-[#E2E7EF]/20",
-    success:
-      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#86C5B1]/25",
-    sage:
-      "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border border-[#86C5B1]/25",
-    warm:
-      "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border border-[#D4C5A9]/25",
-    muted:
-      "bg-[var(--bg-surface-subtle)]/70 text-[var(--text-muted)] border border-transparent",
+    default: "bg-[#181818] text-[#C5C5C5] border border-white/[0.08]",
+    outline: "bg-transparent text-[#919191] border border-white/[0.12]",
+    accent: "bg-white/[0.06] text-[#F5F5F5] border border-white/[0.14]",
+    success: "bg-[#181818] text-[#C5C5C5] border border-white/[0.12]",
+    sage: "bg-[#181818] text-[#C5C5C5] border border-white/[0.12]",
+    warm: "bg-[#181818] text-[#C5C5C5] border border-white/[0.12]",
+    muted: "bg-transparent text-[#919191] border border-transparent",
   };
 
   return (
     <span className={cn(baseClasses, variants[variant], className)} {...props}>
       {dotColor && (
         <span
-          className="w-2 h-2 rounded-full flex-shrink-0"
+          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
           style={{ backgroundColor: dotColor }}
           aria-hidden="true"
         />

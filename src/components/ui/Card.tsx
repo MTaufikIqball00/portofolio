@@ -14,23 +14,18 @@ export function Card({
   ...props
 }: CardProps) {
   const variants = {
-    default:
-      "bg-[var(--bg-surface)] border-[var(--border-subtle)] shadow-[var(--shadow-soft)]",
-    subtle:
-      "bg-[var(--bg-surface-subtle)] border-[var(--border-subtle)]",
-    accent:
-      "bg-gradient-to-br from-[#171A23] via-[#12151C] to-[#0E1015] border-[#E2E7EF]/16 shadow-[var(--shadow-soft)]",
-    sage:
-      "bg-gradient-to-br from-[#121918] via-[#111518] to-[#0E1015] border-[#86C5B1]/20 shadow-[var(--shadow-soft)]",
+    default: "bg-[#121212] border-white/[0.08]",
+    subtle: "bg-[#181818] border-white/[0.08]",
+    accent: "bg-[#121212] border-white/[0.12]",
+    sage: "bg-[#121212] border-white/[0.12]",
   };
 
   return (
     <div
       className={cn(
-        "rounded-2xl sm:rounded-3xl border p-6 transition-all duration-300",
+        "rounded-sm border p-6 transition-colors duration-200",
         variants[variant],
-        hoverEffect &&
-          "hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-hover)] hover:-translate-y-0.5",
+        hoverEffect && "hover:border-white/[0.22] hover:bg-[#151515]",
         className
       )}
       {...props}

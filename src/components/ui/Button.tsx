@@ -19,23 +19,23 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    "inline-flex items-center justify-center font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] disabled:opacity-50 disabled:pointer-events-none select-none active:scale-[0.98]";
+    "inline-flex items-center justify-center font-medium tracking-[0.08em] uppercase rounded-sm transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] disabled:opacity-50 disabled:pointer-events-none select-none";
 
   const sizeClasses = {
-    sm: "text-xs px-4 py-2 gap-1.5",
-    md: "text-sm px-5 py-2.5 gap-2",
-    lg: "text-base px-6 py-3 gap-2.5",
+    sm: "text-[11px] px-4 py-2 gap-2",
+    md: "text-xs px-5 py-3 gap-2.5",
+    lg: "text-xs px-6 py-3.5 gap-2.5",
   };
 
   const variantClasses = {
     primary:
-      "bg-[var(--accent-primary)] text-[#090A0D] hover:bg-[var(--accent-primary-hover)] shadow-sm hover:shadow-md",
+      "bg-[#C5C5C5] text-[#080808] hover:bg-[#F5F5F5] border border-[#C5C5C5] hover:border-[#F5F5F5]",
     secondary:
-      "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:bg-[#232833] border border-[var(--border-subtle)]",
+      "bg-[#181818] text-[#F5F5F5] hover:bg-[#222222] border border-white/[0.10]",
     outline:
-      "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:text-white hover:border-[var(--border-strong)] border border-[var(--border-subtle)] shadow-xs",
+      "bg-transparent text-[#F5F5F5] hover:bg-[#121212] border border-white/[0.16] hover:border-white/[0.35]",
     ghost:
-      "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]",
+      "bg-transparent text-[#919191] hover:text-[#F5F5F5] hover:bg-white/[0.04]",
   };
 
   const combinedClass = cn(
