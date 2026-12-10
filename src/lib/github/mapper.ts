@@ -98,6 +98,8 @@ export function mapGraphQLNodeToProject(node: GitHubGraphQLRepoNode): Project | 
       (node.homepageUrl && node.homepageUrl.trim().length > 0
         ? node.homepageUrl
         : fallback?.homepageUrl) || null,
+    previewImage: fallback?.previewImage ?? null,
+    previewImageAlt: fallback?.previewImageAlt,
     language,
     languageColor,
     stars: node.stargazerCount ?? fallback?.stars ?? 0,
@@ -166,6 +168,8 @@ export function mapRestRepoToProject(repo: GitHubRestRepo): Project | null {
       (repo.homepage && repo.homepage.trim().length > 0
         ? repo.homepage
         : fallback?.homepageUrl) || null,
+    previewImage: fallback?.previewImage ?? null,
+    previewImageAlt: fallback?.previewImageAlt,
     language,
     languageColor,
     stars: repo.stargazers_count ?? fallback?.stars ?? 0,

@@ -1,5 +1,6 @@
 import { Project, ProjectCategory } from "@/types/project";
 import { ArrowUpRight, ExternalLink, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -112,23 +113,69 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
         {/* Top Graphite Visual Area (#181818) */}
         <Link
           href={`/projects/${project.slug}`}
-          className="block relative h-44 bg-[#181818] border-b border-white/[0.08] overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5]"
+          className="block relative h-48 bg-[#181818] border-b border-white/[0.08] overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5]"
           aria-label={`Lihat detail ${project.displayName}`}
         >
-          <ProjectDiagram category={categoryKey} />
+          {project.previewImage ? (
+            <>
+              <Image
+                src={project.previewImage}
+                alt={project.previewImageAlt || `Tangkapan layar proyek ${project.displayName}`}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-b from-[#080808]/65 via-transparent to-[#080808]/45 pointer-events-none"
+                aria-hidden="true"
+              />
+            </>
+          ) : (
+            <ProjectDiagram category={categoryKey} />
+          )}
 
           {/* Corner Editorial Labels */}
-          <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] text-[#919191]">
-            <span>{indexLabel ? `${indexLabel} / ${project.language}` : project.language}</span>
+          <div className="absolute top-3 left-3.5 right-3.5 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] text-[#C5C5C5]">
+            <span
+              className={
+                project.previewImage
+                  ? "bg-[#080808]/80 backdrop-blur-sm border border-white/[0.1] px-2 py-0.5 rounded-sm"
+                  : "text-[#919191]"
+              }
+            >
+              {indexLabel ? `${indexLabel} / ${project.language}` : project.language}
+            </span>
             {isLiveVercel ? (
-              <span className="inline-flex items-center gap-1.5 text-[#F5F5F5]">
+              <span
+                className={
+                  project.previewImage
+                    ? "inline-flex items-center gap-1.5 text-[#F5F5F5] bg-[#080808]/80 backdrop-blur-sm border border-white/[0.1] px-2 py-0.5 rounded-sm"
+                    : "inline-flex items-center gap-1.5 text-[#F5F5F5]"
+                }
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#86C5B1]" />
                 <span>LIVE</span>
               </span>
             ) : project.slug === "harvest_drone" ? (
-              <span>THESIS · UNIKOM</span>
+              <span
+                className={
+                  project.previewImage
+                    ? "bg-[#080808]/80 backdrop-blur-sm border border-white/[0.1] px-2 py-0.5 rounded-sm"
+                    : "text-[#919191]"
+                }
+              >
+                THESIS · UNIKOM
+              </span>
             ) : project.slug === "lms" ? (
-              <span>KEMENDIKBUD</span>
+              <span
+                className={
+                  project.previewImage
+                    ? "bg-[#080808]/80 backdrop-blur-sm border border-white/[0.1] px-2 py-0.5 rounded-sm"
+                    : "text-[#919191]"
+                }
+              >
+                KEMENDIKBUD
+              </span>
             ) : null}
           </div>
         </Link>

@@ -160,8 +160,8 @@ export const siteConfig = {
     },
   ],
   nav: [
-    { label: "WORK", href: "/projects" },
     { label: "ABOUT", href: "/about" },
+    { label: "WORK", href: "/projects" },
     { label: "EXPERTISE", href: "/skills" },
     { label: "CONTACT", href: "/contact" },
   ],

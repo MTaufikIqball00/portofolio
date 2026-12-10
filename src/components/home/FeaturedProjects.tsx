@@ -11,21 +11,24 @@ interface FeaturedProjectsProps {
 }
 
 export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
-  // Top 3 deployed Vercel projects for the 3-column editorial showcase
-  const deployed = projects.filter(
-    (p) => p.homepageUrl && p.homepageUrl.includes("vercel.app")
+  // Top 3 deployed Vercel projects (prioritizing ones with real README capture screenshots)
+  const deployedWithImage = projects.filter(
+    (p) => p.homepageUrl && p.homepageUrl.includes("vercel.app") && Boolean(p.previewImage)
+  );
+  const deployedWithoutImage = projects.filter(
+    (p) => p.homepageUrl && p.homepageUrl.includes("vercel.app") && !p.previewImage
   );
   const nonDeployed = projects.filter(
     (p) => !p.homepageUrl || !p.homepageUrl.includes("vercel.app")
   );
-  const featured = [...deployed, ...nonDeployed].slice(0, 3);
+  const featured = [...deployedWithImage, ...deployedWithoutImage, ...nonDeployed].slice(0, 3);
 
   return (
     <section className="py-20 sm:py-24 border-t border-white/[0.08]">
       <SectionHeader
-        badge="01 · SELECTED WORK"
+        badge="02 · SELECTED WORK"
         title="Selected work."
-        description="Tiga sistem utama yang telah live di Vercel dan dapat langsung dieksplorasi."
+        description="Tiga sistem utama yang telah live di Vercel lengkap dengan tangkapan layar aplikasi aslinya."
       />
 
       <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
