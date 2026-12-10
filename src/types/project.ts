@@ -24,6 +24,8 @@ export interface Project {
   impact: string;
   htmlUrl: string;
   homepageUrl: string | null;
+  previewImage?: string | null;
+  previewImageAlt?: string;
   language: string;
   languageColor: string;
   stars: number;

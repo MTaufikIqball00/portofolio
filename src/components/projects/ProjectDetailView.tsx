@@ -5,6 +5,7 @@ import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { formatDate } from "@/lib/utils/cn";
 import { Project } from "@/types/project";
 import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -99,6 +100,29 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
         </header>
       </FadeIn>
+
+      {/* Project Capture Screenshot (from GitHub README) */}
+      {project.previewImage && (
+        <FadeIn delay={0.02}>
+          <figure className="rounded-sm border border-white/[0.08] bg-[#121212] overflow-hidden">
+            <div className="relative aspect-[16/9] w-full bg-[#181818]">
+              <Image
+                src={project.previewImage}
+                alt={project.previewImageAlt || `Tangkapan layar proyek ${project.displayName}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover object-top"
+                priority
+              />
+            </div>
+            {project.previewImageAlt && (
+              <figcaption className="px-4 py-2.5 border-t border-white/[0.08] text-[11px] font-mono text-[#919191]">
+                {project.previewImageAlt}
+              </figcaption>
+            )}
+          </figure>
+        </FadeIn>
+      )}
 
       {/* 01 · PROBLEM, ROLE & SOLUTION */}
       <FadeIn delay={0.04}>

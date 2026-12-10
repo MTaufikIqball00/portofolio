@@ -33,7 +33,7 @@ export function HomeAboutSection() {
         <FadeIn className="lg:col-span-6 space-y-6">
           <div className="space-y-3">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#919191]">
-              02 · A LITTLE ABOUT ME
+              01 · A LITTLE ABOUT ME
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F5F5F5] leading-tight">
               Engineering with intent.
