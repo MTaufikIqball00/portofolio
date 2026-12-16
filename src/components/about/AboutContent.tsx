@@ -1,3 +1,4 @@
+import { PrintResumeButton } from "@/components/about/PrintResumeButton";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
@@ -35,9 +36,12 @@ export function AboutContent() {
       {/* Intro Header */}
       <FadeIn immediate>
         <section className="pb-12 border-b border-white/[0.08] space-y-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#919191]">
-            PORTFOLIO · ABOUT
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#919191]">
+              PORTFOLIO · ABOUT
+            </p>
+            <PrintResumeButton />
+          </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <div className="relative w-20 h-20 rounded-sm overflow-hidden border border-white/[0.14] bg-[#181818] flex-shrink-0">
