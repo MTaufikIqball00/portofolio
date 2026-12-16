@@ -2,7 +2,7 @@
 
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
@@ -61,6 +61,20 @@ export function Navbar() {
             })}
           </nav>
 
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+            className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-sm border border-white/[0.10] bg-[#121212] text-[10px] font-mono uppercase tracking-[0.14em] text-[#919191] hover:text-[#F5F5F5] hover:border-white/[0.25] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5]"
+            aria-label="Buka pencarian cepat (Ctrl+K)"
+            title="Cari cepat (Ctrl+K)"
+          >
+            <Search className="w-3 h-3" />
+            <span className="hidden xl:inline">SEARCH</span>
+            <kbd className="text-[9px] text-[#787878] border border-white/[0.10] px-1 py-0.2 rounded-sm">
+              ⌘K
+            </kbd>
+          </button>
+
           {siteConfig.hireable && (
             <>
               <span
@@ -118,6 +132,20 @@ export function Navbar() {
               );
             })}
           </nav>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+            className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-sm border border-white/[0.10] bg-[#121212] text-[10px] font-mono uppercase tracking-[0.14em] text-[#919191] hover:text-[#F5F5F5] hover:border-white/[0.25] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5]"
+            aria-label="Buka pencarian cepat (Ctrl+K)"
+            title="Cari cepat (Ctrl+K)"
+          >
+            <Search className="w-3 h-3" />
+            <span className="hidden xl:inline">SEARCH</span>
+            <kbd className="text-[9px] text-[#787878] border border-white/[0.10] px-1 py-0.2 rounded-sm">
+              ⌘K
+            </kbd>
+          </button>
 
           {siteConfig.hireable && (
             <div className="pt-3 border-t border-white/[0.08] flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#919191]">
