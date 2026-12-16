@@ -176,5 +176,7 @@ export const siteConfig = {
     "LMS",
     "Medchain",
     "LLMOps-Evaluasi-Model-End-To-End",
+    "OmniToken",
+    "Credit-Risk-Dynamics-Explainable-AI",
   ],
 };
