@@ -41,8 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectRoutes: MetadataRoute.Sitemap = VERIFIED_FALLBACK_PROJECTS.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(project.updatedAt),
-    changeFrequency: "monthly",
-    priority: 0.8,
+    changeFrequency: project.homepageUrl ? "weekly" : "monthly",
+    priority: project.homepageUrl ? 0.9 : 0.8,
   }));
 
   return [...staticRoutes, ...projectRoutes];
