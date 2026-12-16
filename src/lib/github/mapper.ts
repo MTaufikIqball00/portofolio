@@ -29,6 +29,9 @@ export function inferCategory(name: string, language: string | null, topics: str
     allTerms.includes("graphrag") ||
     allTerms.includes("enterprise-rag") ||
     allTerms.includes("text-to-sql") ||
+    allTerms.includes("credit-risk") ||
+    allTerms.includes("explainable-ai") ||
+    allTerms.includes("shap") ||
     allTerms.includes("rag") ||
     allTerms.includes("llm") ||
     allTerms.includes("evaluasi") ||
@@ -38,6 +41,8 @@ export function inferCategory(name: string, language: string | null, topics: str
     return "AI & LLMOps";
   }
   if (
+    allTerms.includes("omnitoken") ||
+    allTerms.includes("token-optimization") ||
     allTerms.includes("reconciliation") ||
     allTerms.includes("billing") ||
     allTerms.includes("rust") ||
