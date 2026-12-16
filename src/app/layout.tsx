@@ -1,6 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { constructMetadata, generatePersonJsonLd } from "@/lib/seo/metadata";
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
@@ -52,6 +53,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider>
+          <ScrollProgressBar />
           {/* Accessibility skip link */}
           <a
             href="#main-content"
