@@ -43,9 +43,39 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const currentIndex = VERIFIED_FALLBACK_PROJECTS.findIndex(
+    (p) => p.slug.toLowerCase() === project.slug.toLowerCase()
+  );
+  const prevRaw =
+    currentIndex > 0 ? VERIFIED_FALLBACK_PROJECTS[currentIndex - 1] : null;
+  const nextRaw =
+    currentIndex >= 0 && currentIndex < VERIFIED_FALLBACK_PROJECTS.length - 1
+      ? VERIFIED_FALLBACK_PROJECTS[currentIndex + 1]
+      : null;
+
   return (
     <div className="pt-8">
-      <ProjectDetailView project={project} />
+      <ProjectDetailView
+        project={project}
+        previousProject={
+          prevRaw
+            ? {
+                slug: prevRaw.slug,
+                displayName: prevRaw.displayName,
+                language: prevRaw.language,
+              }
+            : null
+        }
+        nextProject={
+          nextRaw
+            ? {
+                slug: nextRaw.slug,
+                displayName: nextRaw.displayName,
+                language: nextRaw.language,
+              }
+            : null
+        }
+      />
     </div>
   );
 }
