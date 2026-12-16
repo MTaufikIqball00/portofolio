@@ -46,6 +46,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  :focus-visible {
+    outline: 1px solid #C5C5C5;
+    outline-offset: 2px;
+  }
+
   /* Accessibility: Prefers reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *,
