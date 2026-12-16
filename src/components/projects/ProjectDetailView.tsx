@@ -5,15 +5,27 @@ import { Github } from "@/components/ui/GithubIcon";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { formatDate } from "@/lib/utils/cn";
 import { Project } from "@/types/project";
-import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
-interface ProjectDetailViewProps {
-  project: Project;
+interface AdjacentProjectLink {
+  slug: string;
+  displayName: string;
+  language: string;
 }
 
-export function ProjectDetailView({ project }: ProjectDetailViewProps) {
+interface ProjectDetailViewProps {
+  project: Project;
+  previousProject?: AdjacentProjectLink | null;
+  nextProject?: AdjacentProjectLink | null;
+}
+
+export function ProjectDetailView({
+  project,
+  previousProject,
+  nextProject,
+}: ProjectDetailViewProps) {
   return (
     <article className="max-w-4xl mx-auto space-y-12 pb-24">
       {/* Back Navigation */}
@@ -236,6 +248,48 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </Card>
         </section>
       </FadeIn>
+
+      {/* Adjacent Project Navigation */}
+      {(previousProject || nextProject) && (
+        <nav
+          aria-label="Navigasi antar proyek"
+          className="pt-8 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          {previousProject ? (
+            <Link
+              href={`/projects/${previousProject.slug}`}
+              className="group p-5 rounded-sm border border-white/[0.08] bg-[#121212] hover:border-white/[0.22] transition-colors space-y-1.5"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-[#919191] group-hover:text-[#F5F5F5]">
+                <ArrowLeft className="w-3 h-3" />
+                <span>PREVIOUS · {previousProject.language}</span>
+              </span>
+              <p className="text-sm font-semibold text-[#F5F5F5] group-hover:text-[#C5C5C5] truncate">
+                {previousProject.displayName}
+              </p>
+            </Link>
+          ) : (
+            <div />
+          )}
+
+          {nextProject ? (
+            <Link
+              href={`/projects/${nextProject.slug}`}
+              className="group p-5 rounded-sm border border-white/[0.08] bg-[#121212] hover:border-white/[0.22] transition-colors space-y-1.5 sm:text-right"
+            >
+              <span className="inline-flex items-center justify-end gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-[#919191] group-hover:text-[#F5F5F5] w-full">
+                <span>NEXT · {nextProject.language}</span>
+                <ArrowRight className="w-3 h-3" />
+              </span>
+              <p className="text-sm font-semibold text-[#F5F5F5] group-hover:text-[#C5C5C5] truncate">
+                {nextProject.displayName}
+              </p>
+            </Link>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
 
       {/* Bottom Footer Nav */}
       <div className="pt-8 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
