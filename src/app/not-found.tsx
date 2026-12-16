@@ -27,6 +27,10 @@ export default function NotFound() {
           <span>VIEW WORK</span>
         </Button>
       </div>
+
+      <p className="text-[11px] font-mono text-[#787878] pt-2">
+        Atau tekan <kbd className="px-1.5 py-0.5 rounded-sm border border-white/[0.12] bg-[#121212] text-[#C5C5C5] text-[10px]">Ctrl K</kbd> untuk mencari halaman atau proyek.
+      </p>
     </div>
   );
 }

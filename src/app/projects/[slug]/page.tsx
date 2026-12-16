@@ -1,7 +1,7 @@
 import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 import { getProjectBySlug } from "@/lib/github/client";
 import { VERIFIED_FALLBACK_PROJECTS } from "@/lib/github/fallback-data";
-import { constructMetadata } from "@/lib/seo/metadata";
+import { constructMetadata, generateProjectJsonLd } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -43,9 +43,45 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const currentIndex = VERIFIED_FALLBACK_PROJECTS.findIndex(
+    (p) => p.slug.toLowerCase() === project.slug.toLowerCase()
+  );
+  const prevRaw =
+    currentIndex > 0 ? VERIFIED_FALLBACK_PROJECTS[currentIndex - 1] : null;
+  const nextRaw =
+    currentIndex >= 0 && currentIndex < VERIFIED_FALLBACK_PROJECTS.length - 1
+      ? VERIFIED_FALLBACK_PROJECTS[currentIndex + 1]
+      : null;
+
+  const projectJsonLd = generateProjectJsonLd(project);
+
   return (
     <div className="pt-8">
-      <ProjectDetailView project={project} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
+      <ProjectDetailView
+        project={project}
+        previousProject={
+          prevRaw
+            ? {
+                slug: prevRaw.slug,
+                displayName: prevRaw.displayName,
+                language: prevRaw.language,
+              }
+            : null
+        }
+        nextProject={
+          nextRaw
+            ? {
+                slug: nextRaw.slug,
+                displayName: nextRaw.displayName,
+                language: nextRaw.language,
+              }
+            : null
+        }
+      />
     </div>
   );
 }

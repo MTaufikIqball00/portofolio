@@ -1,7 +1,7 @@
 "use client";
 
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { ProjectFilter } from "@/components/projects/ProjectFilter";
+import { ProjectFilter, ProjectSortOption } from "@/components/projects/ProjectFilter";
 import { Button } from "@/components/ui/Button";
 import { Project, ProjectCategory } from "@/types/project";
 import React, { useMemo, useState } from "react";
@@ -23,6 +23,8 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeLanguage, setActiveLanguage] = useState<string | null>(null);
+  const [liveOnly, setLiveOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<ProjectSortOption>("featured");
 
   const languages = useMemo(() => {
     const set = new Set<string>();
@@ -33,12 +35,16 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
   }, [initialProjects]);
 
   const filteredProjects = useMemo(() => {
-    return initialProjects.filter((project) => {
+    const base = initialProjects.filter((project) => {
       if (activeCategory !== "All" && project.category !== activeCategory) {
         return false;
       }
 
       if (activeLanguage && project.language !== activeLanguage) {
+        return false;
+      }
+
+      if (liveOnly && !project.homepageUrl) {
         return false;
       }
 
@@ -58,7 +64,19 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
 
       return true;
     });
-  }, [initialProjects, activeCategory, activeLanguage, searchQuery]);
+
+    if (sortBy === "updated") {
+      return [...base].sort(
+        (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+      );
+    }
+
+    if (sortBy === "stars") {
+      return [...base].sort((a, b) => b.stars - a.stars);
+    }
+
+    return base;
+  }, [initialProjects, activeCategory, activeLanguage, liveOnly, searchQuery, sortBy]);
 
   return (
     <div className="space-y-8">
@@ -84,6 +102,10 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
         languages={languages}
         activeLanguage={activeLanguage}
         onSelectLanguage={setActiveLanguage}
+        liveOnly={liveOnly}
+        onToggleLiveOnly={() => setLiveOnly((prev) => !prev)}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
       />
 
       {/* Project Cards Grid or Empty State */}
@@ -110,6 +132,8 @@ export function ProjectList({ initialProjects, source }: ProjectListProps) {
             onClick={() => {
               setActiveCategory("All");
               setActiveLanguage(null);
+              setLiveOnly(false);
+              setSortBy("featured");
               setSearchQuery("");
             }}
           >

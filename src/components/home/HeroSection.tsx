@@ -8,7 +8,7 @@ interface HeroSectionProps {
   publicReposCount?: number;
 }
 
-export function HeroSection({ publicReposCount = 39 }: HeroSectionProps) {
+export function HeroSection({ publicReposCount = 61 }: HeroSectionProps) {
   return (
     <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
       <FadeIn immediate className="space-y-8 max-w-4xl">
@@ -38,6 +38,14 @@ export function HeroSection({ publicReposCount = 39 }: HeroSectionProps) {
             <span>ABOUT ME</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Button>
+
+          <span className="hidden sm:inline-flex items-center gap-2 text-[11px] font-mono text-[#787878] pl-2">
+            <span>Tekan</span>
+            <kbd className="px-1.5 py-0.5 rounded-sm border border-white/[0.12] bg-[#121212] text-[#C5C5C5] text-[10px]">
+              Ctrl K
+            </kbd>
+            <span>untuk jelajah cepat</span>
+          </span>
         </div>
       </FadeIn>
 

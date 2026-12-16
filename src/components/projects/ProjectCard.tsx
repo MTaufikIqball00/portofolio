@@ -176,6 +176,10 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
               >
                 KEMENDIKBUD
               </span>
+            ) : project.slug === "omnitoken" ? (
+              <span className="text-[#C5C5C5]">NEW · MCP GATEWAY</span>
+            ) : project.slug === "credit-risk-dynamics-explainable-ai" ? (
+              <span className="text-[#C5C5C5]">XAI · RESEARCH</span>
             ) : null}
           </div>
         </Link>

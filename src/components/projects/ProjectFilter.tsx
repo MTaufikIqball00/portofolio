@@ -5,6 +5,8 @@ import { ProjectCategory } from "@/types/project";
 import { Search, X } from "lucide-react";
 import React from "react";
 
+export type ProjectSortOption = "featured" | "updated" | "stars";
+
 interface ProjectFilterProps {
   categories: ProjectCategory[];
   activeCategory: ProjectCategory;
@@ -14,6 +16,10 @@ interface ProjectFilterProps {
   languages: string[];
   activeLanguage: string | null;
   onSelectLanguage: (language: string | null) => void;
+  liveOnly: boolean;
+  onToggleLiveOnly: () => void;
+  sortBy: ProjectSortOption;
+  onSortChange: (sort: ProjectSortOption) => void;
 }
 
 const CATEGORY_LABELS: Record<ProjectCategory, string> = {
@@ -33,6 +39,10 @@ export function ProjectFilter({
   languages,
   activeLanguage,
   onSelectLanguage,
+  liveOnly,
+  onToggleLiveOnly,
+  sortBy,
+  onSortChange,
 }: ProjectFilterProps) {
   return (
     <div className="space-y-5 pb-6 border-b border-white/[0.08]">
@@ -85,41 +95,80 @@ export function ProjectFilter({
         </div>
       </div>
 
-      {/* Language Micro-filter */}
-      {languages.length > 0 && (
-        <div className="flex items-center gap-2 flex-wrap text-[11px]">
-          <span className="uppercase tracking-[0.18em] text-[#787878] mr-1">
-            LANGUAGE:
-          </span>
-          <button
-            type="button"
-            onClick={() => onSelectLanguage(null)}
-            className={cn(
-              "px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer border",
-              activeLanguage === null
-                ? "border-[#C5C5C5] text-[#F5F5F5] bg-[#181818]"
-                : "border-white/[0.08] text-[#919191] hover:text-[#F5F5F5]"
-            )}
-          >
-            All
-          </button>
-          {languages.map((lang) => (
+      {/* Language Micro-filter, Live Toggle & Sort */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px]">
+        {languages.length > 0 && (
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="uppercase tracking-[0.18em] text-[#787878] mr-1">
+              LANGUAGE:
+            </span>
             <button
-              key={lang}
               type="button"
-              onClick={() => onSelectLanguage(activeLanguage === lang ? null : lang)}
+              onClick={() => onSelectLanguage(null)}
               className={cn(
                 "px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer border",
-                activeLanguage === lang
+                activeLanguage === null
                   ? "border-[#C5C5C5] text-[#F5F5F5] bg-[#181818]"
                   : "border-white/[0.08] text-[#919191] hover:text-[#F5F5F5]"
               )}
             >
-              {lang}
+              All
             </button>
-          ))}
+            {languages.map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => onSelectLanguage(activeLanguage === lang ? null : lang)}
+                className={cn(
+                  "px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer border",
+                  activeLanguage === lang
+                    ? "border-[#C5C5C5] text-[#F5F5F5] bg-[#181818]"
+                    : "border-white/[0.08] text-[#919191] hover:text-[#F5F5F5]"
+                )}
+              >
+                {lang}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex items-center gap-3 flex-wrap">
+          <button
+            type="button"
+            onClick={onToggleLiveOnly}
+            aria-pressed={liveOnly}
+            className={cn(
+              "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono uppercase tracking-[0.14em] text-[10px] border transition-colors cursor-pointer",
+              liveOnly
+                ? "border-[#86C5B1] bg-[#181818] text-[#F5F5F5]"
+                : "border-white/[0.08] bg-[#121212] text-[#919191] hover:text-[#F5F5F5]"
+            )}
+          >
+            <span
+              className={cn(
+                "w-1.5 h-1.5 rounded-full",
+                liveOnly ? "bg-[#86C5B1]" : "bg-[#787878]"
+              )}
+              aria-hidden="true"
+            />
+            <span>LIVE DEMO ONLY</span>
+          </button>
+
+          <label className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
+            <span>SORT:</span>
+            <select
+              value={sortBy}
+              onChange={(e) => onSortChange(e.target.value as ProjectSortOption)}
+              aria-label="Urutkan proyek"
+              className="bg-[#121212] border border-white/[0.10] rounded-sm px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-[#F5F5F5] focus:outline-none focus:border-[#C5C5C5] cursor-pointer"
+            >
+              <option value="featured">FEATURED</option>
+              <option value="updated">LATEST UPDATED</option>
+              <option value="stars">MOST STARS</option>
+            </select>
+          </label>
         </div>
-      )}
+      </div>
     </div>
   );
 }

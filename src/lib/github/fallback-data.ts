@@ -897,6 +897,177 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Observabilitas latensi real-time berbasis standar OpenMetrics",
     ],
   },
+  {
+    slug: "omnitoken",
+    name: "OmniToken",
+    displayName: "OmniToken Gateway",
+    tagline: "Gateway Optimasi Token LLM Berbasis Bukti dengan Inti Rust, SQLite Ledger & Multi-SDK",
+    summary:
+      "Proxy dan gateway optimasi token AI berkinerja tinggi berbasis Rust & Axum yang mendukung OpenAI, Anthropic, dan Gemini lengkap dengan dashboard Next.js, MCP server, serta SDK Rust/TypeScript/Python.",
+    description:
+      "OmniToken adalah gateway optimasi token berbasis bukti yang dibangun dengan Rust Core, Axum HTTP Gateway, SQLite usage ledger, dashboard Next.js, serta SDK lintas bahasa (Rust, TypeScript, Python) dan adapter MCP generik.",
+    role: "Sole Systems & AI Infrastructure Engineer — merancang inti optimasi token Rust, proxy streaming OpenAI/Anthropic/Gemini, usage ledger SQLite, dashboard Next.js, dan multi-language SDKs.",
+    impact:
+      "Menyatukan pemantauan pemakaian token aktual lintas penyedia LLM dalam satu gateway lokal yang transparan, aman berbasis Bearer Auth, dan siap diintegrasikan lewat SDK maupun MCP.",
+    htmlUrl: "https://github.com/MTaufikIqball00/OmniToken",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-13T12:00:00Z",
+    createdAt: "2026-12-11T08:00:00Z",
+    topics: [
+      "rust",
+      "axum",
+      "llm-gateway",
+      "token-optimization",
+      "mcp",
+      "sqlite",
+      "nextjs",
+      "sdk",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "High-Performance Systems",
+    problemStatement:
+      "Penggunaan berbagai penyedia LLM (OpenAI, Anthropic, Gemini) secara terpisah menyulitkan tim memantau konsumsi token aktual, biaya, dan efisiensi prompt tanpa mengorbankan privasi kunci API.",
+    solution:
+      "Membangun gateway Rust/Axum yang menyediakan endpoint kompatibel OpenAI, Anthropic, dan Gemini dengan streaming passthrough, pencatatan usage berbasis respons penyedia ke SQLite, serta SDK Rust/TypeScript/Python dan server MCP.",
+    keyFeatures: [
+      "Inti optimasi token dan HTTP gateway Rust (Axum) berlatensi rendah",
+      "Kompatibel OpenAI (/v1/chat/completions), Anthropic (/v1/messages), dan Gemini (/v1beta/generate)",
+      "Streaming passthrough dan pencatatan penggunaan token aktual ke SQLite ledger",
+      "Dashboard Next.js & statis untuk statistik, benchmark, dan manajemen harga",
+      "SDK resmi untuk Rust, TypeScript, dan Python serta adapter MCP generik",
+      "Autentikasi Bearer token terisolasi dan dokumentasi audit keamanan lengkap",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur gateway modular berbasis Rust yang menghubungkan klien/SDK/MCP ke berbagai penyedia LLM dengan pencatatan observabilitas terpusat.",
+      components: [
+        {
+          title: "1. Rust Core & Axum Gateway",
+          description:
+            "Menangani autentikasi Bearer, endpoint /v1/optimize, serta proxy streaming ke penyedia LLM.",
+        },
+        {
+          title: "2. SQLite Usage Ledger",
+          description:
+            "Mencatat penggunaan token aktual dari respons penyedia dan mendukung endpoint statistik serta purge.",
+        },
+        {
+          title: "3. Multi-Language SDKs & MCP",
+          description:
+            "Menyediakan pustaka klien Rust, TypeScript, Python, serta adapter MCP generik untuk agen AI.",
+        },
+        {
+          title: "4. Next.js Telemetry Dashboard",
+          description:
+            "Antarmuka pemantauan metrik token, konfigurasi harga, dan benchmark secara real-time.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum / Cargo)",
+      "SQLite",
+      "Next.js",
+      "TypeScript SDK",
+      "Python SDK",
+      "MCP Server",
+    ],
+    highlights: [
+      "Mendukung proxy streaming OpenAI, Anthropic, dan Google Gemini sekaligus",
+      "Dilengkapi SDK lintas bahasa (Rust, TypeScript, Python) dan adapter MCP",
+      "Pencatatan token berbasis bukti nyata dengan batas estimasi transparan",
+    ],
+  },
+  {
+    slug: "credit-risk-dynamics-explainable-ai",
+    name: "Credit-Risk-Dynamics-Explainable-AI",
+    displayName: "Dynamic Credit Risk XAI",
+    tagline: "Platform Riset Risiko Kredit Dinamis dengan Explainable AI (TreeSHAP), Rust Axum & IFRS-9 ECL",
+    summary:
+      "Platform riset pemantauan risiko kredit berbasis data sintetis bebas kebocoran yang menggabungkan backend Rust Axum, LightGBM/XGBoost, TreeSHAP, Split Conformal 90% CI, dan audit fairness.",
+    description:
+      "AI Dynamic Credit Risk Research & Monitoring Platform — sistem riset empiris yang memadukan Rust Axum (RBAC, SSE, ChaCha8 PRNG synthetic lab), microservice Python FastAPI (LightGBM, XGBoost, Dual TF-IDF NLP, TreeSHAP, PSI Drift, IFRS-9 Macro ECL), dan dashboard React 18.",
+    role: "Lead Quantitative AI & Full-Stack Engineer — merancang generator data sintetis anti-leakage, pipeline 12 sinyal fitur di Rust, layanan ML/XAI Python, serta dashboard surveilans React.",
+    impact:
+      "Menunjukkan arsitektur risiko kredit yang transparan dengan atribusi TreeSHAP, interval kepercayaan conformal 90%, pemantauan drift PSI, dan evaluasi fairness kohort tanpa menyentuh data pribadi nyata.",
+    htmlUrl: "https://github.com/MTaufikIqball00/Credit-Risk-Dynamics-Explainable-AI",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-08T10:00:00Z",
+    createdAt: "2026-12-01T08:00:00Z",
+    topics: [
+      "explainable-ai",
+      "shap",
+      "credit-risk",
+      "lightgbm",
+      "xgboost",
+      "rust",
+      "axum",
+      "fastapi",
+      "ifrs-9",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "AI & LLMOps",
+    problemStatement:
+      "Model prediksi risiko kredit sering bersifat kotak hitam (black-box), rentan terhadap data leakage, dan kurang dilengkapi mekanisme pemantauan drift maupun audit keadilan antar kelompok.",
+    solution:
+      "Membangun platform riset berlapis dengan data 100% sintetis (ChaCha8 PRNG), pemisahan ketat label gagal bayar, pemodelan temporal out-of-time LightGBM/XGBoost, penjelasan TreeSHAP + Split Conformal 90% CI, serta pemantauan PSI drift & IFRS-9 Macro ECL.",
+    keyFeatures: [
+      "Laboratorium data sintetis deterministik berbasis ChaCha8 PRNG (anti-leakage)",
+      "Backend Rust Axum dengan SSE real-time (/api/qa/events), RBAC, dan SQLx SQLite WAL",
+      "Model risiko non-linear LightGBM, XGBoost, dan Dual TF-IDF NLP (narasi transaksi)",
+      "Explainability berbasis TreeSHAP, Split Conformal 90% CI, dan analisis recourse",
+      "Pemantauan stabilitas populasi (PSI Drift) & simulasi IFRS-9 Portfolio Macro ECL",
+      "Audit keadilan (Demographic Parity, FPR/FNR, dan Cohort Brier Score)",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur tiga lapis yang memisahkan antarmuka surveilans React, orkestrator Rust Axum, dan microservice analitik Python FastAPI.",
+      components: [
+        {
+          title: "1. React 18 Surveillance SPA",
+          description:
+            "Dashboard riset interaktif dengan reverse proxy Nginx untuk eksplorasi risiko, SHAP, dan drift.",
+        },
+        {
+          title: "2. Rust Axum Orchestrator",
+          description:
+            "Menangani RBAC, SSE event stream, ChaCha8 synthetic lab, dan 12 sinyal feature engineering.",
+        },
+        {
+          title: "3. Python FastAPI ML & XAI Engine",
+          description:
+            "Menjalankan LightGBM/XGBoost, Dual TF-IDF NLP, TreeSHAP, Split Conformal CI, dan fairness audit.",
+        },
+        {
+          title: "4. SQLite WAL Persistence",
+          description:
+            "Menyimpan eksperimen, metrik kalibrasi, dan riwayat surveilans risiko secara konsisten.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum / SQLx)",
+      "Python (FastAPI)",
+      "LightGBM & XGBoost",
+      "TreeSHAP",
+      "React 18",
+      "SQLite WAL",
+    ],
+    highlights: [
+      "100% data sintetis reprodusibel (ChaCha8 PRNG) dengan desain anti-leakage ketat",
+      "Integrasi TreeSHAP, Split Conformal 90% CI, PSI Drift, dan IFRS-9 Macro ECL",
+      "Audit fairness lengkap (Demographic Parity, FPR/FNR, Cohort Brier)",
+    ],
+  },
 ];
 
 export const VERIFIED_PINNED_SLUGS = VERIFIED_FALLBACK_PROJECTS.map((p) => p.slug);

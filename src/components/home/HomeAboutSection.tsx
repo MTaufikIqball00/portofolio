@@ -63,6 +63,36 @@ export function HomeAboutSection() {
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
+
+          {/* Concise Verified Metrics Strip */}
+          <div className="pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">61+</p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
+                PUBLIC REPOS
+              </p>
+            </div>
+            <div>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">12</p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
+                FLAGSHIP SYSTEMS
+              </p>
+            </div>
+            <div>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">4</p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
+                LIVE VERCEL
+              </p>
+            </div>
+            <div>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">
+                {siteConfig.certificates.length}
+              </p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
+                CERTIFICATIONS
+              </p>
+            </div>
+          </div>
         </FadeIn>
 
         {/* Right Column: Working Principles Box (#121212) with 3 numbered rows */}

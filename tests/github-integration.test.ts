@@ -3,10 +3,10 @@ import test from "node:test";
 import { siteConfig } from "../src/config/site";
 import { getPinnedProjects, getProjectBySlug } from "../src/lib/github/client";
 import { VERIFIED_FALLBACK_PROJECTS } from "../src/lib/github/fallback-data";
-import { constructMetadata, generatePersonJsonLd } from "../src/lib/seo/metadata";
+import { constructMetadata, generatePersonJsonLd, generateProjectJsonLd } from "../src/lib/seo/metadata";
 
-test("VERIFIED_FALLBACK_PROJECTS contains 10 verified repositories and top 4 are deployed to Vercel", () => {
-  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 10);
+test("VERIFIED_FALLBACK_PROJECTS contains 12 verified repositories and top 4 are deployed to Vercel", () => {
+  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 12);
 
   // Assert top 4 projects have active Vercel deployments
   for (let i = 0; i < 4; i++) {
@@ -28,6 +28,8 @@ test("VERIFIED_FALLBACK_PROJECTS contains 10 verified repositories and top 4 are
     "LMS",
     "Medchain",
     "LLMOps-Evaluasi-Model-End-To-End",
+    "OmniToken",
+    "Credit-Risk-Dynamics-Explainable-AI",
   ];
 
   for (const name of expectedNames) {
@@ -80,6 +82,16 @@ test("getProjectBySlug correctly resolves new and existing projects", async () =
   const p5 = await getProjectBySlug("autonomous-decision-intelligence-enterprise-text-to-sql-action-engine");
   assert.ok(p5);
   assert.strictEqual(p5.category, "AI & LLMOps");
+
+  const p6 = await getProjectBySlug("omnitoken");
+  assert.ok(p6);
+  assert.strictEqual(p6.name, "OmniToken");
+  assert.strictEqual(p6.language, "Rust");
+
+  const p7 = await getProjectBySlug("credit-risk-dynamics-explainable-ai");
+  assert.ok(p7);
+  assert.strictEqual(p7.name, "Credit-Risk-Dynamics-Explainable-AI");
+  assert.strictEqual(p7.category, "AI & LLMOps");
 
   const pNull = await getProjectBySlug("non-existent-slug");
   assert.strictEqual(pNull, null);
@@ -187,10 +199,22 @@ test("siteConfig contains verified professional certificates (BNSP, Google, NVID
   assert.strictEqual(ccna.title, "CCNAv7: Introduction to Networks");
   assert.strictEqual(ccna.credentialId, "a30321c6-8c3f-4a13-9f50-5a2a9be0a3c9");
 
-  // Assert Person JSON-LD hasCredential
+  // Assert Person JSON-LD hasCredential & knowsAbout
   const jsonLd = generatePersonJsonLd();
   assert.ok(Array.isArray(jsonLd.hasCredential));
   assert.strictEqual(jsonLd.hasCredential.length, 8);
+  assert.ok(Array.isArray(jsonLd.knowsAbout));
+  assert.ok(jsonLd.knowsAbout.includes("Model Context Protocol (MCP)"));
+});
+
+test("generateProjectJsonLd returns valid SoftwareSourceCode structured data", () => {
+  const sample = VERIFIED_FALLBACK_PROJECTS[0];
+  const schema = generateProjectJsonLd(sample);
+  assert.strictEqual(schema["@context"], "https://schema.org");
+  assert.strictEqual(schema["@type"], "SoftwareSourceCode");
+  assert.strictEqual(schema.name, sample.displayName);
+  assert.strictEqual(schema.codeRepository, sample.htmlUrl);
+  assert.strictEqual(schema.programmingLanguage, sample.language);
 });
 
 

@@ -1,6 +1,9 @@
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { BackToTop } from "@/components/ui/BackToTop";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { constructMetadata, generatePersonJsonLd } from "@/lib/seo/metadata";
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
@@ -52,6 +55,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider>
+          <ScrollProgressBar />
           {/* Accessibility skip link */}
           <a
             href="#main-content"
@@ -65,6 +69,8 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <BackToTop />
+          <CommandPalette />
         </ThemeProvider>
       </body>
     </html>

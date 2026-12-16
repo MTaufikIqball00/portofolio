@@ -36,6 +36,8 @@ const SELECTED_TOOLS = [
   "FastAPI",
   "PyTorch",
   "GraphRAG",
+  "MCP Protocol",
+  "LightGBM & TreeSHAP",
   "Ragas & TruLens",
   "PaddleOCR",
   "ROS 2 & PX4",
@@ -50,7 +52,7 @@ export function CompetencyOverview() {
       <SectionHeader
         badge="03 · EXPERTISE"
         title="Where I create value."
-        description="Tiga ranah utama yang ditopang oleh 10 proyek terverifikasi dan 8 sertifikasi kompetensi resmi."
+        description="Tiga ranah utama yang ditopang oleh 12 proyek unggulan terverifikasi dan 8 sertifikasi kompetensi resmi."
       />
 
       {/* 3-Column Expertise Grid */}
