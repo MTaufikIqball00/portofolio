@@ -135,16 +135,18 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-sm border border-white/[0.10] bg-[#121212] text-[10px] font-mono uppercase tracking-[0.14em] text-[#919191] hover:text-[#F5F5F5] hover:border-white/[0.25] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5]"
-            aria-label="Buka pencarian cepat (Ctrl+K)"
-            title="Cari cepat (Ctrl+K)"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              window.dispatchEvent(new Event("open-command-palette"));
+            }}
+            className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-sm border border-white/[0.10] bg-[#121212] text-[11px] font-mono uppercase tracking-[0.14em] text-[#C5C5C5] hover:text-[#F5F5F5] hover:border-white/[0.25] transition-colors cursor-pointer"
+            aria-label="Buka pencarian cepat"
           >
-            <Search className="w-3 h-3" />
-            <span className="hidden xl:inline">SEARCH</span>
-            <kbd className="text-[9px] text-[#787878] border border-white/[0.10] px-1 py-0.2 rounded-sm">
-              ⌘K
-            </kbd>
+            <span className="inline-flex items-center gap-2">
+              <Search className="w-3.5 h-3.5 text-[#919191]" />
+              <span>QUICK SEARCH</span>
+            </span>
+            <kbd className="text-[10px] text-[#787878]">⌘K</kbd>
           </button>
 
           {siteConfig.hireable && (
