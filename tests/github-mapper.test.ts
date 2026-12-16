@@ -17,6 +17,8 @@ test("inferCategory correctly categorizes repository based on keywords", () => {
   assert.strictEqual(inferCategory("OmniMed-Insight", "Rust", ["grad-cam", "axum"]), "High-Performance Systems");
   assert.strictEqual(inferCategory("Medchain", "TypeScript", ["blockchain", "ehr"]), "Enterprise Web & Healthcare");
   assert.strictEqual(inferCategory("LMS", "TypeScript", ["education", "multi-tenant"]), "Enterprise Web & Healthcare");
+  assert.strictEqual(inferCategory("OmniToken", "Rust", ["token-optimization", "mcp"]), "High-Performance Systems");
+  assert.strictEqual(inferCategory("Credit-Risk-Dynamics-Explainable-AI", "Rust", ["explainable-ai", "shap"]), "AI & LLMOps");
 });
 
 test("mapGraphQLNodeToProject filters out private repositories", () => {
