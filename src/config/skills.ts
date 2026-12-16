@@ -40,18 +40,24 @@ export const skillCategories: SkillCategory[] = [
         description: "Ekstraksi teks/tabel PDF, DOCX, XLSX, CSV serta OCR gambar scan via PyMuPDF & PaddleOCR",
       },
       {
-        name: "Explainable AI (Grad-CAM)",
-        verifiedIn: ["OmniMed-Insight"],
-        description: "Visualisasi peta panas bagian citra medis beserta indikator kepercayaan model PyTorch",
+        name: "Explainable AI (Grad-CAM & TreeSHAP)",
+        verifiedIn: ["OmniMed-Insight", "Credit-Risk-Dynamics-Explainable-AI"],
+        description: "Visualisasi peta panas citra medis Grad-CAM, atribusi fitur TreeSHAP, dan Split Conformal 90% CI",
       },
       {
         name: "Machine Learning & Reinforcement Learning",
         verifiedIn: [
           "AI-Algorithmic-Trading-BESS-Arbitrage-Optimizer",
+          "Credit-Risk-Dynamics-Explainable-AI",
           "LMS",
           "Harvest_Drone",
         ],
-        description: "Peramalan XGBoost/LightGBM, optimasi keputusan PPO, dan clustering K-Means",
+        description: "Peramalan XGBoost/LightGBM, optimasi keputusan PPO, IFRS-9 ECL, dan clustering K-Means",
+      },
+      {
+        name: "LLM Gateway, Token Optimization & MCP",
+        verifiedIn: ["OmniToken"],
+        description: "Proxy multi-provider (OpenAI/Anthropic/Gemini), SQLite usage ledger, Multi-SDK, dan server MCP generik",
       },
     ],
   },
@@ -63,13 +69,15 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "Rust (Axum, Tokio & SQLx)",
         verifiedIn: [
+          "OmniToken",
           "Enterprise-RAG",
           "OmniMed-Insight",
+          "Credit-Risk-Dynamics-Explainable-AI",
           "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
           "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
           "LLMOps-Evaluasi-Model-End-To-End",
         ],
-        description: "Backend API berlatensi sub-milidetik, konkurensi aman, dan aritmetika uang rust_decimal",
+        description: "Backend API berlatensi sub-milidetik, gateway LLM, konkurensi aman, dan aritmetika uang rust_decimal",
       },
       {
         name: "PostgreSQL & Row-Level Security",
