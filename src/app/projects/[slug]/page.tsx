@@ -1,7 +1,7 @@
 import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 import { getProjectBySlug } from "@/lib/github/client";
 import { VERIFIED_FALLBACK_PROJECTS } from "@/lib/github/fallback-data";
-import { constructMetadata } from "@/lib/seo/metadata";
+import { constructMetadata, generateProjectJsonLd } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -53,8 +53,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       ? VERIFIED_FALLBACK_PROJECTS[currentIndex + 1]
       : null;
 
+  const projectJsonLd = generateProjectJsonLd(project);
+
   return (
     <div className="pt-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       <ProjectDetailView
         project={project}
         previousProject={
