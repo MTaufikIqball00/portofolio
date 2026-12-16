@@ -897,6 +897,91 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Observabilitas latensi real-time berbasis standar OpenMetrics",
     ],
   },
+  {
+    slug: "omnitoken",
+    name: "OmniToken",
+    displayName: "OmniToken Gateway",
+    tagline: "Gateway Optimasi Token LLM Berbasis Bukti dengan Inti Rust, SQLite Ledger & Multi-SDK",
+    summary:
+      "Proxy dan gateway optimasi token AI berkinerja tinggi berbasis Rust & Axum yang mendukung OpenAI, Anthropic, dan Gemini lengkap dengan dashboard Next.js, MCP server, serta SDK Rust/TypeScript/Python.",
+    description:
+      "OmniToken adalah gateway optimasi token berbasis bukti yang dibangun dengan Rust Core, Axum HTTP Gateway, SQLite usage ledger, dashboard Next.js, serta SDK lintas bahasa (Rust, TypeScript, Python) dan adapter MCP generik.",
+    role: "Sole Systems & AI Infrastructure Engineer — merancang inti optimasi token Rust, proxy streaming OpenAI/Anthropic/Gemini, usage ledger SQLite, dashboard Next.js, dan multi-language SDKs.",
+    impact:
+      "Menyatukan pemantauan pemakaian token aktual lintas penyedia LLM dalam satu gateway lokal yang transparan, aman berbasis Bearer Auth, dan siap diintegrasikan lewat SDK maupun MCP.",
+    htmlUrl: "https://github.com/MTaufikIqball00/OmniToken",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-13T12:00:00Z",
+    createdAt: "2026-12-11T08:00:00Z",
+    topics: [
+      "rust",
+      "axum",
+      "llm-gateway",
+      "token-optimization",
+      "mcp",
+      "sqlite",
+      "nextjs",
+      "sdk",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "High-Performance Systems",
+    problemStatement:
+      "Penggunaan berbagai penyedia LLM (OpenAI, Anthropic, Gemini) secara terpisah menyulitkan tim memantau konsumsi token aktual, biaya, dan efisiensi prompt tanpa mengorbankan privasi kunci API.",
+    solution:
+      "Membangun gateway Rust/Axum yang menyediakan endpoint kompatibel OpenAI, Anthropic, dan Gemini dengan streaming passthrough, pencatatan usage berbasis respons penyedia ke SQLite, serta SDK Rust/TypeScript/Python dan server MCP.",
+    keyFeatures: [
+      "Inti optimasi token dan HTTP gateway Rust (Axum) berlatensi rendah",
+      "Kompatibel OpenAI (/v1/chat/completions), Anthropic (/v1/messages), dan Gemini (/v1beta/generate)",
+      "Streaming passthrough dan pencatatan penggunaan token aktual ke SQLite ledger",
+      "Dashboard Next.js & statis untuk statistik, benchmark, dan manajemen harga",
+      "SDK resmi untuk Rust, TypeScript, dan Python serta adapter MCP generik",
+      "Autentikasi Bearer token terisolasi dan dokumentasi audit keamanan lengkap",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur gateway modular berbasis Rust yang menghubungkan klien/SDK/MCP ke berbagai penyedia LLM dengan pencatatan observabilitas terpusat.",
+      components: [
+        {
+          title: "1. Rust Core & Axum Gateway",
+          description:
+            "Menangani autentikasi Bearer, endpoint /v1/optimize, serta proxy streaming ke penyedia LLM.",
+        },
+        {
+          title: "2. SQLite Usage Ledger",
+          description:
+            "Mencatat penggunaan token aktual dari respons penyedia dan mendukung endpoint statistik serta purge.",
+        },
+        {
+          title: "3. Multi-Language SDKs & MCP",
+          description:
+            "Menyediakan pustaka klien Rust, TypeScript, Python, serta adapter MCP generik untuk agen AI.",
+        },
+        {
+          title: "4. Next.js Telemetry Dashboard",
+          description:
+            "Antarmuka pemantauan metrik token, konfigurasi harga, dan benchmark secara real-time.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum / Cargo)",
+      "SQLite",
+      "Next.js",
+      "TypeScript SDK",
+      "Python SDK",
+      "MCP Server",
+    ],
+    highlights: [
+      "Mendukung proxy streaming OpenAI, Anthropic, dan Google Gemini sekaligus",
+      "Dilengkapi SDK lintas bahasa (Rust, TypeScript, Python) dan adapter MCP",
+      "Pencatatan token berbasis bukti nyata dengan batas estimasi transparan",
+    ],
+  },
 ];
 
 export const VERIFIED_PINNED_SLUGS = VERIFIED_FALLBACK_PROJECTS.map((p) => p.slug);
