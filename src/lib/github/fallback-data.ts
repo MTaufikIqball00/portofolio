@@ -982,6 +982,92 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Pencatatan token berbasis bukti nyata dengan batas estimasi transparan",
     ],
   },
+  {
+    slug: "credit-risk-dynamics-explainable-ai",
+    name: "Credit-Risk-Dynamics-Explainable-AI",
+    displayName: "Dynamic Credit Risk XAI",
+    tagline: "Platform Riset Risiko Kredit Dinamis dengan Explainable AI (TreeSHAP), Rust Axum & IFRS-9 ECL",
+    summary:
+      "Platform riset pemantauan risiko kredit berbasis data sintetis bebas kebocoran yang menggabungkan backend Rust Axum, LightGBM/XGBoost, TreeSHAP, Split Conformal 90% CI, dan audit fairness.",
+    description:
+      "AI Dynamic Credit Risk Research & Monitoring Platform — sistem riset empiris yang memadukan Rust Axum (RBAC, SSE, ChaCha8 PRNG synthetic lab), microservice Python FastAPI (LightGBM, XGBoost, Dual TF-IDF NLP, TreeSHAP, PSI Drift, IFRS-9 Macro ECL), dan dashboard React 18.",
+    role: "Lead Quantitative AI & Full-Stack Engineer — merancang generator data sintetis anti-leakage, pipeline 12 sinyal fitur di Rust, layanan ML/XAI Python, serta dashboard surveilans React.",
+    impact:
+      "Menunjukkan arsitektur risiko kredit yang transparan dengan atribusi TreeSHAP, interval kepercayaan conformal 90%, pemantauan drift PSI, dan evaluasi fairness kohort tanpa menyentuh data pribadi nyata.",
+    htmlUrl: "https://github.com/MTaufikIqball00/Credit-Risk-Dynamics-Explainable-AI",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-08T10:00:00Z",
+    createdAt: "2026-12-01T08:00:00Z",
+    topics: [
+      "explainable-ai",
+      "shap",
+      "credit-risk",
+      "lightgbm",
+      "xgboost",
+      "rust",
+      "axum",
+      "fastapi",
+      "ifrs-9",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "AI & LLMOps",
+    problemStatement:
+      "Model prediksi risiko kredit sering bersifat kotak hitam (black-box), rentan terhadap data leakage, dan kurang dilengkapi mekanisme pemantauan drift maupun audit keadilan antar kelompok.",
+    solution:
+      "Membangun platform riset berlapis dengan data 100% sintetis (ChaCha8 PRNG), pemisahan ketat label gagal bayar, pemodelan temporal out-of-time LightGBM/XGBoost, penjelasan TreeSHAP + Split Conformal 90% CI, serta pemantauan PSI drift & IFRS-9 Macro ECL.",
+    keyFeatures: [
+      "Laboratorium data sintetis deterministik berbasis ChaCha8 PRNG (anti-leakage)",
+      "Backend Rust Axum dengan SSE real-time (/api/qa/events), RBAC, dan SQLx SQLite WAL",
+      "Model risiko non-linear LightGBM, XGBoost, dan Dual TF-IDF NLP (narasi transaksi)",
+      "Explainability berbasis TreeSHAP, Split Conformal 90% CI, dan analisis recourse",
+      "Pemantauan stabilitas populasi (PSI Drift) & simulasi IFRS-9 Portfolio Macro ECL",
+      "Audit keadilan (Demographic Parity, FPR/FNR, dan Cohort Brier Score)",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur tiga lapis yang memisahkan antarmuka surveilans React, orkestrator Rust Axum, dan microservice analitik Python FastAPI.",
+      components: [
+        {
+          title: "1. React 18 Surveillance SPA",
+          description:
+            "Dashboard riset interaktif dengan reverse proxy Nginx untuk eksplorasi risiko, SHAP, dan drift.",
+        },
+        {
+          title: "2. Rust Axum Orchestrator",
+          description:
+            "Menangani RBAC, SSE event stream, ChaCha8 synthetic lab, dan 12 sinyal feature engineering.",
+        },
+        {
+          title: "3. Python FastAPI ML & XAI Engine",
+          description:
+            "Menjalankan LightGBM/XGBoost, Dual TF-IDF NLP, TreeSHAP, Split Conformal CI, dan fairness audit.",
+        },
+        {
+          title: "4. SQLite WAL Persistence",
+          description:
+            "Menyimpan eksperimen, metrik kalibrasi, dan riwayat surveilans risiko secara konsisten.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum / SQLx)",
+      "Python (FastAPI)",
+      "LightGBM & XGBoost",
+      "TreeSHAP",
+      "React 18",
+      "SQLite WAL",
+    ],
+    highlights: [
+      "100% data sintetis reprodusibel (ChaCha8 PRNG) dengan desain anti-leakage ketat",
+      "Integrasi TreeSHAP, Split Conformal 90% CI, PSI Drift, dan IFRS-9 Macro ECL",
+      "Audit fairness lengkap (Demographic Parity, FPR/FNR, Cohort Brier)",
+    ],
+  },
 ];
 
 export const VERIFIED_PINNED_SLUGS = VERIFIED_FALLBACK_PROJECTS.map((p) => p.slug);
