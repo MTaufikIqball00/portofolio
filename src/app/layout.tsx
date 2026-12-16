@@ -1,6 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { constructMetadata, generatePersonJsonLd } from "@/lib/seo/metadata";
 import type { Metadata, Viewport } from "next";
@@ -67,6 +68,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <BackToTop />
         </ThemeProvider>
       </body>
     </html>
