@@ -8,7 +8,7 @@ interface HeroSectionProps {
   publicReposCount?: number;
 }
 
-export function HeroSection({ publicReposCount = 39 }: HeroSectionProps) {
+export function HeroSection({ publicReposCount = 61 }: HeroSectionProps) {
   return (
     <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
       <FadeIn immediate className="space-y-8 max-w-4xl">

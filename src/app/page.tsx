@@ -19,7 +19,7 @@ export default async function HomePage() {
 
   return (
     <div>
-      <HeroSection publicReposCount={userProfile?.public_repos || 39} />
+      <HeroSection publicReposCount={userProfile?.public_repos || 61} />
       <HomeAboutSection />
       <FeaturedProjects projects={projects} />
       <CompetencyOverview />
