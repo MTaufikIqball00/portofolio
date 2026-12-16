@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { Project } from "@/types/project";
 import { Metadata } from "next";
 
 interface GenerateMetadataProps {
@@ -75,6 +76,16 @@ export function generatePersonJsonLd() {
     jobTitle: siteConfig.positioning,
     description: siteConfig.heroSubtext,
     email: siteConfig.email,
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Enterprise RAG",
+      "GraphRAG",
+      "Model Context Protocol (MCP)",
+      "Explainable AI (Grad-CAM & TreeSHAP)",
+      "Rust (Axum, Tokio, SQLx)",
+      "Next.js & TypeScript",
+      "Autonomous Robotics (ROS 2 & PX4)",
+    ],
     alumniOf: {
       "@type": "EducationalOrganization",
       name: siteConfig.education.institution,
@@ -94,5 +105,25 @@ export function generatePersonJsonLd() {
         name: cert.issuer,
       },
     })),
+  };
+}
+
+export function generateProjectJsonLd(project: Project) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.displayName,
+    description: project.description,
+    codeRepository: project.htmlUrl,
+    programmingLanguage: project.language,
+    url: `${siteConfig.url}/projects/${project.slug}`,
+    ...(project.homepageUrl ? { sameAs: project.homepageUrl } : {}),
+    author: {
+      "@type": "Person",
+      name: siteConfig.fullName,
+      url: siteConfig.url,
+    },
+    keywords: project.topics.join(", "),
+    dateModified: project.updatedAt,
   };
 }
