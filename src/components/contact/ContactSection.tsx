@@ -220,6 +220,23 @@ export function ContactSection() {
                   >
                     Topik Diskusi *
                   </label>
+                  <div className="flex flex-wrap gap-1.5 pb-1">
+                    {[
+                      "Peluang Kerja Full-Time",
+                      "Kolaborasi AI / RAG",
+                      "Backend Rust & Systems",
+                      "Pengembangan Web Next.js",
+                    ].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, subject: preset })}
+                        className="px-2.5 py-1 rounded-sm border border-white/[0.08] bg-[#181818] text-[10px] font-mono text-[#919191] hover:text-[#F5F5F5] hover:border-white/[0.22] transition-colors cursor-pointer"
+                      >
+                        + {preset}
+                      </button>
+                    ))}
+                  </div>
                   <input
                     id="contact-subject"
                     type="text"
