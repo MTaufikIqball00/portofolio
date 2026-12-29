@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/utils/cn";
 import { Project, ProjectCategory } from "@/types/project";
 import { ArrowUpRight, ExternalLink, Star } from "lucide-react";
 import Image from "next/image";
@@ -108,7 +109,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
     typeof index === "number" ? String(index + 1).padStart(2, "0") : null;
 
   return (
-    <article className="group h-full flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#121212] hover:border-white/[0.22] transition-colors duration-200 overflow-hidden">
+    <article className="group h-full flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#121212] hover:border-[#C5C5C5]/35 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
       <div>
         {/* Top Graphite Visual Area (#181818) */}
         <Link
@@ -177,18 +178,25 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
                 KEMENDIKBUD
               </span>
             ) : project.slug === "omnitoken" ? (
-              <span className="text-[#C5C5C5]">NEW · MCP GATEWAY</span>
+              <span className="text-[#C5C5C5]">MCP GATEWAY</span>
             ) : project.slug === "credit-risk-dynamics-explainable-ai" ? (
               <span className="text-[#C5C5C5]">XAI · RESEARCH</span>
+            ) : project.slug === "aeghischain" ? (
+              <span className="text-[#F5F5F5]">NEW · SECURITY AUDIT</span>
+            ) : project.slug === "dronestackbridge-ios" ? (
+              <span className="text-[#C5C5C5]">iOS · DJI SDK</span>
             ) : null}
           </div>
         </Link>
 
         {/* Body Content */}
         <div className="p-6 space-y-3">
-          <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#919191]">
-            {CATEGORY_MICRO_LABELS[project.category] || project.category}
-          </p>
+          <div className="flex items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#919191]">
+            <span>{CATEGORY_MICRO_LABELS[project.category] || project.category}</span>
+            <span className="font-mono text-[#787878] tracking-[0.12em]">
+              {formatDate(project.updatedAt)}
+            </span>
+          </div>
 
           <Link
             href={`/projects/${project.slug}`}
