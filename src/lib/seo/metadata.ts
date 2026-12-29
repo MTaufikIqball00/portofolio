@@ -83,8 +83,10 @@ export function generatePersonJsonLd() {
       "Model Context Protocol (MCP)",
       "Explainable AI (Grad-CAM & TreeSHAP)",
       "Rust (Axum, Tokio, SQLx)",
+      "Smart Contract Security Auditing (Solidity & Anchor)",
       "Next.js & TypeScript",
       "Autonomous Robotics (ROS 2 & PX4)",
+      "iOS & DJI Mobile SDK Telemetry",
     ],
     alumniOf: {
       "@type": "EducationalOrganization",
