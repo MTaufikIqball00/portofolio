@@ -69,6 +69,7 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "Rust (Axum, Tokio & SQLx)",
         verifiedIn: [
+          "AeghisChain",
           "OmniToken",
           "Enterprise-RAG",
           "OmniMed-Insight",
@@ -77,7 +78,7 @@ export const skillCategories: SkillCategory[] = [
           "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
           "LLMOps-Evaluasi-Model-End-To-End",
         ],
-        description: "Backend API berlatensi sub-milidetik, gateway LLM, konkurensi aman, dan aritmetika uang rust_decimal",
+        description: "Backend API berlatensi sub-milidetik, auditor smart contract, gateway LLM, dan aritmetika uang rust_decimal",
       },
       {
         name: "PostgreSQL & Row-Level Security",
@@ -157,12 +158,23 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "Keamanan Aplikasi & Audit Trail",
         verifiedIn: [
+          "AeghisChain",
           "Enterprise-RAG",
           "Autonomous-Billing-Integrity-Financial-Reconciliation-Engine",
           "Autonomous-Decision-Intelligence-Enterprise-Text-to-SQL-Action-Engine",
           "Medchain",
         ],
-        description: "Argon2id, cookie HttpOnly, proteksi CSV CWE-1236, guardrails, dan jejak audit teredaksi",
+        description: "Argon2id, JWT HS256, cookie HttpOnly, proteksi CSV CWE-1236, guardrails, dan jejak audit teredaksi",
+      },
+      {
+        name: "Smart Contract Security & Auditing (Solidity, Anchor & SARIF 2.1.0)",
+        verifiedIn: ["AeghisChain"],
+        description: "Audit statis/semantik EVM & Rust Anchor, inspeksi proxy EIP-1967, Chainlink oracle, dan Foundry Invariant Harness",
+      },
+      {
+        name: "Mobile Telemetry & DJI SDK Bridge (Swift / iOS)",
+        verifiedIn: ["DroneStackBridge-iOS", "Harvest_Drone"],
+        description: "Jembatan kendali WebSocket rosbridge (:9090), DJI Mobile SDK, dan transfer batch foto ke backend AI",
       },
       {
         name: "Prometheus, Tracing & Docker",

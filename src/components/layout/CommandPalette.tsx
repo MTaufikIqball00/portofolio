@@ -18,7 +18,7 @@ interface PaletteItem {
 const STATIC_ITEMS: PaletteItem[] = [
   { id: "page-home", group: "PAGES", label: "Home", subtitle: "Halaman utama portofolio", href: "/" },
   { id: "page-about", group: "PAGES", label: "About & Certifications", subtitle: "Profil, UNIKOM (IPK 3.39), Kemendikbud & 8 sertifikat", href: "/about" },
-  { id: "page-projects", group: "PAGES", label: "All Projects", subtitle: "Eksplorasi 12 sistem terverifikasi di GitHub", href: "/projects" },
+  { id: "page-projects", group: "PAGES", label: "All Projects", subtitle: `Eksplorasi ${VERIFIED_FALLBACK_PROJECTS.length} sistem terverifikasi di GitHub`, href: "/projects" },
   { id: "page-skills", group: "PAGES", label: "Expertise & Skills", subtitle: "Matriks kompetensi AI, Rust, Web & Robotika", href: "/skills" },
   { id: "page-contact", group: "PAGES", label: "Contact", subtitle: "Kirim pesan langsung atau kolaborasi", href: "/contact" },
   { id: "ext-github", group: "CONNECT", label: "GitHub Profile", subtitle: `github.com/${siteConfig.githubUsername}`, href: siteConfig.githubUrl, external: true },

@@ -1,3 +1,4 @@
+import { CopyProjectLinkButton } from "@/components/projects/CopyProjectLinkButton";
 import { ProjectImageLightbox } from "@/components/projects/ProjectImageLightbox";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -108,6 +109,7 @@ export function ProjectDetailView({
                 <span>GITHUB REPO</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Button>
+              <CopyProjectLinkButton />
             </div>
           </div>
         </header>
@@ -203,8 +205,13 @@ export function ProjectDetailView({
               {project.architecture.components.map((comp, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-sm border border-white/[0.08] bg-[#181818] space-y-1.5"
+                  className="p-4 sm:p-5 rounded-sm border border-white/[0.08] bg-[#181818] hover:border-white/[0.2] transition-colors space-y-2"
                 >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#787878]">
+                      LAYER {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
                   <h3 className="text-sm font-semibold text-[#F5F5F5]">
                     {comp.title}
                   </h3>

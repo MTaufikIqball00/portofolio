@@ -1,5 +1,6 @@
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { siteConfig } from "@/config/site";
+import { VERIFIED_FALLBACK_PROJECTS } from "@/lib/github/fallback-data";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -25,7 +26,13 @@ const WORKING_PRINCIPLES = [
   },
 ];
 
-export function HomeAboutSection() {
+interface HomeAboutSectionProps {
+  publicReposCount?: number;
+}
+
+export function HomeAboutSection({
+  publicReposCount = siteConfig.publicReposFallback,
+}: HomeAboutSectionProps) {
   return (
     <section className="py-20 sm:py-24 border-t border-white/[0.08]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -67,13 +74,17 @@ export function HomeAboutSection() {
           {/* Concise Verified Metrics Strip */}
           <div className="pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div>
-              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">61+</p>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">
+                {publicReposCount}+
+              </p>
               <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
                 PUBLIC REPOS
               </p>
             </div>
             <div>
-              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">12</p>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">
+                {VERIFIED_FALLBACK_PROJECTS.length}
+              </p>
               <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
                 FLAGSHIP SYSTEMS
               </p>

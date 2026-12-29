@@ -1000,7 +1000,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     languageColor: "#dea584",
     stars: 0,
     forks: 0,
-    updatedAt: "2026-12-08T10:00:00Z",
+    updatedAt: "2026-12-20T10:00:00Z",
     createdAt: "2026-12-01T08:00:00Z",
     topics: [
       "explainable-ai",
@@ -1066,6 +1066,176 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "100% data sintetis reprodusibel (ChaCha8 PRNG) dengan desain anti-leakage ketat",
       "Integrasi TreeSHAP, Split Conformal 90% CI, PSI Drift, dan IFRS-9 Macro ECL",
       "Audit fairness lengkap (Demographic Parity, FPR/FNR, Cohort Brier)",
+    ],
+  },
+  {
+    slug: "aeghischain",
+    name: "AeghisChain",
+    displayName: "AEGISCHAIN — OmniChain Sentinel",
+    tagline: "Auditor Keamanan Smart Contract Berbantuan AI & Monitor Eksploitasi Real-Time",
+    summary:
+      "Platform keamanan smart contract berbasis bukti (free-first) dengan 10-crate Rust Axum workspace dan dashboard Next.js 15 Dark Obsidian untuk audit Solidity/Anchor, inspeksi proxy/oracle, dan monitor Ethereum Sepolia.",
+    description:
+      "AEGISCHAIN — OmniChain Sentinel memadukan mesin audit statis & semantik multi-bahasa (Solidity EVM, Rust Anchor, Solana Native, CosmWasm), inspeksi slot EIP-1967 & Chainlink oracle, analisis AI lokal opsional (Ollama anti-halusinasi), simulasi invariant terisolasi jaringan, pemantauan blok/mempool Sepolia, serta ekspor SARIF 2.1.0 & Foundry harness.",
+    role: "Sole Systems & Security Engineer — merancang 10-crate Rust workspace (audit, AI, simulation, monitor, forensics, incident, auth, storage, api) dan 15 halaman dashboard Next.js 15.",
+    impact:
+      "Menghadirkan alur audit smart contract deterministik dengan skor keamanan A–F, ekspor SARIF 2.1.0 siap GitHub Code Scanning, dan workflow Incident War Room human-in-the-loop tanpa ketergantungan API berbayar.",
+    htmlUrl: "https://github.com/MTaufikIqball00/AeghisChain",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-25T12:00:00Z",
+    createdAt: "2026-12-20T08:00:00Z",
+    topics: [
+      "rust",
+      "axum",
+      "smart-contract-security",
+      "solidity",
+      "anchor",
+      "sarif",
+      "nextjs",
+      "ollama",
+      "ethereum",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "High-Performance Systems",
+    problemStatement:
+      "Audit keamanan smart contract lintas ekosistem (EVM & Rust) sering bergantung pada layanan berbayar tertutup, rawan halusinasi bila menyerahkan verifikasi penuh ke AI, dan terpisah dari pemantauan eksploitasi maupun respons insiden.",
+    solution:
+      "Membangun workspace 10 crate Rust (Axum + SQLx SQLite WAL) dan dashboard Next.js 15 yang menggabungkan analisis statis/semantik deterministik, perlindungan prompt-injection pada Ollama lokal (dibatasi maksimal NEEDS_REVIEW), simulasi invariant terisolasi jaringan, serta monitor Sepolia real-time.",
+    keyFeatures: [
+      "Audit statis & semantik Solidity (EVM) serta kontrak Rust (Anchor, Solana Native, CosmWasm)",
+      "Deteksi reentrancy CEI, tx.origin, delegatecall, access control, EIP-1967 proxy & Chainlink oracle freshness",
+      "Analisis AI lokal opsional (Ollama) dengan guard anti-halusinasi & prompt-injection (<UNTRUSTED_CONTRACT>)",
+      "Simulasi invariant terisolasi jaringan, generator Foundry Invariant Harness (.t.sol), & Contract Upgrade Diff",
+      "Monitor blok/mempool Ethereum Sepolia, forensik graf hubungan dompet, & Incident War Room human-in-the-loop",
+      "Otentikasi Argon2 + JWT HS256, RBAC, ekspor laporan Markdown/CSV/SARIF 2.1.0, & metrik Prometheus",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur modular 10-crate Rust + 15-page Next.js 15 Dashboard dengan prinsip free-first, SQLite WAL transaksional, dan pemisahan ketat antara analisis deterministik dan AI opsional.",
+      components: [
+        {
+          title: "1. Rust 10-Crate Workspace & Audit Engine",
+          description:
+            "Menganalisis kontrak Solidity/Rust, dependensi npm/Cargo, slot proxy EIP-1967, serta menghasilkan skor A–F dan SARIF 2.1.0.",
+        },
+        {
+          title: "2. Optional Local Ollama AI Validator",
+          description:
+            "Membungkus kode tidak tepercaya dengan guard prompt-injection dan melarang AI menandai temuan sebagai VERIFIED.",
+        },
+        {
+          title: "3. Sepolia Monitor & Forensics Engine",
+          description:
+            "Memantau blok & mempool Sepolia via RPC gratis (PublicNode/dRPC), melakukan risk scoring, dan memetakan graf dompet.",
+        },
+        {
+          title: "4. Next.js 15 Dark Obsidian Dashboard",
+          description:
+            "Antarmuka 15 halaman dengan RBAC Argon2/JWT, Incident War Room, review patch diff, dan metrik Prometheus.",
+        },
+      ],
+    },
+    techStack: [
+      "Rust (Axum / SQLx)",
+      "Next.js 15",
+      "TypeScript",
+      "SQLite WAL",
+      "Solidity / Anchor",
+      "SARIF 2.1.0",
+      "Ollama",
+    ],
+    highlights: [
+      "10-crate Rust workspace + 15 halaman dashboard Next.js 15 berlisensi Apache 2.0",
+      "Ekspor SARIF 2.1.0 siap GitHub Code Scanning & generator Foundry Invariant Harness",
+      "AI lokal opsional dibatasi anti-halusinasi (maksimal NEEDS_REVIEW) dengan fallback deterministik penuh",
+    ],
+  },
+  {
+    slug: "dronestackbridge-ios",
+    name: "DroneStackBridge-iOS",
+    displayName: "DroneStackBridge (iOS)",
+    tagline: "Jembatan Native iOS (Swift & DJI Mobile SDK) untuk Kendali & Stitching Foto Harvest_Drone",
+    summary:
+      "Aplikasi iOS native berbasis Swift yang menjembatani drone DJI Spark ke dashboard Next.js dan backend AI Harvest_Drone melalui WebSocket rosbridge_server serta unggah batch foto otomatis.",
+    description:
+      "DroneStackBridge (iOS) adalah padanan native iOS dari jembatan Android RosBridgeClient untuk ekosistem Harvest_Drone. Menjalankan dua jalur paralel: jembatan kendali & telemetri real-time via rosbridge_server (port 9090) ke DJI Mobile SDK, serta jalur transfer foto dari kartu SD drone ke backend_ai FastAPI (POST /jobs/stitch, port 8000).",
+    role: "Mobile & Robotics Systems Engineer — merancang klien WebSocket rosbridge di Swift, integrasi DJI Mobile SDK untuk DJI Spark, dan pipeline unggah batch foto ke backend_ai tanpa mengubah kontrak dashboard.",
+    impact:
+      "Memungkinkan operator lapangan mengendalikan DJI Spark dan mengunggah batch citra lahan pertanian langsung dari iPhone ke dashboard Harvest_Drone secara plug-and-play tanpa perubahan kode backend.",
+    htmlUrl: "https://github.com/MTaufikIqball00/DroneStackBridge-iOS",
+    homepageUrl: null,
+    language: "Swift",
+    languageColor: "#F05138",
+    stars: 0,
+    forks: 0,
+    updatedAt: "2026-12-10T10:00:00Z",
+    createdAt: "2026-12-08T08:00:00Z",
+    topics: [
+      "swift",
+      "ios",
+      "dji-sdk",
+      "rosbridge",
+      "websocket",
+      "drone",
+      "robotics",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "Autonomous Systems & Robotics",
+    problemStatement:
+      "Integrasi drone komersial DJI Spark dengan stack ROS 2 dan dashboard web membutuhkan jembatan native mobile agar perintah kendali, telemetri, dan pengambilan foto kartu SD dapat berjalan mulus dari perangkat iOS.",
+    solution:
+      "Membangun aplikasi Swift iOS dua jalur yang kompatibel penuh dengan kontrak rosbridge_server (:9090) dan endpoint stitching FastAPI (:8000), menggantikan node bridge Python pada mode --dji tanpa perlu memodifikasi dashboard maupun backend.",
+    keyFeatures: [
+      "Jembatan kendali real-time WebSocket ke rosbridge_server (port 9090) dengan terjemahan DJI Mobile SDK",
+      "Pengiriman balik telemetri penerbangan langsung ke dashboard Next.js Harvest_Drone",
+      "Jalur transfer foto otomatis dari kartu SD DJI Spark ke iPhone melalui radio DJI",
+      "Unggah batch foto terstruktur ke backend_ai FastAPI (POST /jobs/stitch, port 8000)",
+      "Konfigurasi satu IP laptop untuk rosbridge dan backend agar setup lapangan cepat",
+      "Kompatibilitas kontrak penuh tanpa perlu mengubah kode dashboard maupun backend_ai",
+    ],
+    architecture: {
+      overview:
+        "Arsitektur jembatan mobile dua jalur yang menghubungkan perangkat keras DJI Spark ke ekosistem web & AI Harvest_Drone di laptop operator.",
+      components: [
+        {
+          title: "1. WebSocket rosbridge Client (Port 9090)",
+          description:
+            "Menerima perintah misi dari dashboard Next.js melalui rosbridge_server dan meneruskan telemetri balik.",
+        },
+        {
+          title: "2. DJI Mobile SDK Flight Controller",
+          description:
+            "Menerjemahkan perintah kendali ke protokol native DJI Spark secara deterministik dan aman.",
+        },
+        {
+          title: "3. SD Card Media Transfer Pipeline",
+          description:
+            "Menarik citra udara hasil survei lahan dari kartu SD drone ke penyimpanan iPhone lewat radio DJI.",
+        },
+        {
+          title: "4. FastAPI Batch Stitch Uploader (Port 8000)",
+          description:
+            "Mengirim kumpulan foto sebagai satu batch ke POST /jobs/stitch untuk pemetaan dan klasifikasi panen.",
+        },
+      ],
+    },
+    techStack: [
+      "Swift (iOS)",
+      "DJI Mobile SDK",
+      "WebSocket (rosbridge)",
+      "FastAPI Integration",
+      "ROS 2 Ecosystem",
+    ],
+    highlights: [
+      "Dua jalur paralel: kendali/telemetri rosbridge (:9090) dan batch photo stitching (:8000)",
+      "Plug-and-play dengan dashboard & backend Harvest_Drone tanpa perubahan kontrak API",
+      "Pengganti native iOS untuk mode --dji di lapangan menggunakan DJI Spark",
     ],
   },
 ];

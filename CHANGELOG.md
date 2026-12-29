@@ -2,6 +2,21 @@
 
 Seluruh perubahan penting pada proyek portofolio **M Taufik Iqbal** dicatat dalam berkas ini.
 
+## [2.1.0] - 2026-12-29
+
+### Added
+- **Sinkronisasi GitHub Terbaru (46+ Repositori Publik, 14 Sistem Unggulan)**:
+  - Menambahkan **AEGISCHAIN — OmniChain Sentinel** (`AeghisChain`: auditor keamanan smart contract 10-crate Rust + Next.js 15, Solidity/Anchor, EIP-1967, Chainlink oracle, Ollama lokal anti-halusinasi, Sepolia monitor, SARIF 2.1.0).
+  - Menambahkan **DroneStackBridge (iOS)** (`DroneStackBridge-iOS`: jembatan native Swift/DJI Mobile SDK ke `rosbridge_server` dan batch photo stitching `Harvest_Drone`).
+- **Desain Hero Asimetris & Grid Arsitektural**: Menambahkan `.bg-editorial-grid`, `.bg-hero-spotlight`, dan kartu sorotan *Latest Public Build* (`AEGISCHAIN`) di samping headline utama.
+- **Deep-Link Filter Teknologi (`?q=`)**: Setiap pill teknologi di beranda kini dapat diklik untuk langsung memfilter `/projects`, dibungkus `<Suspense>` agar tetap SSG/ISR.
+- **Share Link & Layer Arsitektur Bernomor**: Tombol `SHARE` salin tautan di header detail proyek serta kartu arsitektur berlabel `LAYER 01`–`04`.
+- **Interactive Domain Tabs di `/skills`**: Filter domain keahlian interaktif dengan jumlah kapabilitas dinamis serta penambahan keahlian Smart Contract Auditing & DJI SDK Bridge.
+- **Navigasi & Footer Polish**: Garis bawah Platinum pada menu aktif di `Navbar` dan baris navigasi internal di `Footer`.
+
+### Fixed
+- Menyelaraskan angka repositori publik menjadi angka publik terverifikasi (`46+`, tidak memasukkan repositori privat) serta menghitung jumlah proyek unggulan (`14`) secara dinamis di seluruh komponen.
+
 ## [2.0.0] - 2026-12-16
 
 ### Added

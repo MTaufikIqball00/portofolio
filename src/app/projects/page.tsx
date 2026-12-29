@@ -3,11 +3,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getPinnedProjects } from "@/lib/github/client";
 import { constructMetadata } from "@/lib/seo/metadata";
 import { Metadata } from "next";
+import React, { Suspense } from "react";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Work — 10 Selected Projects",
+  title: "Work — Flagship Projects",
   description:
-    "Katalog 10 proyek rekayasa perangkat lunak & AI nyata karya M Taufik Iqbal: Enterprise RAG, Text-to-SQL, Financial Reconciliation, OmniMed, Drone Otonom, hingga LMS Kemendikbud.",
+    "Katalog 14 proyek rekayasa perangkat lunak, AI & keamanan terverifikasi karya M Taufik Iqbal: AEGISCHAIN, OmniToken, Enterprise RAG, Dynamic Credit Risk XAI, OmniMed, Drone Otonom, hingga LMS Kemendikbud.",
   path: "/projects",
 });
 
@@ -19,10 +20,12 @@ export default async function ProjectsPage() {
       <SectionHeader
         badge="PORTFOLIO · WORK"
         title="All selected projects."
-        description="Sepuluh karya terverifikasi di GitHub yang mencakup sistem AI berbasis bukti, backend Rust, robotika otonom, dan aplikasi web enterprise."
+        description={`${projects.length} karya terverifikasi di GitHub yang mencakup sistem AI berbasis bukti, backend Rust, keamanan smart contract, robotika otonom, dan aplikasi web enterprise.`}
       />
 
-      <ProjectList initialProjects={projects} source={source} />
+      <Suspense fallback={null}>
+        <ProjectList initialProjects={projects} source={source} />
+      </Suspense>
     </div>
   );
 }

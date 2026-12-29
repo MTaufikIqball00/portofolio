@@ -10,6 +10,7 @@ export const siteConfig = {
     "M Taufik Iqbal — merancang sistem AI berbasis bukti, backend Rust berkinerja tinggi, dan aplikasi web modern yang tenang, aman, serta nyaman digunakan.",
   location: "Bandung, Indonesia",
   githubUsername: "MTaufikIqball00",
+  publicReposFallback: 46,
   githubUrl: "https://github.com/MTaufikIqball00",
   linkedinUrl: "https://www.linkedin.com/in/taufik-iqballl-55805336b",
   avatarUrl: "https://avatars.githubusercontent.com/u/110665394?v=4",
@@ -178,5 +179,7 @@ export const siteConfig = {
     "LLMOps-Evaluasi-Model-End-To-End",
     "OmniToken",
     "Credit-Risk-Dynamics-Explainable-AI",
+    "AeghisChain",
+    "DroneStackBridge-iOS",
   ],
 };
