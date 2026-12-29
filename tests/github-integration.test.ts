@@ -5,8 +5,8 @@ import { getPinnedProjects, getProjectBySlug } from "../src/lib/github/client";
 import { VERIFIED_FALLBACK_PROJECTS } from "../src/lib/github/fallback-data";
 import { constructMetadata, generatePersonJsonLd, generateProjectJsonLd } from "../src/lib/seo/metadata";
 
-test("VERIFIED_FALLBACK_PROJECTS contains 12 verified repositories and top 4 are deployed to Vercel", () => {
-  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 12);
+test("VERIFIED_FALLBACK_PROJECTS contains 14 verified repositories and top 4 are deployed to Vercel", () => {
+  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 14);
 
   // Assert top 4 projects have active Vercel deployments
   for (let i = 0; i < 4; i++) {
@@ -30,6 +30,8 @@ test("VERIFIED_FALLBACK_PROJECTS contains 12 verified repositories and top 4 are
     "LLMOps-Evaluasi-Model-End-To-End",
     "OmniToken",
     "Credit-Risk-Dynamics-Explainable-AI",
+    "AeghisChain",
+    "DroneStackBridge-iOS",
   ];
 
   for (const name of expectedNames) {
@@ -92,6 +94,18 @@ test("getProjectBySlug correctly resolves new and existing projects", async () =
   assert.ok(p7);
   assert.strictEqual(p7.name, "Credit-Risk-Dynamics-Explainable-AI");
   assert.strictEqual(p7.category, "AI & LLMOps");
+
+  const p8 = await getProjectBySlug("aeghischain");
+  assert.ok(p8);
+  assert.strictEqual(p8.name, "AeghisChain");
+  assert.strictEqual(p8.language, "Rust");
+  assert.strictEqual(p8.category, "High-Performance Systems");
+
+  const p9 = await getProjectBySlug("dronestackbridge-ios");
+  assert.ok(p9);
+  assert.strictEqual(p9.name, "DroneStackBridge-iOS");
+  assert.strictEqual(p9.language, "Swift");
+  assert.strictEqual(p9.category, "Autonomous Systems & Robotics");
 
   const pNull = await getProjectBySlug("non-existent-slug");
   assert.strictEqual(pNull, null);
@@ -205,6 +219,7 @@ test("siteConfig contains verified professional certificates (BNSP, Google, NVID
   assert.strictEqual(jsonLd.hasCredential.length, 8);
   assert.ok(Array.isArray(jsonLd.knowsAbout));
   assert.ok(jsonLd.knowsAbout.includes("Model Context Protocol (MCP)"));
+  assert.ok(jsonLd.knowsAbout.includes("Smart Contract Security Auditing (Solidity & Anchor)"));
 });
 
 test("generateProjectJsonLd returns valid SoftwareSourceCode structured data", () => {

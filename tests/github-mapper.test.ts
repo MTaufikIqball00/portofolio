@@ -7,6 +7,7 @@ test("getLanguageColor returns official hex color or default", () => {
   assert.strictEqual(getLanguageColor("TypeScript"), "#3178c6");
   assert.strictEqual(getLanguageColor("Python"), "#3572A5");
   assert.strictEqual(getLanguageColor("Rust"), "#dea584");
+  assert.strictEqual(getLanguageColor("Swift"), "#F05138");
   assert.strictEqual(getLanguageColor(null), "#64748b");
   assert.strictEqual(getLanguageColor("UnknownLang"), "#64748b");
 });
@@ -19,6 +20,8 @@ test("inferCategory correctly categorizes repository based on keywords", () => {
   assert.strictEqual(inferCategory("LMS", "TypeScript", ["education", "multi-tenant"]), "Enterprise Web & Healthcare");
   assert.strictEqual(inferCategory("OmniToken", "Rust", ["token-optimization", "mcp"]), "High-Performance Systems");
   assert.strictEqual(inferCategory("Credit-Risk-Dynamics-Explainable-AI", "Rust", ["explainable-ai", "shap"]), "AI & LLMOps");
+  assert.strictEqual(inferCategory("AeghisChain", "Rust", ["smart-contract-security", "sarif"]), "High-Performance Systems");
+  assert.strictEqual(inferCategory("DroneStackBridge-iOS", "Swift", ["dji-sdk", "rosbridge"]), "Autonomous Systems & Robotics");
 });
 
 test("mapGraphQLNodeToProject filters out private repositories", () => {
