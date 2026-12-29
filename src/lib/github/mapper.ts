@@ -7,6 +7,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   JavaScript: "#f1e05a",
   Python: "#3572A5",
   Rust: "#dea584",
+  Swift: "#F05138",
   Go: "#00ADD8",
   Solidity: "#363636",
   HTML: "#e34c26",
@@ -22,7 +23,15 @@ export function inferCategory(name: string, language: string | null, topics: str
   const lowerName = name.toLowerCase();
   const allTerms = [lowerName, language?.toLowerCase() || "", ...topics.map((t) => t.toLowerCase())].join(" ");
 
-  if (allTerms.includes("drone") || allTerms.includes("ros") || allTerms.includes("gazebo") || allTerms.includes("px4")) {
+  if (
+    allTerms.includes("drone") ||
+    allTerms.includes("dronestack") ||
+    allTerms.includes("dji") ||
+    allTerms.includes("rosbridge") ||
+    allTerms.includes("ros") ||
+    allTerms.includes("gazebo") ||
+    allTerms.includes("px4")
+  ) {
     return "Autonomous Systems & Robotics";
   }
   if (
@@ -41,6 +50,10 @@ export function inferCategory(name: string, language: string | null, topics: str
     return "AI & LLMOps";
   }
   if (
+    allTerms.includes("aeghis") ||
+    allTerms.includes("aegis") ||
+    allTerms.includes("smart-contract") ||
+    allTerms.includes("sarif") ||
     allTerms.includes("omnitoken") ||
     allTerms.includes("token-optimization") ||
     allTerms.includes("reconciliation") ||
