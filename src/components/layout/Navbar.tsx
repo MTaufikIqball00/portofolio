@@ -48,9 +48,9 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "text-[11px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5] rounded-sm py-1",
+                    "relative text-[11px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F5F5] rounded-sm py-1",
                     isActive
-                      ? "text-[#F5F5F5]"
+                      ? "text-[#F5F5F5] after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-px after:bg-[#C5C5C5]"
                       : "text-[#919191] hover:text-[#F5F5F5]"
                   )}
                   aria-current={isActive ? "page" : undefined}
