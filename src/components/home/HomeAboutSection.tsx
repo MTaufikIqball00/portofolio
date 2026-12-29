@@ -26,7 +26,13 @@ const WORKING_PRINCIPLES = [
   },
 ];
 
-export function HomeAboutSection() {
+interface HomeAboutSectionProps {
+  publicReposCount?: number;
+}
+
+export function HomeAboutSection({
+  publicReposCount = siteConfig.publicReposFallback,
+}: HomeAboutSectionProps) {
   return (
     <section className="py-20 sm:py-24 border-t border-white/[0.08]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -69,7 +75,7 @@ export function HomeAboutSection() {
           <div className="pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div>
               <p className="text-xl font-semibold text-[#F5F5F5] font-mono">
-                {siteConfig.publicReposFallback}+
+                {publicReposCount}+
               </p>
               <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
                 PUBLIC REPOS

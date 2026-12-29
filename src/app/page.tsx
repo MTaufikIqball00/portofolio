@@ -18,10 +18,12 @@ export default async function HomePage() {
     getGitHubUserProfile(),
   ]);
 
+  const publicReposCount = userProfile?.public_repos || siteConfig.publicReposFallback;
+
   return (
     <div>
-      <HeroSection publicReposCount={userProfile?.public_repos || siteConfig.publicReposFallback} />
-      <HomeAboutSection />
+      <HeroSection publicReposCount={publicReposCount} />
+      <HomeAboutSection publicReposCount={publicReposCount} />
       <FeaturedProjects projects={projects} />
       <CompetencyOverview />
 
