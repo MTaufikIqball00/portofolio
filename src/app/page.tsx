@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { HomeAboutSection } from "@/components/home/HomeAboutSection";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
+import { siteConfig } from "@/config/site";
 import { getGitHubUserProfile, getPinnedProjects } from "@/lib/github/client";
 import { constructMetadata } from "@/lib/seo/metadata";
 import { ArrowRight } from "lucide-react";
@@ -19,7 +20,7 @@ export default async function HomePage() {
 
   return (
     <div>
-      <HeroSection publicReposCount={userProfile?.public_repos || 61} />
+      <HeroSection publicReposCount={userProfile?.public_repos || siteConfig.publicReposFallback} />
       <HomeAboutSection />
       <FeaturedProjects projects={projects} />
       <CompetencyOverview />
