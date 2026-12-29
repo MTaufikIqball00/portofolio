@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectFilter, ProjectSortOption } from "@/components/projects/ProjectFilter";
 import { Button } from "@/components/ui/Button";
 import { Project, ProjectCategory } from "@/types/project";
+import { useSearchParams } from "next/navigation";
 import React, { useMemo, useState } from "react";
 
 interface ProjectListProps {
@@ -20,8 +21,10 @@ const CATEGORIES: ProjectCategory[] = [
 ];
 
 export function ProjectList({ initialProjects, source }: ProjectListProps) {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [activeLanguage, setActiveLanguage] = useState<string | null>(null);
   const [liveOnly, setLiveOnly] = useState(false);
   const [sortBy, setSortBy] = useState<ProjectSortOption>("featured");
