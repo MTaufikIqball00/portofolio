@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { siteConfig } from "@/config/site";
+import { VERIFIED_FALLBACK_PROJECTS } from "@/lib/github/fallback-data";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -298,7 +299,7 @@ export function AboutContent() {
               Tertarik berdiskusi lebih lanjut?
             </h3>
             <p className="text-sm text-[#919191]">
-              Lihat katalog 10 proyek saya atau kirim pesan langsung melalui halaman kontak.
+              Lihat katalog {VERIFIED_FALLBACK_PROJECTS.length} proyek saya atau kirim pesan langsung melalui halaman kontak.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

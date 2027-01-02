@@ -1,7 +1,7 @@
 import { Project } from "@/types/project";
 
 /**
- * Katalog Terkurasi 10 Proyek Pilihan M Taufik Iqbal.
+ * Katalog terkurasi proyek pilihan M Taufik Iqbal.
  * 4 proyek teratas memiliki Live Demo aktif di Vercel.
  * Setiap proyek disusun dengan narasi ramah pembaca: ringkasan non-teknis,
  * masalah & peran, solusi & teknologi, serta dampak nyata.
@@ -25,9 +25,9 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     previewImageAlt: "Tangkapan layar Knowledge Graph & Entity Resolution Explorer pada AutomatedGraph",
     language: "Python",
     languageColor: "#3572A5",
-    stars: 2,
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-10-30T04:33:21Z",
+    updatedAt: "2026-12-30T08:17:34Z",
     createdAt: "2026-10-26T15:26:01Z",
     topics: [
       "graphrag",
@@ -52,7 +52,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Pemotong dokumen sadar-struktur (menjaga judul bab & integritas SHA-256)",
       "Penyimpanan graf properti ACID berbasis SQLite dan NetworkX",
       "Pencarian hibrida memadukan embedding vektor dengan indeks kata kunci BM25",
-      "Deteksi komunitas Louvain untuk merangkum tema besar lintas dokumen",
+      "Deteksi komunitas Greedy Modularity (NetworkX) untuk merangkum tema besar lintas dokumen",
       "Mekanisme penolakan jujur (abstention) disertai sitasi inline terverifikasi",
       "Kontrol akses dokumen per peran dan tenant (ACL tingkat dokumen)",
     ],
@@ -98,6 +98,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "100% verifikasi sitasi inline dengan penolakan otomatis bila bukti tidak cukup",
       "Pembangunan graf properti dalam hitungan milidetik via SQLite ACID",
       "Isolasi hak akses multi-tenant dengan proteksi anti-IDOR",
+      "36/36 pengujian otomatis lulus",
     ],
   },
   {
@@ -111,7 +112,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Sistem Retrieval-Augmented Generation (RAG) tingkat enterprise yang ditenagai backend Rust (Axum, Tokio, SQLx). Dilengkapi parser dokumen native (PDF, DOCX, XLSX, CSV), kontrol akses RBAC & ACL per dokumen, multi-stage guardrails, dan audit log teredaksi.",
     role: "Sole Systems & AI Engineer — memigrasikan seluruh backend ke Rust berkinerja tinggi, membangun parser multi-format, sistem RBAC, serta 11 kategori evaluasi otomatis.",
     impact:
-      "Lolos 22 Rust tests & 100% benchmark evaluasi pada 11 kategori, mencapai latensi API sub-milidetik tanpa kebocoran data lintas peran, dan Live di Vercel.",
+      "Lolos 33 Rust tests & 100% benchmark evaluasi pada 11 kategori, mencapai latensi API sub-milidetik tanpa kebocoran data lintas peran, dan Live di Vercel.",
     htmlUrl: "https://github.com/MTaufikIqball00/Enterprise-RAG",
     homepageUrl: "https://enterprise-rag-theta.vercel.app",
     previewImage: "/projects/enterprise-rag.png",
@@ -120,7 +121,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     languageColor: "#dea584",
     stars: 3,
     forks: 0,
-    updatedAt: "2026-12-08T10:49:36Z",
+    updatedAt: "2027-01-01T05:20:59Z",
     createdAt: "2026-10-27T09:18:02Z",
     topics: [
       "rust",
@@ -144,6 +145,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Live deployment di Vercel: antarmuka asisten AI enterprise siap coba",
       "Backend Rust penuh (Axum 0.7+ & Tokio) yang aman memori dan bebas data race",
       "Parser dokumen multi-format bawaan: PDF (lopdf), Word (quick-xml), Excel (calamine), dan CSV",
+      "Pencarian hibrida vektor + SQLite FTS5 BM25 dengan Reciprocal Rank Fusion (RRF)",
       "Role-Based Access Control (RBAC) & Document-Level ACL mencegah kebocoran lintas divisi",
       "Multi-stage guardrails untuk mendeteksi prompt injection & menolak informasi tanpa bukti",
       "Audit logging teredaksi agar aktivitas tercatat tanpa mengekspos data sensitif",
@@ -186,7 +188,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     ],
     highlights: [
       "Live Demo aktif di Vercel: https://enterprise-rag-theta.vercel.app",
-      "22 Rust integration & unit tests lulus seluruhnya",
+      "33 Rust tests lulus seluruhnya",
       "100% lulus pada 11 kategori benchmark evaluasi keamanan & akurasi LLM",
       "Mendukung PDF, DOCX, XLSX, dan CSV dengan penomoran halaman & baris presisi",
     ],
@@ -197,9 +199,9 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     displayName: "OmniMed-Insight",
     tagline: "Pendamping Diagnostik Citra Medis dengan Penjelasan Visual (Grad-CAM) & Standar FHIR",
     summary:
-      "Membantu tenaga medis melihat bukan hanya hasil prediksi AI pada gambar medis, tetapi juga area spesifik yang menjadi alasan analisis tersebut.",
+      "Proyek riset yang menjelaskan alasan di balik analisis AI pada rontgen, MRI, dan pantauan ICU dengan bahasa sehari-hari, memakai data pasien buatan.",
     description:
-      "Platform analisis citra medis dual-runtime yang memadukan gerbang backend Rust berkeamanan tinggi (Axum, Tokio, Argon2id) dengan model visi PyTorch DenseNet121, peta panas visual Grad-CAM, dan ekspor data standar rumah sakit HL7 FHIR R4.",
+      "Platform analisis citra medis dual-runtime yang memadukan gerbang backend Rust berkeamanan tinggi (Axum, Tokio, Argon2id) dengan model visi PyTorch DenseNet121, peta panas visual Grad-CAM, pemantauan ICU dengan perkiraan risiko sepsis 6–12 jam, dan ekspor data standar rumah sakit HL7 FHIR R4. Bukan alat diagnosis.",
     role: "Full-Stack & Systems Architect — membangun gerbang API Rust yang aman, mengintegrasikan model visualisasi Grad-CAM, dan menyiapkan ekspor FHIR R4.",
     impact:
       "Memberikan transparansi visual bagi dokter untuk memvalidasi temuan AI, menjaga keamanan akun medis dengan Argon2id & anti-IDOR, dan Live di Vercel.",
@@ -207,12 +209,12 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     homepageUrl: "https://omnimed-insight-wheat.vercel.app/",
     previewImage: "/projects/omnimed-insight.jpg",
     previewImageAlt: "Tangkapan layar analisis citra medis Grad-CAM pada OmniMed Insight",
-    language: "Rust",
-    languageColor: "#dea584",
-    stars: 2,
+    language: "TypeScript",
+    languageColor: "#3178c6",
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-10-30T04:33:23Z",
-    createdAt: "2026-10-26T15:26:01Z",
+    updatedAt: "2027-01-01T07:55:29Z",
+    createdAt: "2026-10-26T13:54:21Z",
     topics: [
       "rust",
       "axum",
@@ -236,6 +238,8 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Live deployment di Vercel dengan antarmuka pemeriksaan citra medis interaktif",
       "Backend Rust (Axum & Tokio) yang menjaga keamanan memori dan kecepatan respons API",
       "Analisis citra PyTorch DenseNet121 dilengkapi peta panas Grad-CAM real-time",
+      "Pantauan ICU: tanda vital dan perkiraan risiko sepsis 6–12 jam ke depan",
+      "Peringatan saat skor AI tidak sejalan dengan tanda vital atau gambar asing bagi model",
       "Indikator ketidakpastian (Shannon entropy) agar keputusan klinis lebih hati-hati",
       "Ekspor standar internasional HL7 FHIR R4 (DiagnosticReport & ImagingStudy)",
       "Keamanan akun tingkat medis dengan hashing Argon2id dan proteksi IDOR",
@@ -280,6 +284,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Respons API sub-milidetik berkat arsitektur asinkron Rust Axum",
       "Peta panas Grad-CAM membantu validasi cepat bagi tenaga medis",
       "Siap integrasi dengan sistem rumah sakit via standar HL7 FHIR R4",
+      "Batasan model ditulis terbuka: dilatih dengan gambar buatan, bukan untuk diagnosis",
     ],
   },
   {
@@ -300,9 +305,9 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     previewImageAlt: "Tangkapan layar Deterministic Backtesting & Risk Analytics pada AI Algorithmic Trading & BESS Optimizer",
     language: "Python",
     languageColor: "#3572A5",
-    stars: 2,
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-11-12T02:50:16Z",
+    updatedAt: "2027-01-01T15:44:22Z",
     createdAt: "2026-10-29T15:39:36Z",
     topics: [
       "algorithmic-trading",
@@ -326,7 +331,8 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Live deployment di Vercel dengan terminal web & grafik simulasi pasar interaktif",
       "Peramalan daya surya & harga listrik berbasis LightGBM dan XGBoost",
       "Optimasi jadwal isi-jual energi menggunakan Reinforcement Learning (PPO)",
-      "Pemodelan kesehatan & degradasi sel baterai sesuai standar termal IEC 61724",
+      "Optimizer day-ahead berbasis dynamic programming, dibandingkan dengan batas perfect foresight",
+      "Pemodelan degradasi sel baterai dan fisika panel surya (IEC 61724)",
       "Mesin backtesting cepat untuk menguji strategi pada data pasar CAISO, ERCOT, dan ENTSO-E",
       "Circuit breaker otomatis untuk mencegah transaksi berisiko tinggi",
     ],
@@ -371,6 +377,8 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Live Demo aktif di Vercel: https://ai-algorithmic-trading-bess-arbitra.vercel.app",
       "Simulasi fisika baterai yang menjaga keseimbangan antara profit dan umur perangkat",
       "Mendukung pengujian strategi pada data pasar listrik grosir CAISO, ERCOT, & ENTSO-E",
+      "Optimizer menangkap 92,1% laba perfect foresight pada 24 jam terakhir data CAISO 2024",
+      "83 pengujian otomatis lulus",
     ],
   },
   {
@@ -392,7 +400,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     languageColor: "#dea584",
     stars: 2,
     forks: 0,
-    updatedAt: "2026-12-08T10:49:39Z",
+    updatedAt: "2026-12-19T08:26:56Z",
     createdAt: "2026-11-24T16:04:46Z",
     topics: [
       "rust",
@@ -478,7 +486,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     languageColor: "#dea584",
     stars: 2,
     forks: 0,
-    updatedAt: "2026-12-08T10:49:39Z",
+    updatedAt: "2026-12-18T09:02:20Z",
     createdAt: "2026-11-24T16:04:18Z",
     topics: [
       "rust",
@@ -563,10 +571,10 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     homepageUrl: null,
     language: "Python",
     languageColor: "#3572A5",
-    stars: 2,
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-10-30T04:33:18Z",
-    createdAt: "2026-10-26T15:26:01Z",
+    updatedAt: "2026-12-19T08:47:10Z",
+    createdAt: "2026-07-25T09:04:21Z",
     topics: [
       "ros2",
       "px4",
@@ -590,7 +598,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Integrasi komunikasi micro-XRCE-DDS antara ROS 2 Jazzy dan PX4 Autopilot",
       "Simulasi fisika 3D realistis menggunakan Gazebo Harmonic (SITL)",
       "Dashboard Ground Control Station (GCS) Next.js 15 dengan dukungan peta offline PMTiles",
-      "Pipeline analisis indeks kesehatan vegetasi (NDVI) & ortofoto udara",
+      "Klasifikasi kesiapan panen padi (segmentasi HSV + CLAHE) & ortofoto via NodeODM",
     ],
     architecture: {
       overview:
@@ -653,10 +661,10 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     previewImageAlt: "Tangkapan layar Dashboard Siswa pada platform LMS Kemendikbud Bandung",
     language: "TypeScript",
     languageColor: "#3178c6",
-    stars: 2,
+    stars: 4,
     forks: 0,
-    updatedAt: "2026-10-31T06:40:51Z",
-    createdAt: "2026-10-26T15:26:01Z",
+    updatedAt: "2026-12-23T08:36:55Z",
+    createdAt: "2025-09-03T02:34:21Z",
     topics: [
       "nextjs",
       "typescript",
@@ -675,10 +683,10 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     solution:
       "Membangun LMS berbasis Next.js 15 dan Supabase PostgreSQL yang tidak hanya mempermudah distribusi materi dan kuis, tetapi juga mengelompokkan pola keaktifan peserta menggunakan K-Means agar dosen bisa segera memberi bantuan.",
     keyFeatures: [
-      "Sistem deteksi dini peserta belajar berbasis algoritma clustering K-Means",
-      "Hak akses terpisah (RBAC & RLS) untuk Pengajar, Mahasiswa, dan Administrator",
+      "AI Early Warning System: K-Means mengelompokkan siswa menjadi Aman, Berisiko Sedang, atau Berisiko Tinggi",
+      "RBAC lima peran (Siswa, Guru, Kepala Sekolah, Admin Sekolah, Super Admin) terisolasi per sekolah",
       "Pelacakan progres materi, absensi otomatis, dan modul kuis interaktif",
-      "Penyimpanan tugas terproteksi dengan tautan unduhan bertanda tangan (signed URLs)",
+      "Password hashing scrypt dengan verifikasi constant-time dan pencegahan IDOR lintas sekolah",
       "Dashboard ringkasan kelas yang mudah dipahami oleh pengajar non-teknis",
     ],
     architecture: {
@@ -741,10 +749,10 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     previewImageAlt: "Tangkapan layar Dashboard Overview rekam medis terenkripsi pada Medchain",
     language: "TypeScript",
     languageColor: "#3178c6",
-    stars: 2,
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-10-30T04:33:19Z",
-    createdAt: "2026-10-26T15:26:01Z",
+    updatedAt: "2026-12-11T10:48:05Z",
+    createdAt: "2025-12-24T05:22:59Z",
     topics: [
       "ehr",
       "blockchain",
@@ -754,7 +762,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "simrs",
       "aes-256-gcm",
       "typescript",
-      "nextjs",
+      "react",
     ],
     isArchived: false,
     isPinned: true,
@@ -777,7 +785,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
         {
           title: "1. Portal Pasien & Klinisi",
           description:
-            "Antarmuka Next.js bagi dokter dan pasien untuk melihat riwayat serta memberi izin akses.",
+            "Antarmuka React 18 + Vite bagi dokter dan pasien untuk melihat riwayat serta memberi izin akses.",
         },
         {
           title: "2. Gateway Enkripsi API",
@@ -798,7 +806,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     },
     techStack: [
       "TypeScript",
-      "Next.js",
+      "React 18 (Vite)",
       "Hyperledger Fabric v2.5",
       "Solidity",
       "PostgreSQL",
@@ -825,12 +833,12 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Memudahkan tim melihat model mana yang paling akurat dan hemat biaya sekaligus mencegah pembaruan prompt yang menurunkan kualitas jawaban lolos ke produksi.",
     htmlUrl: "https://github.com/MTaufikIqball00/LLMOps-Evaluasi-Model-End-To-End",
     homepageUrl: null,
-    language: "Rust",
-    languageColor: "#dea584",
-    stars: 2,
+    language: "TypeScript",
+    languageColor: "#3178c6",
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-10-31T08:42:04Z",
-    createdAt: "2026-10-26T15:26:01Z",
+    updatedAt: "2026-12-11T11:07:24Z",
+    createdAt: "2026-10-27T09:04:31Z",
     topics: [
       "llmops",
       "ragas",
@@ -913,10 +921,10 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     homepageUrl: null,
     language: "Rust",
     languageColor: "#dea584",
-    stars: 0,
+    stars: 1,
     forks: 0,
-    updatedAt: "2026-12-13T12:00:00Z",
-    createdAt: "2026-12-11T08:00:00Z",
+    updatedAt: "2026-12-21T16:17:31Z",
+    createdAt: "2026-12-13T05:38:24Z",
     topics: [
       "rust",
       "axum",
@@ -995,13 +1003,13 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     impact:
       "Menunjukkan arsitektur risiko kredit yang transparan dengan atribusi TreeSHAP, interval kepercayaan conformal 90%, pemantauan drift PSI, dan evaluasi fairness kohort tanpa menyentuh data pribadi nyata.",
     htmlUrl: "https://github.com/MTaufikIqball00/Credit-Risk-Dynamics-Explainable-AI",
-    homepageUrl: null,
-    language: "Rust",
-    languageColor: "#dea584",
-    stars: 0,
+    homepageUrl: "https://credit-risk-dynamics-explainable-ai.vercel.app",
+    language: "TypeScript",
+    languageColor: "#3178c6",
+    stars: 2,
     forks: 0,
-    updatedAt: "2026-12-20T10:00:00Z",
-    createdAt: "2026-12-01T08:00:00Z",
+    updatedAt: "2026-12-20T05:11:22Z",
+    createdAt: "2026-11-04T12:43:12Z",
     topics: [
       "explainable-ai",
       "shap",
@@ -1021,6 +1029,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     solution:
       "Membangun platform riset berlapis dengan data 100% sintetis (ChaCha8 PRNG), pemisahan ketat label gagal bayar, pemodelan temporal out-of-time LightGBM/XGBoost, penjelasan TreeSHAP + Split Conformal 90% CI, serta pemantauan PSI drift & IFRS-9 Macro ECL.",
     keyFeatures: [
+      "Live showcase di Vercel: antarmuka lengkap dengan data simulasi, tanpa backend",
       "Laboratorium data sintetis deterministik berbasis ChaCha8 PRNG (anti-leakage)",
       "Backend Rust Axum dengan SSE real-time (/api/qa/events), RBAC, dan SQLx SQLite WAL",
       "Model risiko non-linear LightGBM, XGBoost, dan Dual TF-IDF NLP (narasi transaksi)",
@@ -1063,6 +1072,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "SQLite WAL",
     ],
     highlights: [
+      "Live Demo (mode showcase simulasi) di Vercel: https://credit-risk-dynamics-explainable-ai.vercel.app",
       "100% data sintetis reprodusibel (ChaCha8 PRNG) dengan desain anti-leakage ketat",
       "Integrasi TreeSHAP, Split Conformal 90% CI, PSI Drift, dan IFRS-9 Macro ECL",
       "Audit fairness lengkap (Demographic Parity, FPR/FNR, Cohort Brier)",
@@ -1077,17 +1087,17 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Platform keamanan smart contract berbasis bukti (free-first) dengan 10-crate Rust Axum workspace dan dashboard Next.js 15 Dark Obsidian untuk audit Solidity/Anchor, inspeksi proxy/oracle, dan monitor Ethereum Sepolia.",
     description:
       "AEGISCHAIN — OmniChain Sentinel memadukan mesin audit statis & semantik multi-bahasa (Solidity EVM, Rust Anchor, Solana Native, CosmWasm), inspeksi slot EIP-1967 & Chainlink oracle, analisis AI lokal opsional (Ollama anti-halusinasi), simulasi invariant terisolasi jaringan, pemantauan blok/mempool Sepolia, serta ekspor SARIF 2.1.0 & Foundry harness.",
-    role: "Sole Systems & Security Engineer — merancang 10-crate Rust workspace (audit, AI, simulation, monitor, forensics, incident, auth, storage, api) dan 15 halaman dashboard Next.js 15.",
+    role: "Sole Systems & Security Engineer — merancang 10-crate Rust workspace (audit, AI, simulation, monitor, forensics, incident, auth, storage, api) dan 16 halaman dashboard Next.js 15.",
     impact:
       "Menghadirkan alur audit smart contract deterministik dengan skor keamanan A–F, ekspor SARIF 2.1.0 siap GitHub Code Scanning, dan workflow Incident War Room human-in-the-loop tanpa ketergantungan API berbayar.",
     htmlUrl: "https://github.com/MTaufikIqball00/AeghisChain",
     homepageUrl: null,
     language: "Rust",
     languageColor: "#dea584",
-    stars: 0,
+    stars: 1,
     forks: 0,
-    updatedAt: "2026-12-25T12:00:00Z",
-    createdAt: "2026-12-20T08:00:00Z",
+    updatedAt: "2026-12-30T14:26:37Z",
+    createdAt: "2026-12-25T04:41:09Z",
     topics: [
       "rust",
       "axum",
@@ -1108,6 +1118,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Membangun workspace 10 crate Rust (Axum + SQLx SQLite WAL) dan dashboard Next.js 15 yang menggabungkan analisis statis/semantik deterministik, perlindungan prompt-injection pada Ollama lokal (dibatasi maksimal NEEDS_REVIEW), simulasi invariant terisolasi jaringan, serta monitor Sepolia real-time.",
     keyFeatures: [
       "Audit statis & semantik Solidity (EVM) serta kontrak Rust (Anchor, Solana Native, CosmWasm)",
+      "Katalog 23 aturan deteksi dengan rujukan SWC dan CWE",
       "Deteksi reentrancy CEI, tx.origin, delegatecall, access control, EIP-1967 proxy & Chainlink oracle freshness",
       "Analisis AI lokal opsional (Ollama) dengan guard anti-halusinasi & prompt-injection (<UNTRUSTED_CONTRACT>)",
       "Simulasi invariant terisolasi jaringan, generator Foundry Invariant Harness (.t.sol), & Contract Upgrade Diff",
@@ -1116,7 +1127,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     ],
     architecture: {
       overview:
-        "Arsitektur modular 10-crate Rust + 15-page Next.js 15 Dashboard dengan prinsip free-first, SQLite WAL transaksional, dan pemisahan ketat antara analisis deterministik dan AI opsional.",
+        "Arsitektur modular 10-crate Rust + 16-page Next.js 15 Dashboard dengan prinsip free-first, SQLite WAL transaksional, dan pemisahan ketat antara analisis deterministik dan AI opsional.",
       components: [
         {
           title: "1. Rust 10-Crate Workspace & Audit Engine",
@@ -1136,7 +1147,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
         {
           title: "4. Next.js 15 Dark Obsidian Dashboard",
           description:
-            "Antarmuka 15 halaman dengan RBAC Argon2/JWT, Incident War Room, review patch diff, dan metrik Prometheus.",
+            "Antarmuka 16 halaman dengan RBAC Argon2/JWT, Incident War Room, review patch diff, dan metrik Prometheus.",
         },
       ],
     },
@@ -1150,7 +1161,7 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Ollama",
     ],
     highlights: [
-      "10-crate Rust workspace + 15 halaman dashboard Next.js 15 berlisensi Apache 2.0",
+      "10-crate Rust workspace + 16 halaman dashboard Next.js 15 berlisensi Apache 2.0",
       "Ekspor SARIF 2.1.0 siap GitHub Code Scanning & generator Foundry Invariant Harness",
       "AI lokal opsional dibatasi anti-halusinasi (maksimal NEEDS_REVIEW) dengan fallback deterministik penuh",
     ],
@@ -1171,10 +1182,10 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
     homepageUrl: null,
     language: "Swift",
     languageColor: "#F05138",
-    stars: 0,
+    stars: 3,
     forks: 0,
-    updatedAt: "2026-12-10T10:00:00Z",
-    createdAt: "2026-12-08T08:00:00Z",
+    updatedAt: "2026-08-22T04:07:23Z",
+    createdAt: "2026-08-15T08:22:36Z",
     topics: [
       "swift",
       "ios",
@@ -1238,6 +1249,93 @@ export const VERIFIED_FALLBACK_PROJECTS: Project[] = [
       "Pengganti native iOS untuk mode --dji di lapangan menggunakan DJI Spark",
     ],
   },
+  {
+    slug: "callsight",
+    name: "callsight",
+    displayName: "Callsight",
+    tagline: "Plugin Claude Code dengan Indeks Kode Lokal Rust & SQLite untuk Melihat Semua Pemanggil Fungsi",
+    summary:
+      "Membantu pengembang mengetahui siapa saja yang memakai sebuah fungsi dan apa yang terdampak sebelum kode diubah, tanpa server dan tanpa akses jaringan.",
+    description:
+      "Callsight adalah kumpulan plugin Claude Code. Plugin utamanya membuat indeks kode lokal inkremental dengan Rust dan SQLite untuk mencari pemanggil, dependensi, dan dampak perubahan. Dua plugin terpisah mendukung riset kuantitatif dan perencanaan berbasis makalah ilmiah terverifikasi.",
+    role: "Systems & Developer Tooling Engineer — membangun engine indeks Rust, skill dan hook Claude Code, serta benchmark yang mengukur manfaat nyatanya.",
+    impact:
+      "Pada pencarian pemanggil berskala luas di proyek nyata, input token turun 42%. README juga mencatat terbuka bahwa di skenario lain pemakaian token umumnya setara atau lebih tinggi.",
+    htmlUrl: "https://github.com/MTaufikIqball00/callsight",
+    homepageUrl: null,
+    language: "Rust",
+    languageColor: "#dea584",
+    stars: 1,
+    forks: 0,
+    updatedAt: "2027-01-01T08:33:12Z",
+    createdAt: "2026-12-31T07:37:58Z",
+    topics: [
+      "rust",
+      "sqlite",
+      "claude-code",
+      "plugin",
+      "code-intelligence",
+      "developer-tools",
+      "static-analysis",
+    ],
+    isArchived: false,
+    isPinned: true,
+    category: "High-Performance Systems",
+    problemStatement:
+      "Mengubah fungsi yang dipakai di banyak file berisiko merusak bagian lain, sementara asisten AI sering harus membaca ulang banyak file hanya untuk menemukan pemanggilnya.",
+    solution:
+      "Membangun engine Rust dengan SQLite tertanam yang mengindeks deklarasi, referensi, impor, dan test secara inkremental, lalu menyediakannya ke Claude Code lewat skill untuk pencarian, debugging, dan refactoring.",
+    keyFeatures: [
+      "Pencarian pemanggil, dependensi, dan dampak perubahan dari indeks lokal",
+      "Indeks inkremental: file dibandingkan dengan hash BLAKE3, hanya yang berubah yang diurai",
+      "Analisis AST parsial untuk Rust, Python, JavaScript, TypeScript, Go, Java, dan Solidity",
+      "Skill codebase-index, debug, dan refactor yang dipilih otomatis oleh Claude Code",
+      "Plugin quant-research: matematika kuantitatif dan pemeriksaan backtest",
+      "Plugin research-first: rencana kerja berdasarkan makalah dengan DOI terverifikasi",
+    ],
+    architecture: {
+      overview:
+        "Engine Rust mandiri dengan SQLite tertanam, dihubungkan ke Claude Code melalui skill dan hook tanpa server maupun akses jaringan.",
+      components: [
+        {
+          title: "1. Engine Indeks Rust",
+          description:
+            "Mengurai kode sumber dan mencatat deklarasi, referensi, impor, modul, serta test.",
+        },
+        {
+          title: "2. Penyimpanan SQLite Lokal",
+          description:
+            "Menyimpan indeks di dalam repositori dan memperbarui hanya file yang berubah.",
+        },
+        {
+          title: "3. Skill & Hook Claude Code",
+          description:
+            "Menjalankan kueri indeks saat dibutuhkan dan menyegarkannya di latar belakang pada awal sesi.",
+        },
+        {
+          title: "4. Plugin Riset Terpisah",
+          description:
+            "quant-research dan research-first dapat dipakai tanpa engine indeks.",
+        },
+      ],
+    },
+    techStack: ["Rust", "SQLite", "Claude Code Plugin", "Python", "JavaScript", "PowerShell"],
+    highlights: [
+      "Berjalan lokal tanpa server, tanpa jaringan, dan tanpa dependensi Python/Node.js untuk engine indeks",
+      "42% lebih sedikit input token pada pencarian pemanggil berskala luas; batasan manfaat ditulis terbuka",
+      "Dibangun dan diuji di Windows 11 x64, berlisensi MIT",
+    ],
+  },
 ];
+
+/** Jumlah proyek unggulan yang memiliki live demo di Vercel. */
+export const LIVE_DEMO_COUNT = VERIFIED_FALLBACK_PROJECTS.filter((p) =>
+  p.homepageUrl?.includes("vercel.app")
+).length;
+
+/** Proyek unggulan dengan repositori yang paling baru dibuat. */
+export const LATEST_PROJECT = VERIFIED_FALLBACK_PROJECTS.reduce((latest, p) =>
+  p.createdAt > latest.createdAt ? p : latest
+);
 
 export const VERIFIED_PINNED_SLUGS = VERIFIED_FALLBACK_PROJECTS.map((p) => p.slug);

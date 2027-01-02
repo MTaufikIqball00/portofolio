@@ -2,6 +2,20 @@
 
 Seluruh perubahan penting pada proyek portofolio **M Taufik Iqbal** dicatat dalam berkas ini.
 
+## [2.2.0] - 2027-01-02
+
+### Added
+- **Callsight** (`callsight`): plugin Claude Code dengan indeks kode lokal Rust + SQLite, menjadi proyek unggulan ke-15, lengkap dengan kapabilitas baru di `/skills`.
+- Live demo kelima: `Credit-Risk-Dynamics-Explainable-AI` (mode showcase simulasi).
+
+### Changed
+- Bahasa utama, bintang, tanggal dibuat, dan tanggal pembaruan semua proyek disamakan dengan GitHub API (51 repositori publik).
+- Isi proyek disesuaikan dengan README terbaru: `AutomatedGraph`, `Enterprise-RAG`, `OmniMed-Insight`, BESS Optimizer, `AeghisChain`, `LMS`, `Medchain`, dan `Harvest_Drone`.
+- Kartu *Latest Public Build*, jumlah live demo, dan jumlah proyek kini dihitung dari data, bukan ditulis manual.
+
+### Fixed
+- URL situs bawaan (canonical, Open Graph, sitemap) kini mengarah ke `portofolio-mocha-five-23.vercel.app`; sebelumnya menunjuk ke domain milik orang lain.
+
 ## [2.1.0] - 2026-12-29
 
 ### Added

@@ -59,6 +59,11 @@ export const skillCategories: SkillCategory[] = [
         verifiedIn: ["OmniToken"],
         description: "Proxy multi-provider (OpenAI/Anthropic/Gemini), SQLite usage ledger, Multi-SDK, dan server MCP generik",
       },
+      {
+        name: "Plugin Claude Code & Code Intelligence",
+        verifiedIn: ["callsight"],
+        description: "Indeks kode lokal Rust + SQLite, skill, hook, dan benchmark pemakaian token",
+      },
     ],
   },
   {
@@ -70,6 +75,7 @@ export const skillCategories: SkillCategory[] = [
         name: "Rust (Axum, Tokio & SQLx)",
         verifiedIn: [
           "AeghisChain",
+          "callsight",
           "OmniToken",
           "Enterprise-RAG",
           "OmniMed-Insight",
@@ -102,7 +108,7 @@ export const skillCategories: SkillCategory[] = [
       },
       {
         name: "SQLite (ACID Embedded)",
-        verifiedIn: ["Enterprise-RAG", "AutomatedGraph", "OmniMed-Insight"],
+        verifiedIn: ["Enterprise-RAG", "AutomatedGraph", "OmniMed-Insight", "callsight"],
         description: "Penyimpanan lokal tangguh tanpa dependensi berat dengan jaminan transaksi ACID",
       },
     ],

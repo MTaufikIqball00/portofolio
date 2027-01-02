@@ -2,11 +2,17 @@ import assert from "node:assert";
 import test from "node:test";
 import { siteConfig } from "../src/config/site";
 import { getPinnedProjects, getProjectBySlug } from "../src/lib/github/client";
-import { VERIFIED_FALLBACK_PROJECTS } from "../src/lib/github/fallback-data";
+import { LATEST_PROJECT, LIVE_DEMO_COUNT, VERIFIED_FALLBACK_PROJECTS } from "../src/lib/github/fallback-data";
 import { constructMetadata, generatePersonJsonLd, generateProjectJsonLd } from "../src/lib/seo/metadata";
 
-test("VERIFIED_FALLBACK_PROJECTS contains 14 verified repositories and top 4 are deployed to Vercel", () => {
-  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 14);
+test("VERIFIED_FALLBACK_PROJECTS contains 15 verified repositories and top 4 are deployed to Vercel", () => {
+  assert.strictEqual(VERIFIED_FALLBACK_PROJECTS.length, 15);
+  assert.strictEqual(LIVE_DEMO_COUNT, 5);
+  assert.strictEqual(LATEST_PROJECT.slug, "callsight");
+  assert.deepStrictEqual(
+    VERIFIED_FALLBACK_PROJECTS.map((p) => p.name),
+    siteConfig.verifiedPinnedRepos
+  );
 
   // Assert top 4 projects have active Vercel deployments
   for (let i = 0; i < 4; i++) {
@@ -32,6 +38,7 @@ test("VERIFIED_FALLBACK_PROJECTS contains 14 verified repositories and top 4 are
     "Credit-Risk-Dynamics-Explainable-AI",
     "AeghisChain",
     "DroneStackBridge-iOS",
+    "callsight",
   ];
 
   for (const name of expectedNames) {
@@ -106,6 +113,12 @@ test("getProjectBySlug correctly resolves new and existing projects", async () =
   assert.strictEqual(p9.name, "DroneStackBridge-iOS");
   assert.strictEqual(p9.language, "Swift");
   assert.strictEqual(p9.category, "Autonomous Systems & Robotics");
+
+  const p10 = await getProjectBySlug("callsight");
+  assert.ok(p10);
+  assert.strictEqual(p10.name, "callsight");
+  assert.strictEqual(p10.language, "Rust");
+  assert.strictEqual(p10.category, "High-Performance Systems");
 
   const pNull = await getProjectBySlug("non-existent-slug");
   assert.strictEqual(pNull, null);

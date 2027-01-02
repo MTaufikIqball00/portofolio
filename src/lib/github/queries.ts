@@ -22,6 +22,7 @@ export const PINNED_REPOS_GRAPHQL_QUERY = `
               color
             }
             updatedAt
+            pushedAt
             createdAt
             isPrivate
             isArchived

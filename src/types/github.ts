@@ -18,6 +18,7 @@ export interface GitHubGraphQLRepoNode {
   forkCount: number;
   primaryLanguage: GitHubPrimaryLanguage | null;
   updatedAt: string;
+  pushedAt?: string | null;
   createdAt?: string;
   isPrivate: boolean;
   isArchived: boolean;
@@ -58,6 +59,7 @@ export interface GitHubRestRepo {
   language: string | null;
   topics?: string[];
   updated_at: string;
+  pushed_at?: string | null;
   created_at: string;
   archived: boolean;
   private: boolean;

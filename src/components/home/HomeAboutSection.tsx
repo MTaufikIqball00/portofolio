@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { siteConfig } from "@/config/site";
-import { VERIFIED_FALLBACK_PROJECTS } from "@/lib/github/fallback-data";
+import { LIVE_DEMO_COUNT, VERIFIED_FALLBACK_PROJECTS } from "@/lib/github/fallback-data";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -90,7 +90,9 @@ export function HomeAboutSection({
               </p>
             </div>
             <div>
-              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">4</p>
+              <p className="text-xl font-semibold text-[#F5F5F5] font-mono">
+                {LIVE_DEMO_COUNT}
+              </p>
               <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#787878]">
                 LIVE VERCEL
               </p>

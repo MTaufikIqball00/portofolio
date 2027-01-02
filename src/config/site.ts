@@ -10,13 +10,13 @@ export const siteConfig = {
     "M Taufik Iqbal — merancang sistem AI berbasis bukti, backend Rust berkinerja tinggi, dan aplikasi web modern yang tenang, aman, serta nyaman digunakan.",
   location: "Bandung, Indonesia",
   githubUsername: "MTaufikIqball00",
-  publicReposFallback: 46,
+  publicReposFallback: 51,
   githubUrl: "https://github.com/MTaufikIqball00",
   linkedinUrl: "https://www.linkedin.com/in/taufik-iqballl-55805336b",
   avatarUrl: "https://avatars.githubusercontent.com/u/110665394?v=4",
   hireable: true,
   email: "taufikschll@gmail.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://taufik-portfolio.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://portofolio-mocha-five-23.vercel.app",
   education: {
     institution: "Universitas Komputer Indonesia",
     institutionShort: "UNIKOM",
@@ -181,5 +181,6 @@ export const siteConfig = {
     "Credit-Risk-Dynamics-Explainable-AI",
     "AeghisChain",
     "DroneStackBridge-iOS",
+    "callsight",
   ],
 };

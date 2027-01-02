@@ -99,6 +99,7 @@ test("mapRestRepoToProject filters out private repositories and handles missing 
     forks_count: 1,
     language: null,
     updated_at: "2026-10-30T00:00:00Z",
+    pushed_at: "2026-12-19T00:00:00Z",
     created_at: "2026-07-01T00:00:00Z",
     archived: false,
     private: false,
@@ -108,6 +109,8 @@ test("mapRestRepoToProject filters out private repositories and handles missing 
   const project = mapRestRepoToProject(publicRestWithoutDesc);
   assert.ok(project);
   assert.strictEqual(project.slug, "harvest_drone");
+  // Waktu push terakhir lebih diutamakan daripada updated_at
+  assert.strictEqual(project.updatedAt, "2026-12-19T00:00:00Z");
   assert.strictEqual(project.homepageUrl, null);
   // Falls back to verified fallback description & language when null
   assert.ok(project.description.length > 0);
